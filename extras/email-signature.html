@@ -1,22 +1,24 @@
 <!--
   Comvertex — email signature (Proton Mail & friends)
   · table + inline styles only, email-client safe
-  · the whole signature sits on a warm panel with the site's cloud
-    wash (PNG background over a solid #FCFBF8 bgcolor fallback, so
-    blocked images still leave a clean cream card). Because the panel
-    guarantees a light background, text uses fixed ink colours —
-    readable in any client theme.
+  · cream card via bgcolor ONLY — no background image under the text.
+    Dark-mode mail clients recolour text and bgcolor together but
+    cannot recolour images, so a wash behind the text left light text
+    stranded on a light card. The cloud wash now lives inside the
+    constellation tile (a regular <img> with alpha-faded edges): in
+    light mode it melts into the cream card, in auto-darkened views
+    it reads as a soft decorative tile while text stays consistent.
   · brand-led letterhead: mark + COMVERTEX lockup, hairline rule with
-    the orange tip, person block, weave constellation on the right
+    the orange tip, person block, weave-on-wash tile on the right
 
-  Proton Mail: Settings → Identity & addresses → Signature →
-  code view, paste everything from the outer <table> to </table>.
+  Proton Mail: paste the rendered file (Ctrl+A / Ctrl+C in a browser,
+  Ctrl+V into Settings → Identity & addresses → Signature).
 -->
 <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: separate; font-family: Helvetica, Arial, sans-serif;">
   <tr>
     <td
       bgcolor="#FCFBF8"
-      style="background: #fcfbf8 url('https://www.comvertex.digital/sig-wash-2.png') no-repeat center center; background-size: cover; border-radius: 16px; padding: 24px 30px;"
+      style="background-color: #fcfbf8; border-radius: 16px; padding: 24px 30px;"
     >
       <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
         <tr>
@@ -81,9 +83,9 @@
           <td style="vertical-align: middle;">
             <a href="https://www.comvertex.digital" target="_blank" style="text-decoration: none;">
               <img
-                src="https://www.comvertex.digital/sig-weave.png"
-                width="118"
-                height="118"
+                src="https://www.comvertex.digital/sig-weave-2.png"
+                width="150"
+                height="150"
                 alt=""
                 style="display: block; border: 0;"
               />
