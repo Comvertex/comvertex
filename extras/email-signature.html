@@ -1,96 +1,36 @@
 <!--
   Comvertex — email signature (Proton Mail & friends)
-  · table + inline styles only, email-client safe
-  · full cloud-wash card (PNG over #FCFBF8 bgcolor fallback) with the
-    square weave constellation — the composition Matteo approved
-  · dark-mode strategy: the card stays bright (images are never
-    recoloured), so every text colour sits near 50% lightness — the
-    point dark-mode transforms map onto themselves. Nothing can be
-    flipped into invisibility; mid navy-blues read on the cream wash
-    in every theme. (#8494ab tones are proven pass-through.)
+
+  The whole card is ONE image (sig-card.png, 2x retina), rendered from
+  extras/sig-card-render.html with the site's real fonts (Satoshi
+  wordmark & name). Mail clients never recolour images, so the card
+  shows ink-dark text on the cream wash identically in every client
+  and every theme — light or dark, no transform can touch it.
+
+  Trade-offs, accepted deliberately:
+  · text not selectable; the whole card is one click target (the site)
+  · blocked images show the alt text line instead
+
+  To regenerate the card after edits to sig-card-render.html:
+  headless Chrome at --force-device-scale-factor=2 with
+  --default-background-color=00000000, crop to alpha bbox,
+  save as public/sig-card.png (see repo history for the command).
 
   Proton Mail: open this file in a browser, Ctrl+A / Ctrl+C, paste
   into Settings → Identity & addresses → Signature, save.
 -->
-<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: separate; color-scheme: light; font-family: Helvetica, Arial, sans-serif;">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
   <tr>
-    <td
-      bgcolor="#FCFBF8"
-      style="background: #fcfbf8 url('https://www.comvertex.digital/sig-wash-2.png') no-repeat center center; background-size: cover; border-radius: 16px; padding: 24px 30px;"
-    >
-      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
-        <tr>
-          <td style="vertical-align: middle; padding-right: 30px;">
-            <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
-              <tr>
-                <td style="padding-bottom: 10px;">
-                  <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
-                    <tr>
-                      <td style="vertical-align: middle; padding-right: 12px;">
-                        <a href="https://www.comvertex.digital" target="_blank" style="text-decoration: none;">
-                          <img
-                            src="https://www.comvertex.digital/apple-touch-icon.png"
-                            width="30"
-                            height="30"
-                            alt=""
-                            style="display: block; border: 0;"
-                          />
-                        </a>
-                      </td>
-                      <td style="vertical-align: middle;">
-                        <a href="https://www.comvertex.digital" target="_blank" style="font-size: 16px; letter-spacing: 5px; text-decoration: none; color: #4a6d99 !important;">COMVERTEX</a>
-                      </td>
-                    </tr>
-                  </table>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
-                    <tr>
-                      <td width="30" height="2" style="background-color: #c2491c; font-size: 0; line-height: 0;">&nbsp;</td>
-                      <td height="2" style="background-color: #dee6ef; font-size: 0; line-height: 0;">&nbsp;</td>
-                    </tr>
-                  </table>
-                </td>
-              </tr>
-              <tr>
-                <td style="font-size: 15px; font-weight: bold; letter-spacing: 0.3px; color: #4a6d99 !important; padding-top: 14px;">
-                  Matteo Martire
-                </td>
-              </tr>
-              <tr>
-                <td style="font-size: 12px; color: #8494ab !important; padding-top: 2px;">
-                  Fractional Direction
-                </td>
-              </tr>
-              <tr>
-                <td style="font-size: 12px; padding-top: 10px;">
-                  <a href="tel:+447479005935" style="color: #3f6bab !important; text-decoration: none;">+44 7479005935</a>
-                  <span style="color: #8494ab !important;">&nbsp;|&nbsp;</span>
-                  <a href="https://www.comvertex.digital" target="_blank" style="color: #3f6bab !important; text-decoration: none;">comvertex.digital</a>
-                </td>
-              </tr>
-              <tr>
-                <td style="font-size: 12px; color: #8494ab !important; padding-top: 10px;">
-                  Your guiding hand to digital ascent
-                </td>
-              </tr>
-            </table>
-          </td>
-          <td style="vertical-align: middle;">
-            <a href="https://www.comvertex.digital" target="_blank" style="text-decoration: none;">
-              <img
-                src="https://www.comvertex.digital/sig-weave.png"
-                width="118"
-                height="118"
-                alt=""
-                style="display: block; border: 0;"
-              />
-            </a>
-          </td>
-        </tr>
-      </table>
+    <td>
+      <a href="https://www.comvertex.digital" target="_blank" style="text-decoration: none;">
+        <img
+          src="https://www.comvertex.digital/sig-card.png"
+          width="470"
+          height="195"
+          alt="Matteo Martire — Fractional Direction · +44 7479005935 · comvertex.digital"
+          style="display: block; border: 0; max-width: 100%;"
+        />
+      </a>
     </td>
   </tr>
 </table>

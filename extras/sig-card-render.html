@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>card render</title>
+<style>
+  @font-face {
+    font-family: 'Satoshi';
+    src: url('/fonts/Satoshi-Medium.woff2') format('woff2');
+    font-weight: 500;
+  }
+  @font-face {
+    font-family: 'Switzer';
+    src: url('/fonts/Switzer-Regular.woff2') format('woff2');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'Switzer';
+    src: url('/fonts/Switzer-Medium.woff2') format('woff2');
+    font-weight: 500;
+  }
+  html, body { margin: 0; background: transparent; }
+  .card {
+    width: 470px;
+    box-sizing: border-box;
+    background: #fcfbf8 url('/sig-wash-2.png') no-repeat center center;
+    background-size: cover;
+    border-radius: 16px;
+    padding: 24px 30px;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font-family: 'Switzer', Helvetica, sans-serif;
+  }
+  .col { flex: 1; }
+  .lockup { display: flex; align-items: center; gap: 12px; padding-bottom: 11px; }
+  .lockup img { width: 30px; height: 30px; display: block; }
+  .lockup span {
+    font-family: 'Satoshi', Helvetica, sans-serif;
+    font-weight: 500;
+    font-size: 16.5px;
+    letter-spacing: 5px;
+    color: #0c1e37;
+  }
+  .rule { display: flex; height: 2px; }
+  .rule i { width: 30px; background: #c2491c; }
+  .rule b { flex: 1; background: #dee6ef; }
+  .name {
+    font-family: 'Satoshi', Helvetica, sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    color: #0c1e37;
+    padding-top: 13px;
+  }
+  .role { font-size: 12px; color: #8494ab; padding-top: 2px; }
+  .contact { font-size: 12px; padding-top: 10px; color: #2b5fa3; font-weight: 500; }
+  .contact em { font-style: normal; color: #8494ab; }
+  .slogan { font-size: 12px; color: #4a5c77; padding-top: 9px; }
+  .weave img { width: 118px; height: 118px; display: block; }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="col">
+      <div class="lockup">
+        <img src="/apple-touch-icon.png" alt="" />
+        <span>COMVERTEX</span>
+      </div>
+      <div class="rule"><i></i><b></b></div>
+      <div class="name">Matteo Martire</div>
+      <div class="role">Fractional Direction</div>
+      <div class="contact">+44 7479005935 <em>&nbsp;|&nbsp;</em> comvertex.digital</div>
+      <div class="slogan">Your guiding hand to digital ascent</div>
+    </div>
+    <div class="weave"><img src="/sig-weave.png" alt="" /></div>
+  </div>
+</body>
+</html>
