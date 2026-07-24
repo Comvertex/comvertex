@@ -1,28 +1,26 @@
 <!--
   Comvertex — email signature (Proton Mail & friends)
   · table + inline styles only, email-client safe
-  · cream card via bgcolor ONLY — no background image under the text.
-    Dark-mode mail clients recolour text and bgcolor together but
-    cannot recolour images, so a wash behind the text left light text
-    stranded on a light card. The cloud wash now lives inside the
-    constellation tile (a regular <img> with alpha-faded edges): in
-    light mode it melts into the cream card, in auto-darkened views
-    it reads as a soft decorative tile while text stays consistent.
-  · brand-led letterhead: mark + COMVERTEX lockup, hairline rule with
-    the orange tip, person block, weave-on-wash tile on the right
+  · full cloud-wash card (PNG over #FCFBF8 bgcolor fallback) with the
+    square weave constellation — the composition Matteo approved
+  · dark-mode strategy: the card stays bright (images are never
+    recoloured), so every text colour sits near 50% lightness — the
+    point dark-mode transforms map onto themselves. Nothing can be
+    flipped into invisibility; mid navy-blues read on the cream wash
+    in every theme. (#8494ab tones are proven pass-through.)
 
-  Proton Mail: paste the rendered file (Ctrl+A / Ctrl+C in a browser,
-  Ctrl+V into Settings → Identity & addresses → Signature).
+  Proton Mail: open this file in a browser, Ctrl+A / Ctrl+C, paste
+  into Settings → Identity & addresses → Signature, save.
 -->
-<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: separate; font-family: Helvetica, Arial, sans-serif;">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse: separate; color-scheme: light; font-family: Helvetica, Arial, sans-serif;">
   <tr>
     <td
       bgcolor="#FCFBF8"
-      style="background-color: #fcfbf8; border-radius: 16px; padding: 24px 30px;"
+      style="background: #fcfbf8 url('https://www.comvertex.digital/sig-wash-2.png') no-repeat center center; background-size: cover; border-radius: 16px; padding: 24px 30px;"
     >
       <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
         <tr>
-          <td style="vertical-align: middle; padding-right: 6px;">
+          <td style="vertical-align: middle; padding-right: 30px;">
             <table cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
               <tr>
                 <td style="padding-bottom: 10px;">
@@ -40,7 +38,7 @@
                         </a>
                       </td>
                       <td style="vertical-align: middle;">
-                        <a href="https://www.comvertex.digital" target="_blank" style="font-size: 16px; letter-spacing: 5px; text-decoration: none; color: #0c1e37;">COMVERTEX</a>
+                        <a href="https://www.comvertex.digital" target="_blank" style="font-size: 16px; letter-spacing: 5px; text-decoration: none; color: #4a6d99 !important;">COMVERTEX</a>
                       </td>
                     </tr>
                   </table>
@@ -57,24 +55,24 @@
                 </td>
               </tr>
               <tr>
-                <td style="font-size: 15px; font-weight: bold; letter-spacing: 0.3px; color: #0c1e37; padding-top: 14px;">
+                <td style="font-size: 15px; font-weight: bold; letter-spacing: 0.3px; color: #4a6d99 !important; padding-top: 14px;">
                   Matteo Martire
                 </td>
               </tr>
               <tr>
-                <td style="font-size: 12px; color: #8494ab; padding-top: 2px;">
+                <td style="font-size: 12px; color: #8494ab !important; padding-top: 2px;">
                   Fractional Direction
                 </td>
               </tr>
               <tr>
                 <td style="font-size: 12px; padding-top: 10px;">
-                  <a href="tel:+447479005935" style="color: #2b5fa3; text-decoration: none;">+44 7479005935</a>
-                  <span style="color: #8494ab;">&nbsp;|&nbsp;</span>
-                  <a href="https://www.comvertex.digital" target="_blank" style="color: #2b5fa3; text-decoration: none;">comvertex.digital</a>
+                  <a href="tel:+447479005935" style="color: #3f6bab !important; text-decoration: none;">+44 7479005935</a>
+                  <span style="color: #8494ab !important;">&nbsp;|&nbsp;</span>
+                  <a href="https://www.comvertex.digital" target="_blank" style="color: #3f6bab !important; text-decoration: none;">comvertex.digital</a>
                 </td>
               </tr>
               <tr>
-                <td style="font-size: 12px; color: #4a5c77; padding-top: 10px;">
+                <td style="font-size: 12px; color: #8494ab !important; padding-top: 10px;">
                   Your guiding hand to digital ascent
                 </td>
               </tr>
@@ -83,9 +81,9 @@
           <td style="vertical-align: middle;">
             <a href="https://www.comvertex.digital" target="_blank" style="text-decoration: none;">
               <img
-                src="https://www.comvertex.digital/sig-weave-3.png"
-                width="300"
-                height="156"
+                src="https://www.comvertex.digital/sig-weave.png"
+                width="118"
+                height="118"
                 alt=""
                 style="display: block; border: 0;"
               />
