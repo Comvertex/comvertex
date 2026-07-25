@@ -4,9 +4,11 @@ export const reduced =
   matchMedia('(prefers-reduced-motion: reduce)').matches ||
   new URLSearchParams(location.search).has('reduced'); // QA override
 
-export const isDark =
-  matchMedia('(prefers-color-scheme: dark)').matches ||
-  new URLSearchParams(location.search).has('dark'); // QA override
+/* The luminous light composition is THE design and the default for
+   everyone. The dark theme exists but is strictly opt-in (?dark) —
+   never inferred from prefers-color-scheme, because browsers with
+   forced-dark settings report "dark" even on light systems. */
+export const isDark = new URLSearchParams(location.search).has('dark');
 
 /* Flip the document into the dark composition: token overrides via
    html.dark, white wordmark on every [data-logo], dark theme-color.
