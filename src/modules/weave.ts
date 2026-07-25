@@ -26,6 +26,8 @@ export interface WeaveHandle {
 export interface WeaveOptions {
   canvas: HTMLCanvasElement;
   reduced: boolean;
+  /** dark theme: nodes/links in whisper blue, accent lifted */
+  dark?: boolean;
   seed?: number;
   /** build everything but hold rendering until start() — lets the sunrise
       veil run without WebGL cost, then fade the field in after landing */
@@ -37,8 +39,10 @@ export interface WeaveOptions {
 const MAX_NODES = 440;
 const MAX_SEGS = 4200;
 
-const BLUE = [43 / 255, 95 / 255, 163 / 255] as const;
-const ORANGE = [194 / 255, 73 / 255, 28 / 255] as const;
+const BLUE_LIGHT_THEME = [43 / 255, 95 / 255, 163 / 255] as const; // --blue-500
+const ORANGE_LIGHT_THEME = [194 / 255, 73 / 255, 28 / 255] as const; // --orange-600
+const BLUE_DARK_THEME = [127 / 255, 165 / 255, 207 / 255] as const; // --blue-300
+const ORANGE_DARK_THEME = [216 / 255, 98 / 255, 47 / 255] as const; // lifted accent
 
 function mulberry32(a: number): () => number {
   return () => {
@@ -118,6 +122,7 @@ varying vec4 vColor;
 varying float vX;
 varying float vFlow;
 uniform float uTime;
+uniform vec3 uAccent;
 void main() {
   float a = vColor.a;
   vec3 rgb = vColor.rgb;
@@ -127,7 +132,7 @@ void main() {
     // travels along it — colour does the work, not transparency
     float wave = 0.5 + 0.5 * sin((vX * 2.0 - uTime * 1.6) * 6.28318);
     float band = smoothstep(0.62, 0.95, wave);
-    rgb = mix(rgb, vec3(0.761, 0.287, 0.11), band);
+    rgb = mix(rgb, uAccent, band);
     a *= 0.9 + 0.5 * band;
   }
   gl_FragColor = vec4(rgb * a, a);
@@ -136,6 +141,8 @@ void main() {
 
 export function createWeave(opts: WeaveOptions): WeaveHandle {
   const { canvas, reduced } = opts;
+  const BLUE = opts.dark ? BLUE_DARK_THEME : BLUE_LIGHT_THEME;
+  const ORANGE = opts.dark ? ORANGE_DARK_THEME : ORANGE_LIGHT_THEME;
   // DPR cap: ≤2 desktop, ≤1.5 on small screens — fill rate is the
   // dominant cost on weak mobile GPUs and the field reads identically
   let dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
@@ -193,7 +200,12 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
   const lineProgram = new Program(gl, {
     vertex: LINE_VERT,
     fragment: LINE_FRAG,
-    uniforms: { uRes: { value: [1, 1] }, uWidth: { value: 1 }, uTime: { value: 0 } },
+    uniforms: {
+      uRes: { value: [1, 1] },
+      uWidth: { value: 1 },
+      uTime: { value: 0 },
+      uAccent: { value: [ORANGE[0], ORANGE[1], ORANGE[2]] },
+    },
     transparent: true,
     cullFace: false,
     depthTest: false,

@@ -2,8 +2,9 @@ import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/site.css';
+import './styles/dark.css';
 
-import { reduced, finePointer } from './modules/env';
+import { reduced, finePointer, isDark, applyTheme } from './modules/env';
 import { gsap, ScrollTrigger } from './modules/motion';
 import { initScroll, initHeader, initSpy, type SceneId } from './modules/scroll';
 import { initMenu } from './modules/menu';
@@ -29,6 +30,8 @@ function applyMood(id: SceneId): void {
   currentScene = id;
   weave?.setMood(...MOODS[id]);
 }
+
+applyTheme();
 
 /* Sunrise gate: first clean arrival this session gets the veil; deep
    links, reduced motion and repeat visits land in final state instead */
@@ -81,7 +84,7 @@ function startWeave(): void {
   if (!canvas) return;
   import('./modules/weave')
     .then(({ createWeave }) => {
-      weave = createWeave({ canvas, reduced, startPaused: !weaveWanted });
+      weave = createWeave({ canvas, reduced, dark: isDark, startPaused: !weaveWanted });
       if (weaveWanted) weave.start();
       else setTimeout(() => weave?.start(), 12000); // failsafe if the veil never lands
       applyMood(currentScene);

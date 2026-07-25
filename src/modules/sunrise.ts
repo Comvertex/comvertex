@@ -15,6 +15,7 @@
 
 import { gsap } from './motion';
 import { lenis } from './scroll';
+import { isDark } from './env';
 
 const KEY = 'cvxSunrise';
 
@@ -63,7 +64,7 @@ export function playSunrise({ onDawn, onArrival, onDone }: SunriseHooks): void {
 
   const logo = document.createElement('img');
   logo.className = 'veil-logo';
-  logo.src = '/logo-blue-text.png';
+  logo.src = isDark ? '/logo-white-text.png' : '/logo-blue-text.png';
   logo.alt = '';
   veil.appendChild(logo);
 
@@ -116,8 +117,9 @@ export function playSunrise({ onDawn, onArrival, onDone }: SunriseHooks): void {
 
   // 3 · background dawns — fully clear as the last letter lands;
   // the weave starts now so it is already alive behind the dissolve
+  const clearBg = isDark ? 'rgba(16,21,31,0)' : 'rgba(252,251,248,0)';
   tl.call(() => onDawn?.(), [], 1.5);
-  tl.to(veil, { backgroundColor: 'rgba(252,251,248,0)', duration: bgDur, ease: 'none' }, 1.5);
+  tl.to(veil, { backgroundColor: clearBg, duration: bgDur, ease: 'none' }, 1.5);
 
   // 4 · vertical settle
   tl.call(

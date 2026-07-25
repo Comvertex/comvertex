@@ -2,12 +2,14 @@ import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/site.css';
+import './styles/dark.css';
 
-import { reduced } from './modules/env';
+import { reduced, isDark, applyTheme } from './modules/env';
 import { initHeader } from './modules/scroll';
 import { initLoadReveals } from './modules/reveals';
 import { initCursor } from './modules/cursor';
 
+applyTheme();
 initHeader();
 initLoadReveals();
 initCursor();
@@ -23,6 +25,7 @@ function startWeave(): void {
       createWeave({
         canvas,
         reduced,
+        dark: isDark,
         seed: 404,
         loneAnchor: () => {
           if (!title) return null;

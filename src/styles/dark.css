@@ -1,0 +1,94 @@
+/* ─────────────────────────────────────────────────────────────
+   COMVERTEX v2 · dark theme
+   Applied as html.dark by JS (prefers-color-scheme: dark, or the
+   ?dark QA override). Semantic tokens are re-pointed here; the
+   light composition in tokens.css remains the law it always was.
+   Palette discipline holds: deep warm navy surfaces, light ink,
+   blue-forward washes, orange stays the one hot moment (slightly
+   lifted so it carries on dark).
+   ───────────────────────────────────────────────────────────── */
+
+html.dark {
+  color-scheme: dark;
+
+  --ink: #e9eef6;
+  --ink-2: #a9b6c9;
+  --ink-3: #75839b;
+  --accent: #d8622f;
+  --accent-down: #c2491c;
+  --surface-0: #10151f;
+  --surface-1: #182031;
+  --surface-2: #0d1119;
+  --surface-3: #0b0f16;
+  --line: rgba(233, 238, 246, 0.1);
+  --focus: color-mix(in oklab, var(--blue-300) 55%, transparent);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.4), 0 16px 44px rgba(0, 0, 0, 0.55);
+}
+
+/* Cloud washes — blue-forward and quiet; orange is a whisper, never
+   the murky glow a forced-dark filter makes of the light washes */
+html.dark .clouds {
+  background-image:
+    radial-gradient(70vw 55vh at 80% 20%, rgba(43, 95, 163, 0.16), transparent 62%),
+    radial-gradient(60vw 50vh at 12% 38%, rgba(127, 165, 207, 0.07), transparent 60%),
+    radial-gradient(45vw 38vh at 20% 60%, rgba(194, 73, 28, 0.05), transparent 62%),
+    radial-gradient(65vw 52vh at 85% 78%, rgba(26, 58, 102, 0.22), transparent 65%);
+}
+
+html.dark .site-header {
+  background: rgba(16, 21, 31, 0.6);
+  border-bottom-color: rgba(233, 238, 246, 0.07);
+}
+
+html.dark .site-header.is-condensed {
+  background: rgba(16, 21, 31, 0.88);
+}
+
+html.dark .menu {
+  background: rgba(16, 21, 31, 0.97);
+}
+
+/* Primary pill flips: light plate on dark page, accent on hover */
+html.dark .pill--primary {
+  background: var(--ink);
+  color: #10151f;
+}
+
+html.dark .pill--primary:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+html.dark .pill--primary:active {
+  background: var(--accent-down);
+}
+
+html.dark .skip-link {
+  background: var(--ink);
+  color: #10151f;
+}
+
+html.dark .contact-email {
+  color: var(--blue-300);
+}
+
+html.dark ::selection {
+  background: var(--blue-700);
+}
+
+/* Sunrise veil dawns from the dark page tone */
+html.dark .veil {
+  background: var(--surface-0);
+}
+
+/* 404 shell */
+html.dark .page--404 {
+  background: linear-gradient(180deg, #10151f, #0d1119);
+}
+
+html.dark .nf-wash {
+  background:
+    radial-gradient(50% 60% at 70% 30%, rgba(43, 95, 163, 0.14), transparent 65%),
+    radial-gradient(40% 50% at 20% 75%, rgba(194, 73, 28, 0.05), transparent 60%);
+}
