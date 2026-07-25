@@ -4,25 +4,6 @@ export const reduced =
   matchMedia('(prefers-reduced-motion: reduce)').matches ||
   new URLSearchParams(location.search).has('reduced'); // QA override
 
-/* The luminous light composition is THE design and the default for
-   everyone. The dark theme exists but is strictly opt-in (?dark) —
-   never inferred from prefers-color-scheme, because browsers with
-   forced-dark settings report "dark" even on light systems. */
-export const isDark = new URLSearchParams(location.search).has('dark');
-
-/* Flip the document into the dark composition: token overrides via
-   html.dark, white wordmark on every [data-logo], dark theme-color.
-   Runs pre-paint (module scripts execute before first render). */
-export function applyTheme(): void {
-  if (!isDark) return;
-  document.documentElement.classList.add('dark');
-  document.querySelectorAll<HTMLImageElement>('img[data-logo]').forEach((img) => {
-    img.src = '/logo-white-text.png';
-  });
-  document
-    .querySelector('meta[name="theme-color"]:not([media])')
-    ?.setAttribute('content', '#10151F');
-}
 export const finePointer = matchMedia('(pointer: fine)').matches;
 
 export const isNarrow = () => window.innerWidth <= 900;

@@ -151,6 +151,87 @@ main {
   height: 58px;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Theme toggle — the moon invites dark; the sun leads back */
+.theme-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  cursor: pointer;
+  transition: color var(--dur-micro) var(--ease-fluid);
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
+.theme-toggle svg {
+  display: block;
+  overflow: visible;
+}
+
+.tt-sun,
+.tt-moon {
+  transform-origin: 12px 12px;
+  transition:
+    opacity var(--dur-swift) var(--ease-fluid),
+    transform var(--dur-swift) var(--ease-fluid);
+}
+
+.tt-sun {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.5);
+}
+
+.tt-moon {
+  opacity: 1;
+  transform: rotate(0);
+}
+
+html.dark .tt-sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+html.dark .tt-moon {
+  opacity: 0;
+  transform: rotate(60deg) scale(0.5);
+}
+
+/* the toggle flip glides — brief global colour transition */
+html.theming,
+html.theming body,
+html.theming .site-header,
+html.theming .menu,
+html.theming .mech-card,
+html.theming .pill--primary,
+html.theming .pill--ghost,
+html.theming main,
+html.theming a,
+html.theming p,
+html.theming h1,
+html.theming h2,
+html.theming h3,
+html.theming span,
+html.theming input,
+html.theming textarea,
+html.theming button {
+  transition:
+    background-color 320ms var(--ease-fluid),
+    border-color 320ms var(--ease-fluid),
+    color 320ms var(--ease-fluid) !important;
+}
+
 .header-nav {
   display: flex;
   gap: 40px;
@@ -952,6 +1033,13 @@ main {
 }
 
 /* Comfortable hit targets on touch */
+@media (pointer: coarse) {
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 @media (pointer: coarse) {
   .contact-email,
   .contact-phones a,

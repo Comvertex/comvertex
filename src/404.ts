@@ -4,15 +4,20 @@ import './styles/base.css';
 import './styles/site.css';
 import './styles/dark.css';
 
-import { reduced, isDark, applyTheme } from './modules/env';
+import { reduced } from './modules/env';
+import { applyInitialTheme, initThemeToggle, isDarkNow } from './modules/theme';
 import { initHeader } from './modules/scroll';
 import { initLoadReveals } from './modules/reveals';
 import { initCursor } from './modules/cursor';
+import type { WeaveHandle } from './modules/weave';
 
-applyTheme();
+let weave: WeaveHandle | null = null;
+
+applyInitialTheme();
 initHeader();
 initLoadReveals();
 initCursor();
+initThemeToggle((dark) => weave?.setDark(dark));
 
 /* The weave runs here too — one orange node sits alone, unconnected,
    beside the headline */
@@ -22,10 +27,10 @@ function startWeave(): void {
   if (!canvas) return;
   import('./modules/weave')
     .then(({ createWeave }) => {
-      createWeave({
+      weave = createWeave({
         canvas,
         reduced,
-        dark: isDark,
+        dark: isDarkNow(),
         seed: 404,
         loneAnchor: () => {
           if (!title) return null;

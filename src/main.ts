@@ -4,7 +4,8 @@ import './styles/base.css';
 import './styles/site.css';
 import './styles/dark.css';
 
-import { reduced, finePointer, isDark, applyTheme } from './modules/env';
+import { reduced, finePointer } from './modules/env';
+import { applyInitialTheme, initThemeToggle, isDarkNow } from './modules/theme';
 import { gsap, ScrollTrigger } from './modules/motion';
 import { initScroll, initHeader, initSpy, type SceneId } from './modules/scroll';
 import { initMenu } from './modules/menu';
@@ -31,7 +32,7 @@ function applyMood(id: SceneId): void {
   weave?.setMood(...MOODS[id]);
 }
 
-applyTheme();
+applyInitialTheme();
 
 /* Sunrise gate: first clean arrival this session gets the veil; deep
    links, reduced motion and repeat visits land in final state instead */
@@ -48,6 +49,7 @@ initMenu();
 const { playArrival } = initReveals(arrivalMode);
 initSpy(applyMood);
 initCursor();
+initThemeToggle((dark) => weave?.setDark(dark));
 
 if (sunrise) {
   playSunrise({
@@ -84,7 +86,7 @@ function startWeave(): void {
   if (!canvas) return;
   import('./modules/weave')
     .then(({ createWeave }) => {
-      weave = createWeave({ canvas, reduced, dark: isDark, startPaused: !weaveWanted });
+      weave = createWeave({ canvas, reduced, dark: isDarkNow(), startPaused: !weaveWanted });
       if (weaveWanted) weave.start();
       else setTimeout(() => weave?.start(), 12000); // failsafe if the veil never lands
       applyMood(currentScene);

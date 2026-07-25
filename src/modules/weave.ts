@@ -18,6 +18,8 @@ export interface WeaveHandle {
   setMood(density: number, speed: number): void;
   setFocusRect(rect: DOMRect | null): void;
   landOrangeNode(x: number, y: number): void;
+  /** live palette swap when the visitor flips the theme toggle */
+  setDark(dark: boolean): void;
   /** begin rendering (no-op if already running) — used with startPaused */
   start(): void;
   destroy(): void;
@@ -141,8 +143,8 @@ void main() {
 
 export function createWeave(opts: WeaveOptions): WeaveHandle {
   const { canvas, reduced } = opts;
-  const BLUE = opts.dark ? BLUE_DARK_THEME : BLUE_LIGHT_THEME;
-  const ORANGE = opts.dark ? ORANGE_DARK_THEME : ORANGE_LIGHT_THEME;
+  let BLUE = opts.dark ? BLUE_DARK_THEME : BLUE_LIGHT_THEME;
+  let ORANGE = opts.dark ? ORANGE_DARK_THEME : ORANGE_LIGHT_THEME;
   // DPR cap: ≤2 desktop, ≤1.5 on small screens — fill rate is the
   // dominant cost on weak mobile GPUs and the field reads identically
   let dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
@@ -568,6 +570,14 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
 
   return {
     start,
+    setDark(dark: boolean) {
+      BLUE = dark ? BLUE_DARK_THEME : BLUE_LIGHT_THEME;
+      ORANGE = dark ? ORANGE_DARK_THEME : ORANGE_LIGHT_THEME;
+      lineProgram.uniforms.uAccent.value = [ORANGE[0], ORANGE[1], ORANGE[2]];
+      // running loops pick the new palette up next frame; still frames
+      // (reduced motion, governor-halted) need one explicit repaint
+      if (started && (reduced || halted)) frame(performance.now(), true);
+    },
     setMood(density: number, speed: number) {
       mood.density = density;
       mood.speed = speed;
