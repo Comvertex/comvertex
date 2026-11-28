@@ -108,8 +108,9 @@ async function arrivalSetup(skip: boolean): Promise<() => void> {
 }
 
 /* ── Generic per-element masked rises ───────────────────────── */
-function elementReveals(section: HTMLElement): void {
+function elementReveals(section: HTMLElement, skip?: (el: HTMLElement) => boolean): void {
   section.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+    if (skip?.(el)) return;
     const delay = (parseInt(el.dataset.reveal || '0', 10) / 1000) * k();
     gsap.set(el, { y: 24, autoAlpha: 0 });
     gsap.to(el, {
@@ -124,8 +125,9 @@ function elementReveals(section: HTMLElement): void {
 }
 
 /* ── Rows: hairline draws, then content rises (80ms stagger) ── */
-function rowReveals(section: HTMLElement): void {
+function rowReveals(section: HTMLElement, skip?: (el: HTMLElement) => boolean): void {
   section.querySelectorAll<HTMLElement>('[data-row]').forEach((row) => {
+    if (skip?.(row)) return;
     const delay = (parseInt(row.dataset.row || '0', 10) / 1000) * k();
     const rules = Array.from(row.querySelectorAll<HTMLElement>('.rule'));
     const content = Array.from(row.children).filter(
@@ -166,9 +168,9 @@ function rowReveals(section: HTMLElement): void {
 }
 
 /* ── About card: shadow settles from shadow-1 to shadow-2 ───── */
-function aboutCardShadow(section: HTMLElement): void {
+function aboutCardShadow(section: HTMLElement, skip?: (el: HTMLElement) => boolean): void {
   const card = section.querySelector<HTMLElement>('.mech-card');
-  if (!card) return;
+  if (!card || skip?.(card)) return;
   const s1 = '0 1px 2px rgba(12,30,55,.04), 0 6px 20px rgba(12,30,55,.05)';
   const s2 = '0 2px 4px rgba(12,30,55,.05), 0 16px 44px rgba(12,30,55,.08)';
   gsap.fromTo(
@@ -184,6 +186,29 @@ function aboutCardShadow(section: HTMLElement): void {
 }
 
 export type ArrivalMode = 'auto' | 'deferred' | 'instant';
+
+/* v3 perf: a scene's reveals (hide + ScrollTrigger per element) are set
+   up only when the scene comes within ~1.5 viewports of the screen, not
+   all at boot. Scenes already that close at boot set up immediately,
+   exactly as v2. Setup runs while the scene is still well below the
+   fold, so at normal scroll speed every element is hidden long before
+   it can be seen and rises at the same 'top 88%' trigger as before. If
+   a fast jump outruns the margin, elements already on screen at setup
+   are left in their final state rather than hidden — never a pop. */
+const SETUP_AHEAD = 1.5; // viewports
+let sceneObserver: IntersectionObserver | null = null;
+
+/** route change: stop waiting for scenes that are leaving the DOM */
+export function disposeReveals(): void {
+  sceneObserver?.disconnect();
+  sceneObserver = null;
+}
+
+function setupScene(id: string, section: HTMLElement, skip?: (el: HTMLElement) => boolean): void {
+  elementReveals(section, skip);
+  rowReveals(section, skip);
+  if (id === 'about') aboutCardShadow(section, skip);
+}
 
 export function initReveals(
   arrivalMode: ArrivalMode = 'auto',
@@ -201,6 +226,9 @@ export function initReveals(
   const prepared = arrivalSetup(skipArrival);
   if (arrivalMode === 'auto') prepared.then((play) => play());
 
+  disposeReveals();
+  const vh = window.innerHeight;
+  const later: [string, HTMLElement][] = [];
   ['services', 'portfolio', 'browse', 'about', 'contact'].forEach((id) => {
     const section = document.getElementById(id);
     if (!section) return;
@@ -208,10 +236,28 @@ export function initReveals(
       preReveal(section);
       return;
     }
-    elementReveals(section);
-    rowReveals(section);
-    if (id === 'about') aboutCardShadow(section);
+    if (section.getBoundingClientRect().top < vh * (1 + SETUP_AHEAD)) setupScene(id, section);
+    else later.push([id, section]);
   });
+
+  if (later.length) {
+    // already in view (or passed) when set up late: leave it composed
+    const onScreen = (el: HTMLElement) => el.getBoundingClientRect().top < window.innerHeight;
+    const byEl = new Map(later.map(([id, el]) => [el, id]));
+    sceneObserver = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const section = e.target as HTMLElement;
+          sceneObserver?.unobserve(section);
+          if (!section.isConnected) continue;
+          setupScene(byEl.get(section)!, section, onScreen);
+        }
+      },
+      { rootMargin: `0px 0px ${SETUP_AHEAD * 100}% 0px` },
+    );
+    later.forEach(([, el]) => sceneObserver!.observe(el));
+  }
 
   ScrollTrigger.refresh();
 

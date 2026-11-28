@@ -4,7 +4,7 @@
 import { ScrollTrigger, gsap } from './motion';
 import { reduced, finePointer } from './env';
 import { initSpy, type SceneId } from './scroll';
-import { initReveals, type ArrivalMode } from './reveals';
+import { initReveals, disposeReveals, type ArrivalMode } from './reveals';
 import { initForm } from './form';
 import { revealPage, type PageInfo } from './router';
 import type { WeaveHandle } from './weave';
@@ -124,6 +124,7 @@ export function mountPage(
 export function unmountPage(page: PageInfo, weave: WeaveHandle | null): void {
   ac?.abort();
   ac = null;
+  disposeReveals();
   ScrollTrigger.getAll().forEach((t) => t.kill());
   gsap.killTweensOf(page.main.querySelectorAll('*'));
   document.querySelectorAll('[data-spy].is-active').forEach((l) => l.classList.remove('is-active'));
