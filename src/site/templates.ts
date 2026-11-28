@@ -105,7 +105,7 @@ export function homeBrowseGroups(m: Model): string {
     return (
       `<div class="cg" data-reveal="${120 + i * 60}"><p class="scene-kicker">${TYPE_PLURAL[t]}</p>` +
       `<div class="chips">${top.map((f) => chipHTML(m, f.id, counts.get(f.id))).join('')}` +
-      `<a class="cg-more" href="${graphTypeHref(t)}" aria-label="See all ${TYPE_PLURAL[t].toLowerCase()} in the graph">See all in the graph <span aria-hidden="true">→</span></a>` +
+      `<a class="cg-more" href="${graphTypeHref(t)}">See all in the graph<span class="visually-hidden"> (${TYPE_PLURAL[t].toLowerCase()})</span> <span aria-hidden="true">→</span></a>` +
       `</div></div>`
     );
   }).join('\n');

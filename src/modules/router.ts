@@ -425,14 +425,15 @@ export function revealPage(main: HTMLElement): void {
   blocks.forEach((el, i) => {
     gsap.fromTo(
       el,
-      { autoAlpha: 0, y: 20 },
+      // opacity only: rising blocks (row links included) stay readable
+      { opacity: 0, y: 20 },
       {
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         duration: DUR.reveal * k,
         delay: (0.22 + Math.min(i, 8) * 0.06) * k,
         ease: 'lift',
-        clearProps: 'opacity,visibility,transform',
+        clearProps: 'opacity,transform',
       },
     );
   });

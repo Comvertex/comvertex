@@ -136,7 +136,9 @@ function rowReveals(section: HTMLElement, skip?: (el: HTMLElement) => boolean): 
     const dot = row.querySelector<HTMLElement>('.pf-dot');
 
     gsap.set(rules, { scaleX: 0 });
-    gsap.set(content, { y: 24, autoAlpha: 0 });
+    // opacity, not autoAlpha: waiting rows stay in the accessibility tree,
+    // so a row link always has a readable name (same pixels as before)
+    gsap.set(content, { y: 24, opacity: 0 });
 
     const f = k();
     const tl = gsap.timeline({
@@ -146,7 +148,7 @@ function rowReveals(section: HTMLElement, skip?: (el: HTMLElement) => boolean): 
     tl.to(rules, { scaleX: 1, duration: DUR.reveal * f, ease: 'glide' }, 0);
     tl.to(
       content,
-      { y: 0, autoAlpha: 1, duration: DUR.reveal * f, ease: 'lift', stagger: 0.08 * f },
+      { y: 0, opacity: 1, duration: DUR.reveal * f, ease: 'lift', stagger: 0.08 * f },
       0.24 * f,
     );
     if (dot) {
