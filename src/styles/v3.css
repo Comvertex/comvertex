@@ -911,3 +911,115 @@ html.dark .gv-legend button {
     padding: 12px 0;
   }
 }
+
+/* ── Phones (below 900px): the graph is ambience and feedback, never the
+      control. Chips and rows are the navigation; every one is a 44px+
+      target with 8px between targets. Home is untouched. ───────────── */
+
+.pv-motif-cap,
+.gv-h-phone,
+.gv-phone-only {
+  display: none;
+}
+
+@media (max-width: 899.98px) {
+  /* project + topic pages: an unlabelled motif in a box that reserves
+     exactly its height, so it can never reach the content after it */
+  .pv-graph {
+    height: 200px;
+    min-height: 0;
+    margin-top: 40px;
+  }
+
+  .pv-motif-cap {
+    display: block;
+    margin: 12px 0 0;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .pv-conn {
+    margin-top: 40px;
+  }
+
+  .pv .chips,
+  .gv .chips {
+    gap: 8px;
+  }
+
+  .pv .chip,
+  .gv .chip,
+  .gv-legend button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 16px;
+  }
+
+  .pv-back {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  /* stacked row links: 8px between targets */
+  .pv .pf-rows,
+  .pv .pv-sub .svc-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* graph page: backdrop band, then the filters, then the list */
+  .gv-h-mouse,
+  .gv-h-touch {
+    display: none;
+  }
+
+  .gv-h-phone {
+    display: inline;
+  }
+
+  .gv-phone-only {
+    display: inline-flex;
+  }
+
+  .gv-sel {
+    display: none !important;
+  }
+
+  .gv-index .cg.is-off {
+    display: none;
+  }
+
+  .gv-index .chips {
+    flex-direction: column;
+  }
+
+  .gv-index .chip {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: var(--radius-2);
+  }
+}
+
+@media (max-width: 899.98px) and (scripting: enabled) {
+  .gv-stage {
+    height: auto;
+    min-height: 0;
+    padding: calc(46svh - 78px) 24px 0;
+  }
+
+  .gv-legend {
+    position: static;
+    margin: 0 0 8px;
+  }
+
+  .gv-index {
+    padding-top: 40px;
+  }
+}

@@ -43,6 +43,10 @@ export function currentMood(): [number, number] {
   return MOODS[currentScene];
 }
 
+/** below 900px the graph is ambience and feedback, never the control:
+    no canvas hit-testing at all on those widths */
+const phone = () => window.innerWidth < 900;
+
 /** UI under the pointer — never a graph pick */
 const uiTarget = (t: EventTarget | null) =>
   !!(t as Element | null)?.closest?.(
@@ -133,14 +137,32 @@ export function unmountPage(page: PageInfo, weave: WeaveHandle | null): void {
   weave?.highlight(null);
 }
 
-/* ── local pages: the cluster beside the title is clickable ── */
+/* ── local pages: the cluster beside the title is clickable (desktop);
+      on phones the chips are the navigation and a pressed chip lights
+      its dot and link in the motif ── */
 function mountLocal(env: PageEnv, signal: AbortSignal): void {
   const w = env.weave;
+  const main = document.getElementById('main');
+  main?.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (!phone()) return;
+      const chip = (e.target as Element).closest<HTMLElement>('.chip[data-node], .pf-row[data-node], .svc-row[data-node]');
+      if (chip) w()?.highlight(chip.dataset.node ?? null);
+    },
+    { signal, passive: true },
+  );
+  const release = () => {
+    if (phone()) w()?.highlight(null);
+  };
+  main?.addEventListener('pointerup', release, { signal, passive: true });
+  main?.addEventListener('pointercancel', release, { signal, passive: true });
+
   if (!matchMedia('(hover: hover)').matches) {
     window.addEventListener(
       'pointerup',
       (e) => {
-        if (uiTarget(e.target)) return;
+        if (phone() || uiTarget(e.target)) return;
         const id = w()?.pick(e.clientX, e.clientY, true);
         const href = id ? env.hrefOf(id) : null;
         if (href) env.navigate(href);
@@ -152,7 +174,7 @@ function mountLocal(env: PageEnv, signal: AbortSignal): void {
   window.addEventListener(
     'pointermove',
     (e) => {
-      if (uiTarget(e.target)) return;
+      if (phone() || uiTarget(e.target)) return;
       const id = w()?.pick(e.clientX, e.clientY) ?? null;
       w()?.hover(id);
       document.body.style.cursor = id ? 'pointer' : '';
@@ -162,7 +184,7 @@ function mountLocal(env: PageEnv, signal: AbortSignal): void {
   window.addEventListener(
     'click',
     (e) => {
-      if (uiTarget(e.target)) return;
+      if (phone() || uiTarget(e.target)) return;
       const id = w()?.pick(e.clientX, e.clientY);
       const href = id ? env.hrefOf(id) : null;
       if (href) env.navigate(href);
@@ -179,6 +201,12 @@ function mountGraph(main: HTMLElement, env: PageEnv, signal: AbortSignal): void 
     if (!el.classList.contains('gv-sel')) el.hidden = false;
   });
   const legend = main.querySelector('.gv-legend');
+  // phones: the list under the filters shows the selected type only
+  // (CSS applies .is-off below 900px; the desktop list stays complete)
+  const listFor = (type: string | null) =>
+    main.querySelectorAll<HTMLElement>('.gv-index .cg[data-type]').forEach((g) => {
+      g.classList.toggle('is-off', !!type && g.dataset.type !== type);
+    });
   legend?.addEventListener(
     'click',
     (e) => {
@@ -186,6 +214,7 @@ function mountGraph(main: HTMLElement, env: PageEnv, signal: AbortSignal): void 
       if (!b) return;
       legend.querySelectorAll('button').forEach((q) => q.setAttribute('aria-pressed', String(q === b)));
       w()?.setFilter(b.dataset.filter || null);
+      listFor(b.dataset.filter || null);
     },
     { signal },
   );
@@ -197,6 +226,7 @@ function mountGraph(main: HTMLElement, env: PageEnv, signal: AbortSignal): void 
   if (legend && preBtn) {
     legend.querySelectorAll('button').forEach((q) => q.setAttribute('aria-pressed', String(q === preBtn)));
     w()?.setFilter(preType);
+    listFor(preType);
   }
 
   const sel = main.querySelector<HTMLElement>('.gv-sel');
@@ -222,7 +252,7 @@ function mountGraph(main: HTMLElement, env: PageEnv, signal: AbortSignal): void 
         w()?.dragMove(e.clientX, e.clientY);
         return;
       }
-      if (e.pointerType === 'touch' || uiTarget(e.target)) return;
+      if (phone() || e.pointerType === 'touch' || uiTarget(e.target)) return;
       const id = w()?.pick(e.clientX, e.clientY) ?? null;
       w()?.hover(id);
       document.body.style.cursor = id ? 'pointer' : '';
@@ -232,7 +262,7 @@ function mountGraph(main: HTMLElement, env: PageEnv, signal: AbortSignal): void 
   window.addEventListener(
     'pointerdown',
     (e) => {
-      if (uiTarget(e.target)) {
+      if (phone() || uiTarget(e.target)) {
         down = null;
         return;
       }

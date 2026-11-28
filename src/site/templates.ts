@@ -119,6 +119,12 @@ export const SERVICE_ARENAS = [
   'operations-growth',
 ];
 
+/** "39 connections" — the phone motif's caption (graph neighbours) */
+const connections = (m: Model, id: string) => {
+  const n = m.neighbours(id).length;
+  return `${n} connection${n === 1 ? '' : 's'}`;
+};
+
 /* ── Page heads ────────────────────────────────────────────── */
 
 export interface Head {
@@ -159,6 +165,7 @@ export function projectPage(m: Model, p: Project): { main: string; head: Head } 
       <dl class="pv-meta" data-pv><div><dt>Role</dt><dd>${esc(p.role)}</dd></div><div><dt>Status</dt><dd>${esc(p.status)}</dd></div></dl>
     </div>
     <div class="pv-graph" data-graph-box aria-hidden="true"></div>
+    <p class="pv-motif-cap">${connections(m, p.slug)}</p>
   </div>
   <section class="pv-conn" data-pv aria-label="Connections">${groupsHTML(m, p.links)}</section>
   ${facts.length ? `<div class="pv-facts" data-pv>${facts.map((f) => `<div class="pv-fact"><strong>${esc(f.value)}</strong><span>${esc(f.label)}</span></div>`).join('')}</div>` : ''}
@@ -244,6 +251,7 @@ export function lensPage(m: Model, f: Facet): { main: string; head: Head } {
       ${parent}
     </div>
     <div class="pv-graph" data-graph-box aria-hidden="true"></div>
+    <p class="pv-motif-cap">${connections(m, f.id)}</p>
   </div>
   ${practice}
   <section class="pv-sub" data-pv>
@@ -278,12 +286,13 @@ export function graphPage(m: Model): { main: string; head: Head } {
   const typesInUse = TYPE_ORDER.filter((t) => m.facets.some((f) => f.type === t));
   const legend =
     `<button type="button" data-filter="" aria-pressed="true">All</button>` +
+    `<button type="button" data-filter="project" aria-pressed="false" class="gv-phone-only">Projects</button>` +
     typesInUse
       .map((t) => `<button type="button" data-filter="${t}" aria-pressed="false">${TYPE_PLURAL[t]}</button>`)
       .join('');
 
   const group = (title: string, links: string, id: string) =>
-    `<div class="cg" id="${id}"><p class="scene-kicker">${title}</p><div class="chips">${links}</div></div>`;
+    `<div class="cg" id="${id}" data-type="${id.replace(/^all-/, '')}"><p class="scene-kicker">${title}</p><div class="chips">${links}</div></div>`;
 
   const list =
     group(
@@ -310,7 +319,7 @@ export function graphPage(m: Model): { main: string; head: Head } {
 <div class="gv" data-route="graph">
   <div class="gv-stage">
     <h1 class="gv-title" tabindex="-1">The graph</h1>
-    <p class="gv-hint" data-pv><span class="gv-h-mouse">Hover to trace · click to open · drag to rearrange</span><span class="gv-h-touch">Tap a node to trace it · tap again to open</span></p>
+    <p class="gv-hint" data-pv><span class="gv-h-mouse">Hover to trace · click to open · drag to rearrange</span><span class="gv-h-touch">Tap a node to trace it · tap again to open</span><span class="gv-h-phone">Pick a type below to light it up</span></p>
     <div class="gv-legend" role="group" aria-label="Highlight a kind of node" data-js-only hidden>${legend}</div>
     <div class="gv-sel" data-js-only hidden><span class="gv-sel-label"></span><a class="gv-sel-open" href="#">Open →</a></div>
   </div>

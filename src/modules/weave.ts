@@ -458,6 +458,11 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
       const ldpr = Math.min(window.devicePixelRatio || 1, 2);
       opts.labels.width = Math.round(w * ldpr);
       opts.labels.height = Math.round(h * ldpr);
+      // same CSS box as the WebGL canvas (OGL sizes it in px). A 100lvh
+      // label layer stretched against an innerHeight-sized field on
+      // phones with the URL bar showing — labels drifted off their dots
+      opts.labels.style.width = `${w}px`;
+      opts.labels.style.height = `${h}px`;
       labelCtx.setTransform(ldpr, 0, 0, ldpr, 0, 0);
       labelsDirty = true;
     }
@@ -603,9 +608,18 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
     G.laid = true;
   };
 
+  /** below 900px the graph is ambience and feedback, never the control */
+  const phone = () => w < 900;
+
   const frameBox = () => {
-    const m = w < 900;
-    return { cx: w / 2, cy: h / 2 + (m ? 0 : 12), sx: w * 0.4, sy: (h - (m ? 250 : 220)) * 0.46 };
+    if (phone()) {
+      // backdrop band under the header + title, above the filters (the
+      // graph page reserves it: the filters start 46svh from the top)
+      const top = 78 + 64;
+      const bottom = Math.max(top + 120, h * 0.46 - 12);
+      return { cx: w / 2, cy: (top + bottom) / 2, sx: w * 0.42, sy: Math.max(40, (bottom - top) / 2 - 14) };
+    }
+    return { cx: w / 2, cy: h / 2 + 12, sx: w * 0.4, sy: (h - 220) * 0.46 };
   };
 
   const setAnchor = (b: AnchorBox) => {
@@ -627,6 +641,16 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
       x: anchor.x + rg.side * anchor.rx * (0.35 + 0.65 * Math.sqrt(Math.max(0, 1 - yn * yn))),
       y: ay + dy,
     };
+  };
+
+  /** phone motif: current node centred, neighbours on two short arcs
+      inside the fixed 200px box (never wider/taller than the box) */
+  const motifPos = (rg: { side: number; row: number; cnt: number }, ay: number) => {
+    const span = Math.min(150, 24 + rg.cnt * 9) * (Math.PI / 180);
+    const th = rg.cnt > 1 ? -span / 2 + (span * rg.row) / (rg.cnt - 1) : 0;
+    const rx = Math.min(anchor.w * 0.32, 120);
+    const ry = Math.min(anchor.h * 0.44, 88);
+    return { x: anchor.x + rg.side * rx * Math.cos(th), y: ay + ry * Math.sin(th) };
   };
 
   /** the active highlight: hovered / selected / external, with neighbours */
@@ -752,7 +776,8 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
             tl = t === 'project' || t === 'arena' ? 1 : t === 'method' ? 0.7 : 0.5;
             if (filter) tl = t === filter ? 1 : 0;
             if (hi) tl = hi.s.has(i) ? 1 : 0;
-            if (w < 900 && !hi && !filter) tl = t === 'project' ? 1 : 0;
+            // phone: no labels except on the highlighted type
+            if (phone()) tl = filter && t === filter ? 1 : 0;
           } else if (mode === 'local' && anchor.set && (i === curIdx || rg)) {
             capT = 1;
             va = 1;
@@ -761,10 +786,10 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
               gx = anchor.x;
               gy = ay;
             } else if (rg) {
-              const q = ringPos(rg, ay);
+              const q = phone() ? motifPos(rg, ay) : ringPos(rg, ay);
               gx = q.x;
               gy = q.y;
-              tl = 1;
+              tl = phone() ? 0 : 1;
               if (hi && hi.h !== curIdx && hi.h !== i && ring.has(hi.h)) dimT = 0.4;
             }
           } else if (mode === 'ambient' && hi && hi.s.has(i)) {
@@ -895,7 +920,8 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
         const t = G && i < T ? G.nodes[i].type : 'filler';
         const on = !!G && i < T && (i === hot || i === curIdx) && (e > 0.5 || mode === 'ambient');
         const big = mode === 'focus' ? 1.25 : 1;
-        const sr = (NODE_R[t] ?? 2.5) * big * (on && e > 0.5 ? 1.25 : 1);
+        const motif = mode === 'local' && phone();
+        const sr = (motif ? (i === curIdx ? 3.6 : 2) : (NODE_R[t] ?? 2.5) * big) * (on && e > 0.5 ? 1.25 : 1);
         const fr = n.r * (1 + 0.4 * n.g); // v2 sizing for weave dots
         const rr = fr + (sr - fr) * (mode === 'ambient' ? 0 : e);
         sizeData[i] = Math.max(2, rr * 2 * dpr);
@@ -936,7 +962,7 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
       }
       const s = MAX_NODES + 1;
       const t = G.nodes[curIdx].type;
-      const rr = (NODE_R[t] ?? 2.5) * 1.25 + 7;
+      const rr = phone() ? 3.6 * 1.25 + 5 : (NODE_R[t] ?? 2.5) * 1.25 + 7;
       posData[s * 2] = posData[curIdx * 2];
       posData[s * 2 + 1] = posData[curIdx * 2 + 1];
       sizeData[s] = rr * 2 * dpr;
@@ -1323,7 +1349,7 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
       kick();
     },
     pick(x: number, y: number, touch = false): string | null {
-      if (!G || mode === 'ambient') return null;
+      if (!G || mode === 'ambient' || phone()) return null;
       let best = -1;
       let bd = (touch ? 26 : 16) ** 2;
       for (let i = 0; i < G.tagged; i++) {
