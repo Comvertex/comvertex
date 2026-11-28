@@ -3,6 +3,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/site.css';
 import './styles/dark.css';
+import './styles/v3.css';
 
 import { reduced, finePointer } from './modules/env';
 import { applyInitialTheme, initThemeToggle, isDarkNow } from './modules/theme';
@@ -36,7 +37,8 @@ applyInitialTheme();
 
 /* Sunrise gate: first clean arrival this session gets the veil; deep
    links, reduced motion and repeat visits land in final state instead */
-const deepLink = location.hash.length > 1;
+const isHome = !!document.getElementById('arrival');
+const deepLink = !isHome || location.hash.length > 1;
 const sunrise = !reduced && !deepLink && !sunriseSeen();
 markSunriseSeen();
 // non-sunrise loads still play the arrival reveal — the page always
