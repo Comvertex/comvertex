@@ -124,3 +124,11 @@ const ro = new ResizeObserver(() => {
 });
 ro.observe(document.body);
 document.fonts.addEventListener('loadingdone', () => ScrollTrigger.refresh());
+
+/* QA: ?weavecheck — v3 weave at rest vs the verbatim v2 weave, buffer
+   for buffer (see modules/weavecheck.ts). Never loaded otherwise. */
+if (new URLSearchParams(location.search).has('weavecheck')) {
+  window.addEventListener('load', () => {
+    setTimeout(() => void import('./modules/weavecheck').then((m) => m.runWeaveCheck()), 300);
+  });
+}
