@@ -140,10 +140,10 @@ export function projectPage(m: Model, p: Project): { main: string; head: Head } 
     .map((r) => r.q);
 
   const steps =
-    `<div class="pv-step svc-row" data-pv><span class="rule" aria-hidden="true"></span><span class="svc-idx">01</span><h3>The bottleneck</h3><p>${esc(p.bottleneck)}</p></div>` +
-    `<div class="pv-step svc-row" data-pv><span class="rule" aria-hidden="true"></span><span class="svc-idx">02</span><h3>The priorities</h3>${li(p.priorities)}</div>` +
-    `<div class="pv-step svc-row" data-pv><span class="rule" aria-hidden="true"></span><span class="svc-idx">03</span><h3>The removal</h3>${li(p.removal)}</div>` +
-    `<div class="pv-step pv-step--result svc-row" data-pv><span class="rule" aria-hidden="true"></span><span class="rule rule--btm" aria-hidden="true"></span><span class="svc-idx">04</span><h3>The result</h3><p>${esc(p.result)}</p></div>`;
+    `<div class="pv-step svc-row" data-pv><span class="rule" aria-hidden="true"></span><span class="svc-idx">01</span><h2>The bottleneck</h2><p>${esc(p.bottleneck)}</p></div>` +
+    `<div class="pv-step svc-row" data-pv><span class="rule" aria-hidden="true"></span><span class="svc-idx">02</span><h2>The priorities</h2>${li(p.priorities)}</div>` +
+    `<div class="pv-step svc-row" data-pv><span class="rule" aria-hidden="true"></span><span class="svc-idx">03</span><h2>The removal</h2>${li(p.removal)}</div>` +
+    `<div class="pv-step pv-step--result svc-row" data-pv><span class="rule" aria-hidden="true"></span><span class="rule rule--btm" aria-hidden="true"></span><span class="svc-idx">04</span><h2>The result</h2><p>${esc(p.result)}</p></div>`;
 
   const facts = p.facts.slice(0, 4);
 
@@ -207,7 +207,7 @@ export function lensPage(m: Model, f: Facet): { main: string; head: Head } {
         (mt, i) =>
           `<a class="svc-row" href="${m.hrefOf(mt.id)}" data-node="${mt.id}"><span class="rule" aria-hidden="true"></span>${
             i === methods.length - 1 ? '<span class="rule rule--btm" aria-hidden="true"></span>' : ''
-          }<span class="svc-idx">${pad2(i + 1)}</span><h3>${esc(mt.label)}</h3><div><p>${esc(
+          }<span class="svc-idx">${pad2(i + 1)}</span><h2>${esc(mt.label)}</h2><div><p>${esc(
             mt.description ?? '',
           )}</p><span class="svc-where">${m
             .projectsOf(mt.id)
