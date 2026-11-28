@@ -147,7 +147,7 @@ function mountLocal(env: PageEnv, signal: AbortSignal): void {
     'pointerdown',
     (e) => {
       if (!phone()) return;
-      const chip = (e.target as Element).closest<HTMLElement>('.chip[data-node], .pf-row[data-node], .svc-row[data-node]');
+      const chip = (e.target as Element).closest<HTMLElement>('.chip[data-node], .pf-row[data-node], .svc-row[data-node], .pv-did-link[data-node]');
       if (chip) w()?.highlight(chip.dataset.node ?? null);
     },
     { signal, passive: true },

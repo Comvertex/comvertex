@@ -4,13 +4,15 @@
    opens an overlay: one input, live suggestions on every keystroke.
 
    · Topics: a facet matches when every typed word is a prefix of some
-     word in its label or aliases. Ranked by N (projects evidencing it),
-     then label matches before alias-only, then alphabetical. Top 8.
-   · Mentioned in: published projects whose text contains the typed
-     phrase (≥ 2 chars), by sector tag, with a snippet and N mentions,
-     ranked by N. Top 5.
+     word in its label, aliases or description. Ranked by N (projects
+     evidencing it), then label matches before the rest, then
+     alphabetical. Top 8.
+   · Mentioned in: published projects whose text (copy and linkNotes)
+     contains the typed phrase (≥ 2 chars), by sector tag, with a snippet
+     and N mentions, ranked by N. Top 5.
    · The index is built at build time from the filtered data
-     (/search-index.json): no project names, no slugs as text, no notes.
+     (/search-index.json): no project names, no slugs as text, never an
+     internalNote.
    · Combobox + listbox, aria-activedescendant, focus trapped while
      open and returned on close. The selected suggestion is highlighted
      in the background field, exactly like hovering it. */
@@ -23,6 +25,7 @@ interface Topic {
   type: string;
   label: string;
   aliases: string[];
+  description?: string;
   n: number;
   href: string;
 }
@@ -101,7 +104,7 @@ export function prepare(ix: Index): Prepared {
     topics: ix.topics.map((f) => ({
       ...f,
       lw: words(f.label),
-      w: words(f.label + ' ' + f.aliases.join(' ')),
+      w: words(f.label + ' ' + f.aliases.join(' ') + ' ' + (f.description ?? '')),
     })),
     projects: ix.projects.map((p) => ({ ...p, low: p.lines.map((l) => l.toLowerCase()) })),
   };

@@ -30,6 +30,9 @@ export interface Project {
   removal: string[];
   result: string;
   links: string[];
+  /** facet id → one first-person sentence: what was done with that topic
+      here. Public copy, shown outside the project page, so never a name */
+  linkNotes?: Record<string, string>;
 }
 
 export interface RawData {
@@ -99,7 +102,13 @@ export function buildModel(raw: RawData, opts: { includeUnpublished: boolean }):
   facets = facets.filter((f) => f.type !== 'method' || (f.arena && ids.has(f.arena)));
   const facetIds = new Set(facets.map((f) => f.id));
   // keep project link lists consistent with the surviving facets
-  const cleanProjects = projects.map((p) => ({ ...p, links: p.links.filter((l) => facetIds.has(l)) }));
+  const cleanProjects = projects.map((p) => ({
+    ...p,
+    links: p.links.filter((l) => facetIds.has(l)),
+    linkNotes: Object.fromEntries(
+      Object.entries(p.linkNotes ?? {}).filter(([k]) => facetIds.has(k) && p.links.includes(k)),
+    ),
+  }));
 
   const facet = new Map(facets.map((f) => [f.id, f]));
   const project = new Map(cleanProjects.map((p) => [p.slug, p]));
@@ -197,6 +206,7 @@ export interface SearchTopic {
   type: FacetType;
   label: string;
   aliases: string[];
+  description: string;
   n: number;
   href: string;
 }
@@ -218,6 +228,7 @@ export function searchPayload(m: Model): SearchPayload {
       type: f.type,
       label: f.label,
       aliases: f.aliases ?? [],
+      description: f.description ?? '',
       n: m.projectsOf(f.id).length,
       href: m.hrefOf(f.id),
     })),
@@ -235,6 +246,7 @@ export function searchPayload(m: Model): SearchPayload {
         ...p.removal,
         p.result,
         ...p.facts.map((f) => f.label),
+        ...Object.values(p.linkNotes ?? {}),
       ].filter(Boolean),
     })),
   };

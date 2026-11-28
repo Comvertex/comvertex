@@ -71,7 +71,7 @@ export function groupsHTML(m: Model, ids: string[], counts?: Map<string, number>
     const list = ids.filter((id) => m.facet.get(id)?.type === t);
     if (!list.length) return '';
     return (
-      `<div class="cg"><p class="scene-kicker">${TYPE_PLURAL[t]}</p>` +
+      `<div class="cg" data-type="${t}"><p class="scene-kicker">${TYPE_PLURAL[t]}</p>` +
       `<div class="chips">${list.map((id) => chipHTML(m, id, counts?.get(id))).join('')}</div></div>`
     );
   }).join('');
@@ -118,6 +118,41 @@ export const SERVICE_ARENAS = [
   'ecommerce-platforms',
   'operations-growth',
 ];
+
+/** the four kinds of topic that carry a linkNotes sentence per project */
+const NOTED_TYPES: FacetType[] = ['skill', 'stack', 'challenge', 'industry'];
+
+/** project page: "What I did here" — each typed topic as a link plus
+    what was done with it. Every typed link is listed (note or not), so
+    on phones it can replace those four chip groups as the navigation */
+function didHere(m: Model, p: Project): string {
+  const groups = NOTED_TYPES.map((t) => {
+    const ids = p.links.filter((id) => m.facet.get(id)?.type === t);
+    if (!ids.length) return '';
+    const items = ids
+      .map((id) => {
+        const note = p.linkNotes?.[id];
+        return (
+          `<li><a class="pv-did-link" href="${m.hrefOf(id)}" data-node="${id}">${esc(m.facet.get(id)!.label)}</a>` +
+          (note ? `<p>${esc(note)}</p>` : '') +
+          `</li>`
+        );
+      })
+      .join('');
+    return `<div class="cg pv-did-group" data-type="${t}"><h3 class="scene-kicker">${TYPE_PLURAL[t]}</h3><ul class="pv-did-list">${items}</ul></div>`;
+  }).join('');
+  if (!groups) return '';
+  return `<section class="pv-did" data-pv aria-labelledby="pv-did-h">
+    <h2 id="pv-did-h">What I did here</h2>
+    ${groups}
+  </section>`;
+}
+
+/** first sentence of a description, for meta */
+const firstSentence = (t: string) => {
+  const m = t.match(/^[\s\S]*?[.!?](?=\s|$)/);
+  return (m ? m[0] : t).trim();
+};
 
 /** "39 connections" — the phone motif's caption (graph neighbours) */
 const connections = (m: Model, id: string) => {
@@ -170,6 +205,7 @@ export function projectPage(m: Model, p: Project): { main: string; head: Head } 
   <section class="pv-conn" data-pv aria-label="Connections">${groupsHTML(m, p.links)}</section>
   ${facts.length ? `<div class="pv-facts" data-pv>${facts.map((f) => `<div class="pv-fact"><strong>${esc(f.value)}</strong><span>${esc(f.label)}</span></div>`).join('')}</div>` : ''}
   <div class="pv-steps svc-rows">${steps}</div>
+  ${didHere(m, p)}
   ${
     related.length
       ? `<section class="pv-more" data-pv>
@@ -247,7 +283,8 @@ export function lensPage(m: Model, f: Facet): { main: string; head: Head } {
       <p class="pv-tag pf-sector"><span class="pf-dot" aria-hidden="true"></span><span class="pf-tag">${TYPE_LABEL[f.type]}</span></p>
       <div class="pv-rule" aria-hidden="true"></div>
       <h1 class="pv-name" tabindex="-1"><span class="pv-mask"><span>${esc(f.label)}</span></span></h1>
-      <p class="pv-lede" data-pv>${f.description ? esc(f.description) + ' ' : ''}${evidenced}</p>
+      ${f.description ? `<p class="pv-lede" data-pv>${esc(f.description)}</p>` : ''}
+      <p class="pv-evidence" data-pv>${evidenced}</p>
       ${parent}
     </div>
     <div class="pv-graph" data-graph-box aria-hidden="true"></div>
@@ -256,7 +293,7 @@ export function lensPage(m: Model, f: Facet): { main: string; head: Head } {
   ${practice}
   <section class="pv-sub" data-pv>
     <p class="scene-kicker">${ai ? 'Where it shows up · and what the agents actually do there' : 'Where it shows up'}</p>
-    <div class="pf-rows">${rowsHTML(m, ps, ai ? (p) => p.aiSentence || p.rowSummary : undefined)}</div>
+    <div class="pf-rows">${rowsHTML(m, ps, (p) => p.linkNotes?.[f.id] || (ai && p.aiSentence) || p.rowSummary)}</div>
   </section>
   ${
     top.length
@@ -273,7 +310,7 @@ export function lensPage(m: Model, f: Facet): { main: string; head: Head } {
     main,
     head: {
       title: `${f.label} · ${TYPE_LABEL[f.type]} · Comvertex`,
-      description: `${f.description ? f.description + ' ' : ''}${evidenced}`,
+      description: f.description ? firstSentence(f.description) : evidenced,
       path: m.hrefOf(f.id),
       index: f.type === 'arena' || f.type === 'method',
     },
