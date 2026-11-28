@@ -64,8 +64,12 @@ export interface WeaveHandle {
   setRoute(mode: GraphMode, cur: string | null, pre?: AnchorBox | null, preScroll?: number): void;
   /** live measure of the cluster box once the page is mounted */
   setAnchorSource(fn: (() => AnchorBox | null) | null): void;
-  /** the new page is in place at its final scroll — track it rigidly */
-  thaw(): void;
+  /** the new page is in place at its final scroll — track it rigidly.
+      `jumped`: the scroll was just set by a route change (not the
+      visitor), so the field's parallax absorbs it instead of jumping */
+  thaw(jumped?: boolean): void;
+  /** next frame lands every capture in its final state (direct loads) */
+  snap(): void;
   /** row/chip/search highlight; landEl: the row dot the node lands on */
   highlight(id: string | null, landEl?: Element | null): void;
   hover(id: string | null): void;
@@ -220,6 +224,11 @@ void main() {
 `;
 
 /* local cluster: neighbour order, top to bottom */
+/* retarget spring, per 60fps frame: ω ≈ 0.14, critically damped */
+const SPRING_K = 0.02;
+const SPRING_C = 2 * Math.sqrt(SPRING_K);
+const GOAL_EASE = 0.1;
+
 const RING_ORDER = ['project', 'arena', 'method', 'industry', 'challenge', 'skill', 'stack'];
 const NODE_R: Record<string, number> = { project: 4.6, arena: 4, method: 3.1 };
 
@@ -332,6 +341,10 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
   const la = new Float32Array(MAX_NODES); // label alpha
   const sx = new Float32Array(MAX_NODES); // smoothed target, viewport px
   const sy = new Float32Array(MAX_NODES);
+  const svx = new Float32Array(MAX_NODES); // target velocity (spring)
+  const svy = new Float32Array(MAX_NODES);
+  const gsx = new Float32Array(MAX_NODES); // eased goal the spring chases
+  const gsy = new Float32Array(MAX_NODES);
   const held = new Uint8Array(MAX_NODES); // 1 while a target is live
   const docAnchored = new Uint8Array(MAX_NODES); // target tracks page scroll
 
@@ -362,8 +375,16 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
   let anchorSource: (() => AnchorBox | null) | null = null;
   let frozenScroll: number | null = null; // pre-measured, page not yet shown
   let lastScroll = window.scrollY;
+  // route changes jump the scroll (restored / reset); the field must not
+  // jump with it, so the parallax absorbs those jumps. 0 until a route
+  // change, so (scrollY - 0) is scrollY exactly — the v2 field.
+  let parallaxShift = 0;
+  // while a route change is in flight the field holds its parallax: any
+  // scroll the swap makes is absorbed at thaw (null = not in transit)
+  let transitScroll: number | null = null;
   let labelsDirty = false;
   let monoFont = 'monospace';
+  let snapNext = false;
 
   let w = 0;
   let h = 0;
@@ -648,7 +669,7 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
     }
 
     const activeCount = Math.min(MAX_NODES, Math.round(baseCount * mood.dCur * densityScale));
-    const scrollOff = (window.scrollY * 0.3) % fieldH;
+    const scrollOff = (((transitScroll ?? window.scrollY) - parallaxShift) * 0.3) % fieldH;
     const px = ptr.x * w;
     const py = ptr.y * h;
     const lone = opts.loneAnchor ? opts.loneAnchor() : null;
@@ -657,8 +678,10 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
     const T = G ? G.tagged : 0;
     const hi = G ? hiSet() : null;
     const hot = hi ? hi.h : -1;
-    const ease = reduced ? 1 : Math.min(1, 0.075 * step);
-    const easeT = reduced ? 1 : Math.min(1, 0.12 * step);
+    const snapNow = snapNext && !!G && (mode !== 'local' || anchor.set);
+    if (snapNow) snapNext = false;
+    const ease = reduced || snapNow ? 1 : Math.min(1, 0.075 * step);
+    const easeT = reduced || snapNow ? 1 : Math.min(1, 0.12 * step);
     const scrollNow = window.scrollY;
     const dS = scrollNow - lastScroll;
     lastScroll = scrollNow;
@@ -802,23 +825,35 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
           gy = dragPt.y;
         }
         if (capT > 0) {
-          if (!held[i]) {
+          if (!held[i] || dragIdx === i || easeT === 1) {
             // fresh capture: the target starts where it should end up
-            sx[i] = gx;
-            sy[i] = gy;
+            // (and drags, reduced motion and snaps go straight there)
+            sx[i] = gsx[i] = gx;
+            sy[i] = gsy[i] = gy;
+            svx[i] = 0;
+            svy[i] = 0;
           } else {
-            // rigid with page scroll once the page is live, then glide
-            if (docT && docAnchored[i] && frozenScroll == null) sy[i] -= dS;
-            const k = dragIdx === i ? 1 : easeT;
-            sx[i] += (gx - sx[i]) * k;
-            sy[i] += (gy - sy[i]) * k;
+            // rigid with page scroll once the page is live
+            if (docT && docAnchored[i] && frozenScroll == null) {
+              sy[i] -= dS;
+              gsy[i] -= dS;
+            }
+            // retarget: the goal eases in, a critically damped spring
+            // chases it — velocity and acceleration both start from
+            // zero, no overshoot; a node never leaps toward a new home
+            const st = Math.min(step, 2);
+            gsx[i] += (gx - gsx[i]) * GOAL_EASE * st;
+            gsy[i] += (gy - gsy[i]) * GOAL_EASE * st;
+            svx[i] += (SPRING_K * (gsx[i] - sx[i]) - SPRING_C * svx[i]) * st;
+            svy[i] += (SPRING_K * (gsy[i] - sy[i]) - SPRING_C * svy[i]) * st;
+            sx[i] += svx[i] * st;
+            sy[i] += svy[i] * st;
           }
           held[i] = 1;
           docAnchored[i] = docT;
-        } else if (held[i] && docAnchored[i] && frozenScroll == null) {
-          // released from a page: the remembered target rides the scroll
-          sy[i] -= dS;
         }
+        // released: the remembered target holds still in the viewport
+        // while the particle eases back into the flow
         cap[i] += (capT - cap[i]) * ease;
         const c = cap[i];
         const e = c * c * (3 - 2 * c);
@@ -1252,13 +1287,20 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
         L.forEach((i, row) => ring.set(i, { side: -1, row, cnt: L.length }));
       }
       lastScroll = window.scrollY;
+      transitScroll = window.scrollY;
       kick();
     },
     setAnchorSource(fn) {
       anchorSource = fn;
       kick();
     },
-    thaw() {
+    snap() {
+      snapNext = true;
+      kick();
+    },
+    thaw(jumped = false) {
+      if (jumped && transitScroll != null) parallaxShift += window.scrollY - transitScroll;
+      transitScroll = null;
       lastScroll = window.scrollY;
       frozenScroll = null;
       kick();
@@ -1338,6 +1380,11 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
       iColorData,
       iFlowData,
       seg: lineGeo.instancedCount,
+      cap,
+      ce,
+      sx,
+      sy,
+      held,
     });
   }
 

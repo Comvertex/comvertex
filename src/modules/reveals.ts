@@ -6,7 +6,7 @@
 import { gsap, ScrollTrigger } from './motion';
 import { reduced, isNarrow, DUR } from './env';
 
-const SCENES = ['arrival', 'services', 'portfolio', 'about', 'contact'];
+const SCENES = ['arrival', 'services', 'portfolio', 'browse', 'about', 'contact'];
 
 const k = () => (isNarrow() ? 0.8 : 1);
 
@@ -185,19 +185,23 @@ function aboutCardShadow(section: HTMLElement): void {
 
 export type ArrivalMode = 'auto' | 'deferred' | 'instant';
 
-export function initReveals(arrivalMode: ArrivalMode = 'auto'): {
+export function initReveals(
+  arrivalMode: ArrivalMode = 'auto',
+  /** v3: returning to home from another page — land fully composed */
+  restore = false,
+): {
   playArrival: () => Promise<void>;
 } {
   const noop = { playArrival: async () => {} };
   if (reduced) return noop; // everything already rests in final position
 
-  const done = preRevealedIds();
+  const done = restore ? new Set(SCENES) : preRevealedIds();
   const skipArrival = done.size > 0 || arrivalMode === 'instant';
 
   const prepared = arrivalSetup(skipArrival);
   if (arrivalMode === 'auto') prepared.then((play) => play());
 
-  ['services', 'portfolio', 'about', 'contact'].forEach((id) => {
+  ['services', 'portfolio', 'browse', 'about', 'contact'].forEach((id) => {
     const section = document.getElementById(id);
     if (!section) return;
     if (done.has(id)) {

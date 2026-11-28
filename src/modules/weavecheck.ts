@@ -110,6 +110,7 @@ export async function runWeaveCheck(): Promise<WeaveCheckResult> {
     });
     v3.setGraph(graph);
     v3.setRoute('ambient', null);
+    v3.thaw(); // settled home page, exactly as main.ts leaves it
     const v2 = createWeaveV2({ canvas: c2, reduced, seed: 4242, startPaused: true });
 
     const focusEl = document.querySelector('.pf-row') ?? document.body;
