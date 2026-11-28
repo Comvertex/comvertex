@@ -25,6 +25,17 @@ export interface PageEnv {
   navigate: (href: string) => void;
 }
 
+/** graph selection bar: URL segment → the type's display name */
+const KIND_LABEL: Record<string, string> = {
+  work: 'Project',
+  arena: 'Arena',
+  method: 'Method',
+  capability: 'Capability',
+  stack: 'Tech stack',
+  challenge: 'Challenge',
+  industry: 'Industry',
+};
+
 let ac: AbortController | null = null;
 let currentScene: SceneId = 'arrival';
 
@@ -99,7 +110,7 @@ export function mountPage(
         row.addEventListener('pointerleave', () => w()?.setFocusRect(null), { signal });
       });
     }
-    ScrollTrigger.refresh();
+    // (initReveals has already refreshed ScrollTrigger — no second reflow)
   } else {
     currentScene = 'arrival';
     w()?.setMood(1, 1);
@@ -241,7 +252,7 @@ function mountGraph(main: HTMLElement, env: PageEnv, signal: AbortSignal): void 
       if (d.touch && selected !== d.id) {
         const label = document.querySelector(`.gv-index [data-node="${CSS.escape(d.id)}"]`)?.textContent ?? '';
         const kind = env.hrefOf(d.id)?.split('/')[1] ?? '';
-        showSel(d.id, `${kind === 'work' ? 'Project' : kind} · ${label.replace(/\s+\d+$/, '')}`);
+        showSel(d.id, `${KIND_LABEL[kind] ?? kind} · ${label.replace(/\s+\d+$/, '')}`);
         return;
       }
       if (href) env.navigate(href);

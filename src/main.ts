@@ -92,7 +92,10 @@ const router = initRouter({
   },
 });
 
-initSearch({ weave: () => weave, navigate: (href) => router.navigate(href) });
+// search is not needed for first paint — wire it once the main thread is free
+const wireSearch = () => initSearch({ weave: () => weave, navigate: (href) => router.navigate(href) });
+if ('requestIdleCallback' in window) requestIdleCallback(wireSearch, { timeout: 1500 });
+else setTimeout(wireSearch, 300);
 
 if (sunrise) {
   playSunrise({
