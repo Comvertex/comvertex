@@ -1,0 +1,1829 @@
+{
+  "imported": "2026-11-28",
+  "types": {
+    "arena": "Arena",
+    "method": "Method",
+    "skill": "Capability",
+    "stack": "Tech stack",
+    "challenge": "Challenge",
+    "industry": "Industry"
+  },
+  "facets": [
+    {
+      "id": "fractional-direction",
+      "type": "arena",
+      "label": "Fractional direction",
+      "description": "A director's seat without the payroll line. Bottlenecks identified, priorities issued, decisions owned.",
+      "aliases": [
+        "fractional",
+        "director",
+        "consulting",
+        "advisory",
+        "strategy",
+        "leadership",
+        "cmo",
+        "coo",
+        "interim"
+      ]
+    },
+    {
+      "id": "ai-automation",
+      "type": "arena",
+      "label": "AI & automation",
+      "description": "Current AI applied where it pays: agent workflows, automation, analysis. Built into the business, not bolted on.",
+      "aliases": [
+        "ai",
+        "artificial",
+        "intelligence",
+        "automation",
+        "agents",
+        "llm",
+        "machine",
+        "learning"
+      ]
+    },
+    {
+      "id": "ecommerce-platforms",
+      "type": "arena",
+      "label": "Ecommerce & platforms",
+      "description": "Strategy, replatforming, architecture, growth. One arena where the mechanism runs deepest.",
+      "aliases": [
+        "ecommerce",
+        "e-commerce",
+        "online",
+        "store",
+        "shop",
+        "platform"
+      ]
+    },
+    {
+      "id": "operations-growth",
+      "type": "arena",
+      "label": "Operations & growth",
+      "description": "Paid acquisition, conversion, and the day-to-day mechanics of a business that sells.",
+      "aliases": [
+        "operations",
+        "ops",
+        "growth",
+        "marketing",
+        "performance"
+      ]
+    },
+    {
+      "id": "agent-per-zone",
+      "type": "method",
+      "label": "One agent per zone",
+      "description": "One agent owns one client or venture and writes only inside its own zone, so many can run at once without colliding.",
+      "arena": "ai-automation",
+      "aliases": [
+        "multi-agent",
+        "architecture",
+        "agents",
+        "ownership"
+      ]
+    },
+    {
+      "id": "scheduled-cadence",
+      "type": "method",
+      "label": "Scheduled agent cadence",
+      "description": "Agents run on a schedule: a daily pass over each client's record, with briefings and an evening controller across the practice.",
+      "arena": "ai-automation",
+      "aliases": [
+        "scheduled",
+        "automation",
+        "cron",
+        "daily",
+        "tasks",
+        "recurring"
+      ]
+    },
+    {
+      "id": "propose-only",
+      "type": "method",
+      "label": "Propose-only agents",
+      "description": "Agents prepare, a human approves. Emails, themes, prices and anything customer-facing wait for a person.",
+      "arena": "ai-automation",
+      "aliases": [
+        "human",
+        "in",
+        "the",
+        "loop",
+        "approval",
+        "oversight",
+        "safety",
+        "draft"
+      ]
+    },
+    {
+      "id": "agent-bulk-ops",
+      "type": "method",
+      "label": "Agent-run bulk operations",
+      "description": "Catalogue-scale rewrites and audits run by agents, with every change verified by script or read-back before it counts.",
+      "arena": "ai-automation",
+      "aliases": [
+        "bulk",
+        "edit",
+        "catalogue",
+        "rewrite",
+        "batch",
+        "automation"
+      ]
+    },
+    {
+      "id": "design-code-loop",
+      "type": "method",
+      "label": "Design to code agent loop",
+      "description": "A design agent lays out the pages and a coding agent builds them, with deploy previews as the review gate.",
+      "arena": "ai-automation",
+      "aliases": [
+        "claude",
+        "code",
+        "claude",
+        "design",
+        "ai",
+        "coding",
+        "website",
+        "build"
+      ]
+    },
+    {
+      "id": "multi-agent-build",
+      "type": "method",
+      "label": "Multi-agent build teams",
+      "description": "Parallel agents build from a written brief, each with its own target, and a person decides at the gates.",
+      "arena": "ai-automation",
+      "aliases": [
+        "ai",
+        "coding",
+        "agents",
+        "software",
+        "build",
+        "team"
+      ]
+    },
+    {
+      "id": "agent-review-gates",
+      "type": "method",
+      "label": "Agent review gates",
+      "description": "Independent reviewer agents gate each completed phase before the next one begins.",
+      "arena": "ai-automation",
+      "aliases": [
+        "code",
+        "review",
+        "qa",
+        "adversarial",
+        "reviewers"
+      ]
+    },
+    {
+      "id": "comms-briefing",
+      "type": "method",
+      "label": "Comms into the record",
+      "description": "Mail, chat and messages are read daily and filed into each client's record, with one brief across the practice.",
+      "arena": "ai-automation",
+      "aliases": [
+        "email",
+        "whatsapp",
+        "inbox",
+        "triage",
+        "briefing",
+        "summary"
+      ]
+    },
+    {
+      "id": "os-delivery",
+      "type": "method",
+      "label": "Operating system delivery",
+      "description": "The same operating system, rebuilt in a client's language inside the client's own accounts, then handed over to run there.",
+      "arena": "ai-automation",
+      "aliases": [
+        "ai",
+        "os",
+        "operating",
+        "system",
+        "second",
+        "brain",
+        "implementation",
+        "delivery"
+      ]
+    },
+    {
+      "id": "ai-back-office",
+      "type": "method",
+      "label": "AI back office",
+      "description": "Invoicing drafts and admin prepared by agents inside the firm's own accounts.",
+      "arena": "ai-automation",
+      "aliases": [
+        "invoicing",
+        "admin",
+        "accounting",
+        "bookkeeping",
+        "automation"
+      ]
+    },
+    {
+      "id": "disposable-chats",
+      "type": "method",
+      "label": "Disposable chats",
+      "description": "Every chat writes its decisions into its zone's memory file, so no single conversation is load-bearing.",
+      "arena": "ai-automation",
+      "aliases": [
+        "memory",
+        "context",
+        "persistence",
+        "knowledge",
+        "base"
+      ]
+    },
+    {
+      "id": "source-read-answers",
+      "type": "method",
+      "label": "Source-read answers",
+      "description": "A question goes to the agent that owns that zone, which reads the source and cites it, instead of answering from memory.",
+      "arena": "ai-automation",
+      "aliases": [
+        "retrieval",
+        "rag",
+        "knowledge",
+        "accuracy",
+        "citations"
+      ]
+    },
+    {
+      "id": "rehearsed-cutover",
+      "type": "method",
+      "label": "Rehearsed cutover",
+      "description": "The switch is rehearsed against a runbook before the real one.",
+      "arena": "ecommerce-platforms",
+      "aliases": [
+        "launch",
+        "go-live",
+        "cutover",
+        "migration",
+        "runbook"
+      ]
+    },
+    {
+      "id": "redirect-coverage",
+      "type": "method",
+      "label": "Full redirect coverage",
+      "description": "Every known legacy URL is mapped before launch, to protect rankings through the move.",
+      "arena": "ecommerce-platforms",
+      "aliases": [
+        "redirects",
+        "301",
+        "seo",
+        "migration",
+        "url",
+        "mapping"
+      ]
+    },
+    {
+      "id": "headless-publishing",
+      "type": "method",
+      "label": "Headless publishing",
+      "description": "Staff keep the editor they know while a static front end serves the pages.",
+      "arena": "ecommerce-platforms",
+      "aliases": [
+        "headless",
+        "cms",
+        "jamstack",
+        "static",
+        "site"
+      ]
+    },
+    {
+      "id": "demand-relative",
+      "type": "method",
+      "label": "Demand-relative measurement",
+      "description": "Performance is read against market demand, not against last year.",
+      "arena": "operations-growth",
+      "aliases": [
+        "google",
+        "trends",
+        "benchmark",
+        "market",
+        "share",
+        "measurement",
+        "kpi"
+      ]
+    },
+    {
+      "id": "margin-led-discounting",
+      "type": "method",
+      "label": "Margin-led discounting",
+      "description": "Discounts are computed from cost and stock, and capped by margin.",
+      "arena": "operations-growth",
+      "aliases": [
+        "discount",
+        "pricing",
+        "margin",
+        "promotions",
+        "sale"
+      ]
+    },
+    {
+      "id": "profit-led-buying",
+      "type": "method",
+      "label": "Profit-led buying",
+      "description": "Stock decisions are modelled on profitability and cashflow, not on habit.",
+      "arena": "operations-growth",
+      "aliases": [
+        "buying",
+        "purchasing",
+        "stock",
+        "profitability"
+      ]
+    },
+    {
+      "id": "instant-quote",
+      "type": "method",
+      "label": "Instant quote funnel",
+      "description": "A calculator gives a price on the page and logs the request.",
+      "arena": "operations-growth",
+      "aliases": [
+        "quote",
+        "calculator",
+        "lead",
+        "generation",
+        "form",
+        "conversion"
+      ]
+    },
+    {
+      "id": "vendor-neutral",
+      "type": "method",
+      "label": "Vendor-neutral evaluation",
+      "description": "Systems and vendors are compared on evidence, with nothing to gain from either answer.",
+      "arena": "fractional-direction",
+      "aliases": [
+        "vendor",
+        "selection",
+        "software",
+        "evaluation",
+        "procurement",
+        "comparison",
+        "rfp"
+      ]
+    },
+    {
+      "id": "business-analysis",
+      "type": "skill",
+      "label": "Business analysis",
+      "aliases": [
+        "analysis",
+        "analytics",
+        "profitability",
+        "audit",
+        "reporting",
+        "data",
+        "insight",
+        "kpi"
+      ]
+    },
+    {
+      "id": "replatforming",
+      "type": "skill",
+      "label": "Replatforming",
+      "aliases": [
+        "migration",
+        "replatform",
+        "platform",
+        "move",
+        "rebuild"
+      ]
+    },
+    {
+      "id": "data-migration",
+      "type": "skill",
+      "label": "Data migration",
+      "aliases": [
+        "import",
+        "export",
+        "migration",
+        "customers",
+        "orders",
+        "catalogue",
+        "etl"
+      ]
+    },
+    {
+      "id": "organic-search",
+      "type": "skill",
+      "label": "Organic search",
+      "aliases": [
+        "seo",
+        "search",
+        "engine",
+        "optimisation",
+        "optimization",
+        "google",
+        "ranking",
+        "keywords",
+        "content"
+      ]
+    },
+    {
+      "id": "paid-acquisition",
+      "type": "skill",
+      "label": "Paid acquisition",
+      "aliases": [
+        "ppc",
+        "ads",
+        "advertising",
+        "paid",
+        "media",
+        "sem",
+        "performance",
+        "marketing"
+      ]
+    },
+    {
+      "id": "lifecycle-email",
+      "type": "skill",
+      "label": "Lifecycle email",
+      "aliases": [
+        "email",
+        "marketing",
+        "crm",
+        "flows",
+        "newsletter",
+        "automation",
+        "retention"
+      ]
+    },
+    {
+      "id": "pricing-engines",
+      "type": "skill",
+      "label": "Pricing engines",
+      "aliases": [
+        "pricing",
+        "discount",
+        "quote",
+        "calculator"
+      ]
+    },
+    {
+      "id": "analytics-tracking",
+      "type": "skill",
+      "label": "Analytics & tracking",
+      "aliases": [
+        "analytics",
+        "tracking",
+        "attribution",
+        "conversion",
+        "tag",
+        "manager",
+        "measurement"
+      ]
+    },
+    {
+      "id": "email-deliverability",
+      "type": "skill",
+      "label": "Email deliverability",
+      "aliases": [
+        "dmarc",
+        "spf",
+        "dkim",
+        "deliverability",
+        "dns",
+        "spam",
+        "inbox"
+      ]
+    },
+    {
+      "id": "ai-agent-systems",
+      "type": "skill",
+      "label": "AI agent systems",
+      "aliases": [
+        "ai",
+        "agents",
+        "agentic",
+        "llm",
+        "automation",
+        "claude",
+        "gpt"
+      ]
+    },
+    {
+      "id": "positioning-brand",
+      "type": "skill",
+      "label": "Positioning & brand",
+      "aliases": [
+        "branding",
+        "brand",
+        "strategy",
+        "positioning",
+        "naming",
+        "identity"
+      ]
+    },
+    {
+      "id": "design-front-end",
+      "type": "skill",
+      "label": "Design & front end",
+      "aliases": [
+        "web",
+        "design",
+        "website",
+        "frontend",
+        "front-end",
+        "ui",
+        "ux",
+        "development",
+        "build"
+      ]
+    },
+    {
+      "id": "back-office",
+      "type": "skill",
+      "label": "Back office systems",
+      "aliases": [
+        "erp",
+        "oms",
+        "invoicing",
+        "accounting",
+        "inventory",
+        "systems"
+      ]
+    },
+    {
+      "id": "company-building",
+      "type": "skill",
+      "label": "Company building",
+      "aliases": [
+        "incorporation",
+        "company",
+        "setup",
+        "startup",
+        "governance",
+        "founder"
+      ]
+    },
+    {
+      "id": "compliance",
+      "type": "skill",
+      "label": "Compliance",
+      "aliases": [
+        "gdpr",
+        "consent",
+        "legal",
+        "privacy",
+        "regulation",
+        "policy"
+      ]
+    },
+    {
+      "id": "product-direction",
+      "type": "skill",
+      "label": "Product direction",
+      "aliases": [
+        "product",
+        "management",
+        "roadmap",
+        "product",
+        "owner"
+      ]
+    },
+    {
+      "id": "campaign-launches",
+      "type": "skill",
+      "label": "Campaign launches",
+      "aliases": [
+        "black",
+        "friday",
+        "bfcm",
+        "launch",
+        "promotion",
+        "sale",
+        "campaign"
+      ]
+    },
+    {
+      "id": "copy-content",
+      "type": "skill",
+      "label": "Copy & content",
+      "aliases": [
+        "copywriting",
+        "content",
+        "writing",
+        "product",
+        "descriptions"
+      ]
+    },
+    {
+      "id": "quality-gates",
+      "type": "skill",
+      "label": "Quality gates & QC",
+      "aliases": [
+        "qa",
+        "testing",
+        "qc",
+        "quality",
+        "checks",
+        "launch",
+        "checklist"
+      ]
+    },
+    {
+      "id": "inventory-planning",
+      "type": "skill",
+      "label": "Inventory planning",
+      "aliases": [
+        "stock",
+        "inventory",
+        "restocking",
+        "supply",
+        "chain",
+        "forecasting"
+      ]
+    },
+    {
+      "id": "conversion-cro",
+      "type": "skill",
+      "label": "Conversion (CRO)",
+      "aliases": [
+        "cro",
+        "conversion",
+        "rate",
+        "optimisation",
+        "optimization",
+        "ux"
+      ]
+    },
+    {
+      "id": "multi-market",
+      "type": "skill",
+      "label": "Multi-market growth",
+      "aliases": [
+        "international",
+        "internationalisation",
+        "multi-currency",
+        "markets",
+        "expansion"
+      ]
+    },
+    {
+      "id": "investigative-research",
+      "type": "skill",
+      "label": "Investigative research",
+      "aliases": [
+        "research",
+        "investigation",
+        "sourcing",
+        "journalism"
+      ]
+    },
+    {
+      "id": "shopify",
+      "type": "stack",
+      "label": "Shopify",
+      "aliases": [
+        "shopify",
+        "plus",
+        "liquid",
+        "theme"
+      ]
+    },
+    {
+      "id": "squarespace",
+      "type": "stack",
+      "label": "Squarespace",
+      "aliases": [
+        "squarespace"
+      ]
+    },
+    {
+      "id": "wordpress",
+      "type": "stack",
+      "label": "WordPress",
+      "aliases": [
+        "wordpress",
+        "wp",
+        "cms"
+      ]
+    },
+    {
+      "id": "astro",
+      "type": "stack",
+      "label": "Astro",
+      "aliases": [
+        "astro",
+        "static",
+        "site",
+        "jamstack"
+      ]
+    },
+    {
+      "id": "netlify",
+      "type": "stack",
+      "label": "Netlify",
+      "aliases": [
+        "netlify",
+        "hosting",
+        "deploy"
+      ]
+    },
+    {
+      "id": "search-console",
+      "type": "stack",
+      "label": "Search Console",
+      "aliases": [
+        "gsc",
+        "google",
+        "search",
+        "console"
+      ]
+    },
+    {
+      "id": "ga4",
+      "type": "stack",
+      "label": "GA4",
+      "aliases": [
+        "google",
+        "analytics",
+        "ga"
+      ]
+    },
+    {
+      "id": "google-ads",
+      "type": "stack",
+      "label": "Google Ads",
+      "aliases": [
+        "adwords",
+        "pmax",
+        "performance",
+        "max",
+        "ppc"
+      ]
+    },
+    {
+      "id": "meta-ads",
+      "type": "stack",
+      "label": "Meta Ads",
+      "aliases": [
+        "facebook",
+        "instagram",
+        "ads"
+      ]
+    },
+    {
+      "id": "klaviyo",
+      "type": "stack",
+      "label": "Klaviyo",
+      "aliases": [
+        "klaviyo",
+        "popups"
+      ]
+    },
+    {
+      "id": "mailchimp",
+      "type": "stack",
+      "label": "Mailchimp",
+      "aliases": [
+        "mailchimp",
+        "newsletter"
+      ]
+    },
+    {
+      "id": "claude-agents",
+      "type": "stack",
+      "label": "Claude agent teams",
+      "aliases": [
+        "claude",
+        "code",
+        "anthropic",
+        "ai",
+        "agents"
+      ]
+    },
+    {
+      "id": "gsap-webgl",
+      "type": "stack",
+      "label": "GSAP & WebGL",
+      "aliases": [
+        "animation",
+        "motion",
+        "webgl",
+        "gsap"
+      ]
+    },
+    {
+      "id": "vite-typescript",
+      "type": "stack",
+      "label": "Vite & TypeScript",
+      "aliases": [
+        "vite",
+        "typescript",
+        "javascript"
+      ]
+    },
+    {
+      "id": "tauri-rust",
+      "type": "stack",
+      "label": "Tauri, Rust, Kotlin",
+      "aliases": [
+        "desktop",
+        "app",
+        "android",
+        "mobile",
+        "app",
+        "rust"
+      ]
+    },
+    {
+      "id": "framer",
+      "type": "stack",
+      "label": "Framer",
+      "aliases": [
+        "framer",
+        "no-code"
+      ]
+    },
+    {
+      "id": "python",
+      "type": "stack",
+      "label": "Python",
+      "aliases": [
+        "python",
+        "scripts",
+        "scripting"
+      ]
+    },
+    {
+      "id": "obsidian",
+      "type": "stack",
+      "label": "Obsidian",
+      "aliases": [
+        "obsidian",
+        "notes",
+        "second",
+        "brain",
+        "knowledge",
+        "base"
+      ]
+    },
+    {
+      "id": "spreadsheets",
+      "type": "stack",
+      "label": "Spreadsheets & scripts",
+      "aliases": [
+        "excel",
+        "google",
+        "sheets",
+        "apps",
+        "script",
+        "models"
+      ]
+    },
+    {
+      "id": "matrixify",
+      "type": "stack",
+      "label": "Matrixify",
+      "aliases": [
+        "matrixify",
+        "bulk",
+        "import"
+      ]
+    },
+    {
+      "id": "migrationpro",
+      "type": "stack",
+      "label": "MigrationPro",
+      "aliases": [
+        "migration",
+        "tool"
+      ]
+    },
+    {
+      "id": "shopify-flow",
+      "type": "stack",
+      "label": "Shopify Flow",
+      "aliases": [
+        "shopify",
+        "flow",
+        "automation"
+      ]
+    },
+    {
+      "id": "google-workspace",
+      "type": "stack",
+      "label": "Google Workspace",
+      "aliases": [
+        "gmail",
+        "google",
+        "workspace",
+        "mailboxes"
+      ]
+    },
+    {
+      "id": "google-maps",
+      "type": "stack",
+      "label": "Google Maps APIs",
+      "aliases": [
+        "maps",
+        "places",
+        "routes",
+        "api"
+      ]
+    },
+    {
+      "id": "visualsoft",
+      "type": "stack",
+      "label": "Visualsoft",
+      "aliases": [
+        "visualsoft"
+      ]
+    },
+    {
+      "id": "zoovu",
+      "type": "stack",
+      "label": "Zoovu guided selling",
+      "aliases": [
+        "guided",
+        "selling",
+        "product",
+        "finder",
+        "quiz"
+      ]
+    },
+    {
+      "id": "deep-research",
+      "type": "stack",
+      "label": "LLM deep research",
+      "aliases": [
+        "chatgpt",
+        "deep",
+        "research",
+        "llm"
+      ]
+    },
+    {
+      "id": "platform-ceiling",
+      "type": "challenge",
+      "label": "Platform ceiling",
+      "aliases": [
+        "outgrown",
+        "platform",
+        "limits",
+        "legacy"
+      ]
+    },
+    {
+      "id": "falling-demand",
+      "type": "challenge",
+      "label": "Falling market demand",
+      "aliases": [
+        "declining",
+        "market",
+        "downturn",
+        "shrinking",
+        "demand"
+      ]
+    },
+    {
+      "id": "scaling-operations",
+      "type": "challenge",
+      "label": "Scaling operations",
+      "aliases": [
+        "scale",
+        "scaling",
+        "growth",
+        "pains",
+        "manual",
+        "processes"
+      ]
+    },
+    {
+      "id": "thin-search",
+      "type": "challenge",
+      "label": "Thin search footprint",
+      "aliases": [
+        "no",
+        "traffic",
+        "low",
+        "visibility",
+        "seo"
+      ]
+    },
+    {
+      "id": "founder-bottleneck",
+      "type": "challenge",
+      "label": "Founder as bottleneck",
+      "aliases": [
+        "owner",
+        "dependency",
+        "founder",
+        "key",
+        "person"
+      ]
+    },
+    {
+      "id": "context-overload",
+      "type": "challenge",
+      "label": "Context overload",
+      "aliases": [
+        "too",
+        "much",
+        "information",
+        "overwhelm",
+        "knowledge",
+        "management"
+      ]
+    },
+    {
+      "id": "zero-to-one",
+      "type": "challenge",
+      "label": "Zero to one",
+      "aliases": [
+        "startup",
+        "launch",
+        "new",
+        "business",
+        "from",
+        "scratch"
+      ]
+    },
+    {
+      "id": "data-hygiene",
+      "type": "challenge",
+      "label": "Data hygiene",
+      "aliases": [
+        "data",
+        "cleaning",
+        "dirty",
+        "data",
+        "duplicates",
+        "list",
+        "hygiene"
+      ]
+    },
+    {
+      "id": "supplier-qualification",
+      "type": "challenge",
+      "label": "Supplier qualification",
+      "aliases": [
+        "supplier",
+        "vendor",
+        "onboarding",
+        "procurement",
+        "tender"
+      ]
+    },
+    {
+      "id": "catalogue-complexity",
+      "type": "challenge",
+      "label": "Catalogue complexity",
+      "aliases": [
+        "variants",
+        "sku",
+        "bundles",
+        "catalogue",
+        "structure"
+      ]
+    },
+    {
+      "id": "regulated-category",
+      "type": "challenge",
+      "label": "Regulated category",
+      "aliases": [
+        "regulated",
+        "restricted",
+        "compliance",
+        "advertising",
+        "bans"
+      ]
+    },
+    {
+      "id": "collectibles",
+      "type": "industry",
+      "label": "Collectibles",
+      "aliases": [
+        "collectables",
+        "hobby",
+        "fandom"
+      ]
+    },
+    {
+      "id": "home-textiles",
+      "type": "industry",
+      "label": "Home textiles",
+      "aliases": [
+        "linens",
+        "bedding",
+        "homeware",
+        "luxury"
+      ]
+    },
+    {
+      "id": "hospitality-trade",
+      "type": "industry",
+      "label": "Hospitality & trade",
+      "aliases": [
+        "hotels",
+        "b2b",
+        "wholesale",
+        "trade"
+      ]
+    },
+    {
+      "id": "outdoor-lifestyle",
+      "type": "industry",
+      "label": "Outdoor & lifestyle",
+      "aliases": [
+        "camping",
+        "glamping",
+        "outdoor"
+      ]
+    },
+    {
+      "id": "sporting-retail",
+      "type": "industry",
+      "label": "Sporting retail",
+      "aliases": [
+        "hunting",
+        "sporting",
+        "goods",
+        "outdoor"
+      ]
+    },
+    {
+      "id": "luxury-logistics",
+      "type": "industry",
+      "label": "Luxury logistics",
+      "aliases": [
+        "courier",
+        "logistics",
+        "freight",
+        "fashion",
+        "transport"
+      ]
+    },
+    {
+      "id": "agency",
+      "type": "industry",
+      "label": "Agency & consulting",
+      "aliases": [
+        "agency",
+        "consultancy",
+        "studio",
+        "services"
+      ]
+    },
+    {
+      "id": "software",
+      "type": "industry",
+      "label": "Software",
+      "aliases": [
+        "app",
+        "software",
+        "product",
+        "saas"
+      ]
+    },
+    {
+      "id": "publishing",
+      "type": "industry",
+      "label": "Publishing",
+      "aliases": [
+        "publication",
+        "journalism",
+        "media",
+        "content"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "padawan-outpost",
+      "publish": true,
+      "sectorTag": "UK · Collectibles retail",
+      "name": "Padawan Outpost",
+      "status": "Ongoing",
+      "role": "Fractional ecommerce director",
+      "rowSummary": "Ongoing fractional direction for a specialist retailer: pricing, organic search, lifecycle email, tracking, compliance and peak trading.",
+      "lede": "Fractional ecommerce direction for a UK retailer of replica lightsabers and signed collectibles. Pricing, organic search, lifecycle email, tracking, compliance and peak trading, owned end to end.",
+      "aiSentence": "Agents tend the store's operating record twice a day, ran catalogue and collection rewrites in verified batches, and prepare campaigns for a human to ship.",
+      "facts": [
+        {
+          "value": "617 / 156",
+          "label": "products and collections audited in the organic rebuild"
+        },
+        {
+          "value": "1,721",
+          "label": "variants repriced for peak 2026, zero failures"
+        },
+        {
+          "value": "99k",
+          "label": "customer records backfilled into the lifecycle architecture"
+        },
+        {
+          "value": "none → reject",
+          "label": "mail authentication policy, enforced"
+        }
+      ],
+      "bottleneck": "A market in decline, and a catalogue that ranked but did not earn the click: weak titles, no guides layer. Performance was read against last year, not against demand, so erosion of the market and erosion of share looked the same.",
+      "priorities": [
+        "Margin before revenue.",
+        "Measure against demand, not against last year.",
+        "Build the guides layer the catalogue never had.",
+        "Clean the list before mailing it harder."
+      ],
+      "removal": [
+        "Dynamic discount engine on a costs and margins model, now in its third version.",
+        "Organic rebuild: full audit, consolidation with redirects, a guides layer, long-tail batches.",
+        "Lifecycle architecture, abandoned-checkout rebuild, subscriber cleanup.",
+        "Paid search build and conversion-tracking repair.",
+        "EU withdrawal-right page live on the legal deadline.",
+        "Peak trading 2026: plan, pricing push, theme, popups, email, creative."
+      ],
+      "result": "Share held in a falling market. Margin and profit figures exist and stay private until the client clears them.",
+      "links": [
+        "operations-growth",
+        "ecommerce-platforms",
+        "fractional-direction",
+        "ai-automation",
+        "business-analysis",
+        "organic-search",
+        "paid-acquisition",
+        "lifecycle-email",
+        "pricing-engines",
+        "analytics-tracking",
+        "email-deliverability",
+        "compliance",
+        "ai-agent-systems",
+        "design-front-end",
+        "campaign-launches",
+        "inventory-planning",
+        "copy-content",
+        "shopify",
+        "google-ads",
+        "klaviyo",
+        "search-console",
+        "spreadsheets",
+        "python",
+        "matrixify",
+        "shopify-flow",
+        "claude-agents",
+        "falling-demand",
+        "data-hygiene",
+        "collectibles",
+        "agent-per-zone",
+        "scheduled-cadence",
+        "propose-only",
+        "agent-bulk-ops",
+        "demand-relative",
+        "margin-led-discounting",
+        "comms-briefing",
+        "profit-led-buying"
+      ]
+    },
+    {
+      "slug": "bellino-fine-linens",
+      "publish": true,
+      "sectorTag": "US · Heritage fine linens",
+      "name": "Bellino Fine Linens",
+      "status": "Launch Dec 2026",
+      "role": "Replatform lead and adviser",
+      "rowSummary": "Bottleneck: a platform ceiling. Full replatform, Squarespace → Shopify: catalogue, customers, orders, redirects and email, brand preserved intact.",
+      "lede": "Squarespace to Shopify replatform for a heritage Italian fine-linens house that sells mostly to hospitality and trade, plus independent advice on replacing a legacy back office.",
+      "aiSentence": "Agents rewrote 27 product descriptions and audited every redirect, checked by script and read-back, with a daily pass over the project record.",
+      "facts": [
+        {
+          "value": "7,705 / 7,705",
+          "label": "catalogue items migrated in the bulk pass, none dropped"
+        },
+        {
+          "value": "330 / 330",
+          "label": "legacy URLs covered by redirects"
+        },
+        {
+          "value": "16,109",
+          "label": "customer records deduplicated and imported"
+        },
+        {
+          "value": "28,321",
+          "label": "contacts audited into engagement tiers"
+        }
+      ],
+      "bottleneck": "A platform ceiling. A catalogue shaped like bundles, web orders keyed by hand into an on-premise system, and a mailing list nobody had segmented.",
+      "priorities": [
+        "Data integrity first.",
+        "Then redirects, so no ranking is lost at cutover.",
+        "Then consent, so the list is safe to mail.",
+        "Then launch discipline: one dashboard, one test plan."
+      ],
+      "removal": [
+        "Bulk migration of catalogue, customers and order history with original order numbers.",
+        "Redirect audit: 61 stale targets repaired, 336 redirects in place.",
+        "Product description rehaul with scripted verification.",
+        "Consent repair and tiering of the mailing list.",
+        "Lifecycle emails and automations, built and held until launch.",
+        "Launch dashboard: 44 items and a 26-test plan.",
+        "Back-office evaluation: three systems compared, kit decomposition proven on a demo."
+      ],
+      "result": "Cutover is scheduled. Speed, search retention and conversion numbers get added after launch, against a recorded baseline.",
+      "links": [
+        "ecommerce-platforms",
+        "operations-growth",
+        "replatforming",
+        "data-migration",
+        "organic-search",
+        "lifecycle-email",
+        "back-office",
+        "compliance",
+        "business-analysis",
+        "email-deliverability",
+        "copy-content",
+        "quality-gates",
+        "shopify",
+        "squarespace",
+        "mailchimp",
+        "search-console",
+        "spreadsheets",
+        "matrixify",
+        "migrationpro",
+        "claude-agents",
+        "platform-ceiling",
+        "data-hygiene",
+        "scaling-operations",
+        "catalogue-complexity",
+        "home-textiles",
+        "hospitality-trade",
+        "ai-automation",
+        "ai-agent-systems",
+        "agent-per-zone",
+        "scheduled-cadence",
+        "propose-only",
+        "agent-bulk-ops",
+        "redirect-coverage",
+        "vendor-neutral",
+        "comms-briefing"
+      ]
+    },
+    {
+      "slug": "taxi-merci-express",
+      "publish": true,
+      "sectorTag": "IT · Premium courier & logistics",
+      "name": "Taxi Merci Express",
+      "status": "Site live · OS delivered",
+      "role": "Brand, site, acquisition, AI back office",
+      "rowSummary": "Brand and site from zero for a luxury-sector courier, a quote funnel that can be measured, then an AI back office built to take the owner off the hot seat.",
+      "lede": "A Florence dedicated courier for fashion, fairs and high-value freight. Brand and site from zero, a measurable quote funnel, the collateral to qualify with luxury houses, and an AI operating system delivered into the firm's own accounts.",
+      "aiSentence": "An AI operating system in Italian, delivered and running on its own in the firm's accounts and database: departments with their own agents, invoicing drafts first.",
+      "facts": [
+        {
+          "value": "1 → 10",
+          "label": "pages indexed, from a single-page site"
+        },
+        {
+          "value": "4.3 s → 2.2 s",
+          "label": "largest contentful paint"
+        },
+        {
+          "value": "100 / 96",
+          "label": "Lighthouse search and accessibility scores"
+        },
+        {
+          "value": "6",
+          "label": "service pages, plus an instant quote calculator"
+        }
+      ],
+      "bottleneck": "One owner carrying quoting, dispatch, admin and invoicing in his own head, behind a thin site whose only funnel was an email link.",
+      "priorities": [
+        "Credibility with luxury buyers.",
+        "Structured quotes instead of phone calls.",
+        "Acquisition that can be measured.",
+        "A back office that does not depend on one person."
+      ],
+      "removal": [
+        "Brand, domain, first site and business profile.",
+        "Positioning for the luxury and fashion supply chain, with pitch collateral in two languages.",
+        "A multi-page site with service pages and an instant quote calculator.",
+        "Tracking under consent, paid search and session analytics.",
+        "A passcode-gated quoting portal for a key account.",
+        "An AI operating system in Italian, delivered into the firm's own accounts and database, where it now runs on its own."
+      ],
+      "result": "Trial work for a luxury house since July, new clients arriving through the web funnel, and an operating system delivered and running in the firm's own accounts. Outcome figures are still being collected.",
+      "links": [
+        "ai-automation",
+        "operations-growth",
+        "positioning-brand",
+        "design-front-end",
+        "organic-search",
+        "paid-acquisition",
+        "analytics-tracking",
+        "ai-agent-systems",
+        "back-office",
+        "company-building",
+        "email-deliverability",
+        "compliance",
+        "pricing-engines",
+        "astro",
+        "netlify",
+        "google-ads",
+        "ga4",
+        "claude-agents",
+        "google-workspace",
+        "google-maps",
+        "founder-bottleneck",
+        "thin-search",
+        "supplier-qualification",
+        "zero-to-one",
+        "luxury-logistics",
+        "agent-per-zone",
+        "scheduled-cadence",
+        "propose-only",
+        "design-code-loop",
+        "comms-briefing",
+        "os-delivery",
+        "ai-back-office",
+        "instant-quote",
+        "multi-agent-build",
+        "quality-gates"
+      ]
+    },
+    {
+      "slug": "boutique-camping",
+      "publish": true,
+      "sectorTag": "UK · Outdoor & lifestyle retail",
+      "name": "Boutique Camping",
+      "status": "Past role · agency client",
+      "role": "Ecommerce operations manager",
+      "rowSummary": "Ran the ecommerce operation of a manufacturer and retailer alongside its founders. Now serving the brand again through an agency.",
+      "lede": "I ran this brand's ecommerce operation as its operations manager, working alongside the two founders, and now serve it again through the agency I co-founded.",
+      "aiSentence": null,
+      "facts": [
+        {
+          "value": "+60%",
+          "label": "revenue year on year, two years running"
+        },
+        {
+          "value": "14% → 5.5%",
+          "label": "marketing cost of sales"
+        },
+        {
+          "value": "0.55 → 0.95%",
+          "label": "conversion rate"
+        },
+        {
+          "value": "£335 → £420",
+          "label": "average order value"
+        }
+      ],
+      "bottleneck": "A fast-growing manufacturer and retailer whose catalogue, restocking and marketing spend had not kept up with its own demand.",
+      "priorities": [
+        "Fix the catalogue first.",
+        "Cut marketing cost without cutting visibility.",
+        "Buy on profitability and cashflow, not on habit.",
+        "Get off the agency-locked platform."
+      ],
+      "removal": [
+        "Catalogue restructure in the first two weeks, the groundwork for two years of search, conversion and order-value gains.",
+        "Performance marketing across the UK, the US and Australia.",
+        "Restocking flow rebuilt and SKU count reduced.",
+        "Guided-selling assistant to cut service load.",
+        "Platform migration to Shopify initiated and led.",
+        "Team growth from 3 to 15."
+      ],
+      "result": "Revenue up 60% a year for two years while marketing cost of sales fell by more than half.",
+      "links": [
+        "operations-growth",
+        "ecommerce-platforms",
+        "paid-acquisition",
+        "organic-search",
+        "replatforming",
+        "business-analysis",
+        "analytics-tracking",
+        "data-migration",
+        "inventory-planning",
+        "conversion-cro",
+        "multi-market",
+        "shopify",
+        "visualsoft",
+        "zoovu",
+        "google-ads",
+        "meta-ads",
+        "mailchimp",
+        "spreadsheets",
+        "platform-ceiling",
+        "scaling-operations",
+        "catalogue-complexity",
+        "outdoor-lifestyle",
+        "profit-led-buying"
+      ]
+    },
+    {
+      "slug": "spur-defense",
+      "publish": true,
+      "sectorTag": "US · Sporting & outdoor retail",
+      "name": "Spur Defense",
+      "status": "Shipped 2026",
+      "role": "Strategy, architecture, build, launch",
+      "rowSummary": "A search-first front end over a headless CMS for a licensed retailer, launched with zero downtime. Store rebuild approved as phase two.",
+      "lede": "A search-first front end for a Texas licensed retailer: static pages over a headless WordPress, launched with zero downtime, with the store rebuild approved as phase two.",
+      "aiSentence": "Laid out by a design agent, built by a coding agent behind deploy previews, then monitored daily by a propose-only agent.",
+      "facts": [
+        {
+          "value": "36",
+          "label": "pages live, from an empty sitemap"
+        },
+        {
+          "value": "0",
+          "label": "downtime at cutover"
+        },
+        {
+          "value": "2.8 MB → 108 KB",
+          "label": "image weight"
+        },
+        {
+          "value": "~1 min",
+          "label": "from publish to live"
+        }
+      ],
+      "bottleneck": "A templated site with an empty sitemap and automatic metadata, funnelling visitors into a store it could not control.",
+      "priorities": [
+        "Search first.",
+        "Staff keep the editor they already know.",
+        "Nothing breaks at launch.",
+        "Measure before optimising."
+      ],
+      "removal": [
+        "Keyword and content map, design and content brief.",
+        "Static front end over headless WordPress, with a custom plugin so publishing rebuilds the site.",
+        "Redirect map, geo-gate, and a runbook with a rehearsed cutover.",
+        "Analytics with custom events, tracked short links, a search and season plan.",
+        "Mail migration with SPF, DKIM and DMARC aligned.",
+        "Phase two, approved: an owned checkout."
+      ],
+      "result": "A first measurable search footprint where there was no history, with average position moving from 33 to 23 in four months. Revenue impact is too early to state.",
+      "links": [
+        "ecommerce-platforms",
+        "operations-growth",
+        "organic-search",
+        "design-front-end",
+        "analytics-tracking",
+        "email-deliverability",
+        "replatforming",
+        "compliance",
+        "business-analysis",
+        "ai-agent-systems",
+        "positioning-brand",
+        "copy-content",
+        "quality-gates",
+        "astro",
+        "wordpress",
+        "netlify",
+        "search-console",
+        "ga4",
+        "claude-agents",
+        "google-workspace",
+        "thin-search",
+        "platform-ceiling",
+        "zero-to-one",
+        "regulated-category",
+        "sporting-retail",
+        "ai-automation",
+        "agent-per-zone",
+        "scheduled-cadence",
+        "design-code-loop",
+        "rehearsed-cutover",
+        "redirect-coverage",
+        "headless-publishing",
+        "vendor-neutral",
+        "propose-only",
+        "comms-briefing"
+      ]
+    },
+    {
+      "slug": "farside-digital",
+      "publish": true,
+      "sectorTag": "UK · Design & growth agency",
+      "name": "Farside Digital",
+      "status": "Co-founded 2026",
+      "role": "Co-founder and director",
+      "rowSummary": "A two-founder agency for owner-led businesses. Company structure, positioning, service architecture and operating model built from zero.",
+      "lede": "A two-founder agency for owner-led businesses: a design practice and a growth practice merged into one studio. The view from the other side.",
+      "aiSentence": null,
+      "facts": [
+        {
+          "value": "50 / 50",
+          "label": "two founders, equal shares"
+        },
+        {
+          "value": "12",
+          "label": "service pages written"
+        },
+        {
+          "value": "< 6 months",
+          "label": "from incorporation to first client revenue"
+        }
+      ],
+      "bottleneck": "A collaboration that had run informally for years had no shared structure: no company, no offer, no way to take on work as one team.",
+      "priorities": [
+        "Structure before marketing.",
+        "One positioning, not a list of services.",
+        "Each company bills what it delivers."
+      ],
+      "removal": [
+        "Incorporation, share structure, banking and a governance pack.",
+        "Positioning and service architecture.",
+        "Homepage and twelve service pages of copy.",
+        "Retainer structure and commercial negotiation.",
+        "An internal operating system for the studio."
+      ],
+      "result": "A trading company with retained clients inside six months of incorporation. The full site is still on its way.",
+      "links": [
+        "operations-growth",
+        "company-building",
+        "positioning-brand",
+        "copy-content",
+        "compliance",
+        "google-workspace",
+        "zero-to-one",
+        "agency"
+      ]
+    },
+    {
+      "slug": "comvertex",
+      "publish": true,
+      "sectorTag": "ES · This practice",
+      "name": "Comvertex",
+      "status": "The practice",
+      "role": "Founder",
+      "rowSummary": "The practice as its own case: one consultant running on an operating system of AI agents, and a site built to be its own proof.",
+      "lede": "The practice as its own case: a consultancy run by one person on an operating system of AI agents, and a site built to be its own proof.",
+      "aiSentence": "One agent per client or venture, a daily cadence of briefings and scouts, and an automated quality-check harness.",
+      "facts": [
+        {
+          "value": "31",
+          "label": "registered zones in the operating system"
+        },
+        {
+          "value": "15",
+          "label": "scheduled tasks on the daily cadence"
+        },
+        {
+          "value": "0",
+          "label": "third-party requests on this site"
+        },
+        {
+          "value": "1",
+          "label": "instance delivered outside the practice"
+        }
+      ],
+      "bottleneck": "One person, several clients, and a volume of context that no single head and no single chat can hold.",
+      "priorities": [
+        "The record is the brain; chats are disposable.",
+        "One owner per domain.",
+        "Detection without escalation is silence.",
+        "Nothing leaves without a human sending it."
+      ],
+      "removal": [
+        "A second brain with one agent per client or venture, each writing only in its own zone.",
+        "A daily cadence: briefing, scouts, an evening controller, quality checks.",
+        "A cockpit and a live agenda that every agent feeds.",
+        "A delivery kit that ships the same system into a client's own accounts.",
+        "This site: design tokens, a generative weave, zero trackers."
+      ],
+      "result": "A solo practice that carries the load of a small team, and a method already delivered outside it.",
+      "links": [
+        "ai-automation",
+        "fractional-direction",
+        "ai-agent-systems",
+        "design-front-end",
+        "positioning-brand",
+        "email-deliverability",
+        "quality-gates",
+        "claude-agents",
+        "obsidian",
+        "gsap-webgl",
+        "netlify",
+        "python",
+        "vite-typescript",
+        "context-overload",
+        "agency",
+        "agent-per-zone",
+        "scheduled-cadence",
+        "propose-only",
+        "design-code-loop",
+        "comms-briefing",
+        "os-delivery",
+        "disposable-chats",
+        "source-read-answers"
+      ]
+    },
+    {
+      "slug": "soundhood",
+      "publish": true,
+      "sectorTag": "Open source · Local-first software",
+      "name": "Soundhood",
+      "status": "v0.3 in build",
+      "role": "Product owner and director",
+      "rowSummary": "A local-first music player for desktop and phone, directed by a non-coding owner and built by supervised teams of AI agents.",
+      "lede": "A local-first music player for Windows and Android, defined and directed by a non-coding owner and built by supervised teams of AI agents.",
+      "aiSentence": "A product being rebuilt by supervised agent teams from a written brief, with adversarial reviewer agents gating each completed phase.",
+      "facts": [
+        {
+          "value": "2",
+          "label": "platforms, installed and running"
+        },
+        {
+          "value": "2,009",
+          "label": "automated tests passing"
+        },
+        {
+          "value": "17",
+          "label": "agents behind the build brief"
+        },
+        {
+          "value": "MIT",
+          "label": "open-source licence"
+        }
+      ],
+      "bottleneck": "Leaving streaming without losing a good library experience, with no ability to write the code myself.",
+      "priorities": [
+        "Files are the library; any database is a rebuildable cache.",
+        "No accounts, no cloud, no telemetry.",
+        "Every write is journaled and can be undone.",
+        "No phase closes without adversarial review."
+      ],
+      "removal": [
+        "A build brief produced by a research, draft, judge and critic workflow.",
+        "A Rust core with lossless tag writes, a journal, undo and crash recovery.",
+        "A design system and one component tree for desktop and phone.",
+        "Phase gates with four reviewers, clean-clone builds and CI.",
+        "An incident turned into architecture: a bad batch became the single write path."
+      ],
+      "result": "From idea to installed, tested builds on two platforms, with one person deciding at the gates and nobody hand-writing code.",
+      "links": [
+        "ai-automation",
+        "product-direction",
+        "ai-agent-systems",
+        "design-front-end",
+        "quality-gates",
+        "tauri-rust",
+        "claude-agents",
+        "obsidian",
+        "zero-to-one",
+        "software",
+        "multi-agent-build",
+        "agent-review-gates",
+        "propose-only",
+        "agent-per-zone"
+      ]
+    },
+    {
+      "slug": "truthscout",
+      "publish": true,
+      "sectorTag": "Independent · Long-form publication",
+      "name": "TruthScout",
+      "status": "Live",
+      "role": "Founder, author, operator",
+      "rowSummary": "An independent long-form publication run solo: an AI-assisted research workflow with inline sourcing, on a lean publishing stack.",
+      "lede": "An independent long-form publication, designed, built and run solo: an AI-assisted research workflow with inline sourcing, on a lean publishing stack.",
+      "aiSentence": "An AI-assisted research workflow where model output is checked against primary and non-Western sources before publishing.",
+      "facts": [
+        {
+          "value": "6",
+          "label": "long-form investigations live"
+        },
+        {
+          "value": "5",
+          "label": "views in the evidence-mapping prototype"
+        },
+        {
+          "value": "1",
+          "label": "person, end to end"
+        }
+      ],
+      "bottleneck": "Long investigations need sourcing discipline and a way to hold hundreds of connected facts, without a newsroom.",
+      "priorities": [
+        "Every claim carries its source.",
+        "Model output is checked against primary sources.",
+        "Structure the evidence, then write."
+      ],
+      "removal": [
+        "A research workflow built on LLM deep research, checked against primary sources.",
+        "Publishing stack, search setup and social assets.",
+        "An evidence-mapping prototype for flows of funding and influence.",
+        "Mail and domain moved to a private stack."
+      ],
+      "result": "Six published investigations and a repeatable method. No audience figures are recorded.",
+      "links": [
+        "ai-automation",
+        "product-direction",
+        "positioning-brand",
+        "design-front-end",
+        "email-deliverability",
+        "investigative-research",
+        "framer",
+        "python",
+        "deep-research",
+        "context-overload",
+        "zero-to-one",
+        "publishing"
+      ]
+    }
+  ]
+}
