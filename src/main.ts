@@ -61,6 +61,9 @@ function settleWeave(page: PageInfo, direct: boolean): void {
     weave.setRoute(modeOf(page.kind), page.node);
     weave.snap(); // direct loads land in the final state, no replay
   }
+  // setRoute clears the type filter; keep the one the page has pressed
+  const pressed = page.main.querySelector<HTMLElement>('.gv-legend [aria-pressed="true"]');
+  if (page.kind === 'graph' && pressed?.dataset.filter) weave.setFilter(pressed.dataset.filter);
   weave.thaw(!direct);
   weave.setAnchorSource(page.kind === 'project' || page.kind === 'lens' ? anchorSource : null);
 }

@@ -98,6 +98,17 @@ function renderRoute(shell: string, main: string, head: Head, noindex: boolean):
   return withRobots(html, robotsFor(head.index, noindex));
 }
 
+/** titles and meta use " · " as the separator, never an em or en dash */
+const EN_EM_DASH = new RegExp('[' + String.fromCharCode(0x2013, 0x2014) + ']');
+function assertCleanHead(html: string, file: string): void {
+  const head = html.slice(0, html.indexOf('</head>'));
+  const tags = head.match(/<title>[\s\S]*?<\/title>|<meta\b[^>]*>/g) ?? [];
+  const bad = tags.filter((t) => EN_EM_DASH.test(t));
+  if (bad.length) {
+    throw new Error(`${file}: dash in title/meta: ${bad[0].replace(/\s+/g, ' ').slice(0, 120)}`);
+  }
+}
+
 function fillHome(html: string, m: Model, noindex: boolean): string {
   if (!html.includes('<!--v3:portfolio-->') || !html.includes('<!--v3:browse-->')) {
     throw new Error('index.html is missing a v3 data marker');
@@ -148,9 +159,14 @@ export function sitePlugin(): Plugin {
       const shell = String(shellAsset.source);
       const routes = routesOf(model);
 
+      assertCleanHead(shell, 'index.html');
+      const nf = bundle['404.html'];
+      if (nf && nf.type === 'asset') assertCleanHead(String(nf.source), '404.html');
       for (const r of routes) {
         const { main, head } = r.render();
-        this.emitFile({ type: 'asset', fileName: r.file, source: renderRoute(shell, main, head, noindex) });
+        const html = renderRoute(shell, main, head, noindex);
+        assertCleanHead(html, r.file);
+        this.emitFile({ type: 'asset', fileName: r.file, source: html });
       }
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(model, routes) });
       this.emitFile({ type: 'asset', fileName: 'graph.json', source: JSON.stringify(graphPayload(model)) });

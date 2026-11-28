@@ -189,6 +189,15 @@ function mountGraph(main: HTMLElement, env: PageEnv, signal: AbortSignal): void 
     { signal },
   );
 
+  // /graph?type=method (Browse-by "See all in the graph"): open with
+  // that kind of node highlighted
+  const preType = new URLSearchParams(location.search).get('type');
+  const preBtn = preType ? legend?.querySelector<HTMLButtonElement>(`button[data-filter="${CSS.escape(preType)}"]`) : null;
+  if (legend && preBtn) {
+    legend.querySelectorAll('button').forEach((q) => q.setAttribute('aria-pressed', String(q === preBtn)));
+    w()?.setFilter(preType);
+  }
+
   const sel = main.querySelector<HTMLElement>('.gv-sel');
   const selLabel = main.querySelector<HTMLElement>('.gv-sel-label');
   const selOpen = main.querySelector<HTMLAnchorElement>('.gv-sel-open');

@@ -87,14 +87,26 @@ export function homePortfolioRows(m: Model): string {
     .join('\n');
 }
 
+/** home Browse-by: the strongest topics per type; the rest live in the graph */
+export const BROWSE_TOP = 6;
+
+/** /graph link that opens with one type highlighted (and, without JS,
+    jumps to that type's group in the node list) */
+export const graphTypeHref = (t: FacetType) => `/graph?type=${t}#all-${t}`;
+
 export function homeBrowseGroups(m: Model): string {
   const counts = new Map(m.facets.map((f) => [f.id, m.projectsOf(f.id).length]));
   return TYPE_ORDER.map((t, i) => {
-    const list = m.facets.filter((f) => f.type === t);
-    if (!list.length) return '';
+    const top = m.facets
+      .filter((f) => f.type === t)
+      .sort((a, b) => counts.get(b.id)! - counts.get(a.id)! || a.label.localeCompare(b.label))
+      .slice(0, BROWSE_TOP);
+    if (!top.length) return '';
     return (
       `<div class="cg" data-reveal="${120 + i * 60}"><p class="scene-kicker">${TYPE_PLURAL[t]}</p>` +
-      `<div class="chips">${list.map((f) => chipHTML(m, f.id, counts.get(f.id))).join('')}</div></div>`
+      `<div class="chips">${top.map((f) => chipHTML(m, f.id, counts.get(f.id))).join('')}` +
+      `<a class="cg-more" href="${graphTypeHref(t)}" aria-label="See all ${TYPE_PLURAL[t].toLowerCase()} in the graph">See all in the graph <span aria-hidden="true">→</span></a>` +
+      `</div></div>`
     );
   }).join('\n');
 }
@@ -165,7 +177,7 @@ export function projectPage(m: Model, p: Project): { main: string; head: Head } 
   return {
     main,
     head: {
-      title: `${p.name} — ${p.sectorTag} · Comvertex`,
+      title: `${p.name} · ${p.sectorTag} · Comvertex`,
       description: p.lede,
       path: m.hrefOf(p.slug),
       index: true,
@@ -189,7 +201,7 @@ export function lensPage(m: Model, f: Facet): { main: string; head: Head } {
   const methods = f.type === 'arena' ? m.methodsOf(f.id) : [];
   const practice = methods.length
     ? `<section class="pv-sub" data-pv>
-    <p class="scene-kicker">In practice — the methods inside this arena</p>
+    <p class="scene-kicker">In practice · the methods inside this arena</p>
     <div class="svc-rows">${methods
       .map(
         (mt, i) =>
@@ -235,7 +247,7 @@ export function lensPage(m: Model, f: Facet): { main: string; head: Head } {
   </div>
   ${practice}
   <section class="pv-sub" data-pv>
-    <p class="scene-kicker">${ai ? 'Where it shows up — and what the agents actually do there' : 'Where it shows up'}</p>
+    <p class="scene-kicker">${ai ? 'Where it shows up · and what the agents actually do there' : 'Where it shows up'}</p>
     <div class="pf-rows">${rowsHTML(m, ps, ai ? (p) => p.aiSentence || p.rowSummary : undefined)}</div>
   </section>
   ${
@@ -252,7 +264,7 @@ export function lensPage(m: Model, f: Facet): { main: string; head: Head } {
   return {
     main,
     head: {
-      title: `${f.label} — ${TYPE_LABEL[f.type]} · Comvertex`,
+      title: `${f.label} · ${TYPE_LABEL[f.type]} · Comvertex`,
       description: `${f.description ? f.description + ' ' : ''}${evidenced}`,
       path: m.hrefOf(f.id),
       index: f.type === 'arena' || f.type === 'method',
@@ -270,8 +282,8 @@ export function graphPage(m: Model): { main: string; head: Head } {
       .map((t) => `<button type="button" data-filter="${t}" aria-pressed="false">${TYPE_PLURAL[t]}</button>`)
       .join('');
 
-  const group = (title: string, links: string) =>
-    `<div class="cg"><p class="scene-kicker">${title}</p><div class="chips">${links}</div></div>`;
+  const group = (title: string, links: string, id: string) =>
+    `<div class="cg" id="${id}"><p class="scene-kicker">${title}</p><div class="chips">${links}</div></div>`;
 
   const list =
     group(
@@ -279,6 +291,7 @@ export function graphPage(m: Model): { main: string; head: Head } {
       m.projects
         .map((p) => `<a class="chip" href="${m.hrefOf(p.slug)}" data-node="${p.slug}">${esc(p.sectorTag)}</a>`)
         .join(''),
+      'all-project',
     ) +
     typesInUse
       .map((t: FacetType) =>
@@ -288,6 +301,7 @@ export function graphPage(m: Model): { main: string; head: Head } {
             .filter((f) => f.type === t)
             .map((f) => chipHTML(m, f.id, m.projectsOf(f.id).length))
             .join(''),
+          `all-${t}`,
         ),
       )
       .join('');
@@ -310,8 +324,8 @@ export function graphPage(m: Model): { main: string; head: Head } {
   return {
     main,
     head: {
-      title: 'The graph — every project and topic · Comvertex',
-      description: `${m.projects.length} projects and ${m.facets.length} topics — arenas, methods, capabilities, stack, challenges and industries — and how they connect.`,
+      title: 'The graph · every project and topic · Comvertex',
+      description: `${m.projects.length} projects and ${m.facets.length} topics (arenas, methods, capabilities, stack, challenges and industries) and how they connect.`,
       path: '/graph',
       index: false,
     },

@@ -320,6 +320,25 @@ html.dark .chip {
   font-size: inherit;
 }
 
+/* Browse-by: the rest of each type lives in the graph */
+.cg-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 4px 7px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.cg-more:hover,
+.cg-more:focus-visible {
+  color: var(--accent);
+}
+
 .browse .scene-title {
   margin-bottom: 40px;
 }
@@ -864,6 +883,7 @@ html.dark .gv-legend button {
   }
 
   .chip,
+  .cg-more,
   .gv-legend button {
     min-height: 44px;
   }
