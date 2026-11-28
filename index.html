@@ -168,6 +168,28 @@
         </div>
       </div>
 
+      <div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Search the work">
+        <div class="search-box">
+          <label class="visually-hidden" for="q">Search the work</label>
+          <input
+            id="q"
+            type="text"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="q-results"
+            aria-autocomplete="list"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Have I done it? Try SEO, migration, agents"
+          />
+          <div id="q-results" role="listbox" aria-label="Suggestions"></div>
+          <p class="visually-hidden" id="q-status" role="status" aria-live="polite"></p>
+          <div class="sr-foot" aria-hidden="true">
+            <span>↑ ↓ to move · Enter to open · Esc to close</span><span>Ranked by number of projects</span>
+          </div>
+        </div>
+      </div>
+
       <main id="main">
         <!-- 01 · ARRIVAL -->
         <section id="arrival" class="arrival">

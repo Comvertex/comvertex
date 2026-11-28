@@ -16,6 +16,7 @@ import { initCursor } from './modules/cursor';
 import type { WeaveHandle, WeaveGraph, GraphMode } from './modules/weave';
 import { initRouter, kindOf, type PageInfo, type RouteKind } from './modules/router';
 import { mountPage, unmountPage, currentMood } from './modules/pages';
+import { initSearch } from './modules/search';
 
 let weave: WeaveHandle | null = null;
 let graph: (WeaveGraph & { nodes: { id: string; href: string }[] }) | null = null;
@@ -90,6 +91,8 @@ const router = initRouter({
     settleWeave(page, how.direct);
   },
 });
+
+initSearch({ weave: () => weave, navigate: (href) => router.navigate(href) });
 
 if (sunrise) {
   playSunrise({

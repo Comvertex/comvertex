@@ -383,7 +383,18 @@ export function initRouter(hooks: RouterHooks): { navigate: (href: string) => vo
   hooks.mount(page, { direct: true, back: false, hash: location.hash });
 
   return {
-    navigate: (href: string) => void go(href),
+    navigate: (href: string) => {
+      const url = new URL(href, location.href);
+      if (normPath(url.pathname) === page.path) {
+        // same page: behave like a same-page link
+        if (!(url.hash && scrollToSection(url.hash))) {
+          if (lenis) lenis.scrollTo(0, { duration: DUR.scene });
+          else window.scrollTo(0, 0);
+        }
+        return;
+      }
+      void go(url.href);
+    },
     current: () => page,
   };
 }
