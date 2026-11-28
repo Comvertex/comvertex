@@ -15,28 +15,37 @@ export function initScroll(): void {
     });
     gsap.ticker.lagSmoothing(0);
   }
+}
 
-  // Nav clicks: scrollTo over --dur-scene with --ease-glide
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const hash = a.getAttribute('href')!;
-      if (hash.length < 2) return;
-      const target = document.querySelector<HTMLElement>(hash);
-      if (!target) return;
-      e.preventDefault();
-      // arrival IS the top of the page — scroll fully home, header expands
-      const dest: HTMLElement | number = hash === '#arrival' ? 0 : target;
-      if (lenis) {
-        lenis.start();
-        lenis.scrollTo(dest, { duration: DUR.scene, easing: easeGlide });
-      } else if (dest === 0) {
-        window.scrollTo(0, 0);
-      } else {
-        target.scrollIntoView();
-      }
-      history.replaceState(null, '', hash === '#arrival' ? location.pathname : hash);
-    });
-  });
+/* Section scroll — the v2 nav glide (--dur-scene, --ease-glide). Same-page
+   anchor clicks are delegated from the router now, because v3 swaps the
+   page content and the nav links point at /#section from every route. */
+export function scrollToSection(hash: string, opts: { instant?: boolean } = {}): boolean {
+  if (hash.length < 2) return false;
+  const target = document.querySelector<HTMLElement>(hash);
+  if (!target && hash !== '#arrival') return false;
+  // arrival IS the top of the page — scroll fully home, header expands
+  const dest: HTMLElement | number = hash === '#arrival' || !target ? 0 : target;
+  if (lenis && !opts.instant) {
+    lenis.start();
+    lenis.scrollTo(dest, { duration: DUR.scene, easing: easeGlide });
+  } else if (lenis) {
+    lenis.scrollTo(dest, { immediate: true, force: true });
+  } else if (dest === 0) {
+    window.scrollTo(0, 0);
+  } else {
+    (target as HTMLElement).scrollIntoView();
+  }
+  return true;
+}
+
+/** jump without easing (route changes); keeps Lenis in step */
+export function scrollJump(y: number): void {
+  if (lenis) {
+    lenis.resize();
+    lenis.scrollTo(y, { immediate: true, force: true });
+  }
+  window.scrollTo(0, y);
 }
 
 export function initHeader(): void {

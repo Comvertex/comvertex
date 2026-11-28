@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
+import { sitePlugin } from './build/site-plugin';
 
 export default defineConfig({
+  plugins: [sitePlugin()],
   build: {
     target: 'es2019',
     rollupOptions: {

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Comvertex — Fractional Direction &amp; Digital Consultancy</title>
+    <title>Comvertex · Fractional Direction &amp; Digital Consultancy</title>
     <meta
       name="description"
-      content="Fractional direction for businesses: find the bottleneck, set the priorities, unlock the profit. AI, commerce, operations — Matteo, Valencia."
+      content="Fractional direction for businesses: find the bottleneck, set the priorities, unlock the profit. AI, commerce, operations · Matteo, Valencia."
     />
     <link rel="canonical" href="https://www.comvertex.digital/" />
     <meta name="color-scheme" content="only light" />
@@ -15,7 +15,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Comvertex" />
-    <meta property="og:title" content="Comvertex — Your Guiding Hand to Digital Ascent" />
+    <meta property="og:title" content="Comvertex · Your Guiding Hand to Digital Ascent" />
     <meta
       property="og:description"
       content="Fractional direction: bottlenecks → priorities → profit. One consultant, end to end."
@@ -76,16 +76,40 @@
 
       <header class="site-header" id="site-header">
         <div class="header-progress" aria-hidden="true"></div>
-        <a class="header-logo" href="#arrival" aria-label="Comvertex — back to top">
+        <a class="header-logo" href="/" aria-label="Comvertex · back to top">
           <img src="/logo-blue-text.png" data-logo alt="Comvertex" width="932" height="718" />
         </a>
         <div class="header-right">
           <nav class="header-nav" aria-label="Sections">
-            <a href="#services" data-spy="services">Services</a>
-            <a href="#portfolio" data-spy="portfolio">Portfolio</a>
-            <a href="#about" data-spy="about">About</a>
-            <a href="#contact" data-spy="contact">Contact</a>
+            <a href="/#services" data-spy="services">Services</a>
+            <a href="/#portfolio" data-spy="portfolio">Portfolio</a>
+            <a href="/graph" data-nav="graph">Graph</a>
+            <a href="/#about" data-spy="about">About</a>
+            <a href="/#contact" data-spy="contact">Contact</a>
           </nav>
+          <button
+            class="search-btn"
+            type="button"
+            aria-label="Search the work"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="search"
+            aria-keyshortcuts="/"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="6.2" />
+              <path d="M15.8 15.8 20.4 20.4" />
+            </svg>
+          </button>
           <button class="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
               <g
@@ -129,14 +153,40 @@
           </button>
         </div>
         <div class="menu-links">
-          <a href="#services"><span>02</span>Services</a>
-          <a href="#portfolio"><span>03</span>Portfolio</a>
-          <a href="#about"><span>04</span>About</a>
-          <a href="#contact"><span>05</span>Contact</a>
+          <a href="/#services"><span>02</span>Services</a>
+          <a href="/#portfolio"><span>03</span>Portfolio</a>
+          <a href="/graph"><span>··</span>Graph</a>
+          <a href="/#about"><span>04</span>About</a>
+          <a href="/#contact"><span>05</span>Contact</a>
+          <button class="menu-search" type="button" aria-controls="search">
+            <span>/</span>Search the work
+          </button>
         </div>
         <div class="menu-contact">
           <a href="mailto:matteo@comvertex.digital">matteo@comvertex.digital</a>
           <a href="tel:+447479005935">+44 7479 005935</a>
+        </div>
+      </div>
+
+      <div class="search" id="search" hidden role="dialog" aria-modal="true" aria-label="Search the work">
+        <div class="search-box">
+          <label class="visually-hidden" for="q">Search the work</label>
+          <input
+            id="q"
+            type="text"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="q-results"
+            aria-autocomplete="list"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Have I done it? Try SEO, migration, agents"
+          />
+          <div id="q-results" role="listbox" aria-label="Suggestions"></div>
+          <p class="visually-hidden" id="q-status" role="status" aria-live="polite"></p>
+          <div class="sr-foot" aria-hidden="true">
+            <span>↑ ↓ to move · Enter to open · Esc to close</span><span>Ranked by number of projects</span>
+          </div>
         </div>
       </div>
 
@@ -145,12 +195,12 @@
         <section id="arrival" class="arrival">
           <div class="arrival-body">
             <p class="arrival-kicker" data-reveal="0">
-              Fractional direction — bottlenecks → priorities → profit
+              Fractional direction · bottlenecks → priorities → profit
             </p>
             <h1 data-reveal="120">Your Guiding Hand to Digital&nbsp;Ascent</h1>
             <p class="arrival-lead" data-reveal="260">
               I find the bottleneck between your business and its profit, set the priorities, and
-              navigate the removal with you. Mostly digital — AI, commerce, operations — but the
+              navigate the removal with you. Mostly digital: AI, commerce, operations. The
               mechanism works anywhere.
             </p>
             <div class="hero-ctas" data-reveal="400">
@@ -167,16 +217,16 @@
           <p class="scene-kicker" data-reveal="0">02 / SERVICES</p>
           <h2 class="scene-title" data-reveal="80">One mechanism, four arenas</h2>
           <div class="svc-rows">
-            <div class="svc-row" data-row="120">
+            <a class="svc-row" href="/arena/fractional-direction" data-node="fractional-direction" data-row="120">
               <span class="rule" aria-hidden="true"></span>
               <span class="svc-idx">01</span>
               <h3>Fractional direction</h3>
               <p>
                 A director's seat without the payroll line. Bottlenecks identified, priorities
-                issued, decisions owned — the mechanism that unlocks profit, applied end to end.
+                issued, decisions owned: the mechanism that unlocks profit, applied end to end.
               </p>
-            </div>
-            <div class="svc-row" data-row="200">
+            </a>
+            <a class="svc-row" href="/arena/ai-automation" data-node="ai-automation" data-row="200">
               <span class="rule" aria-hidden="true"></span>
               <span class="svc-idx">02</span>
               <h3>AI &amp; automation</h3>
@@ -184,17 +234,17 @@
                 Current AI applied where it pays: agent workflows, automation, analysis. Built into
                 the business, not bolted on.
               </p>
-            </div>
-            <div class="svc-row" data-row="280">
+            </a>
+            <a class="svc-row" href="/arena/ecommerce-platforms" data-node="ecommerce-platforms" data-row="280">
               <span class="rule" aria-hidden="true"></span>
               <span class="svc-idx">03</span>
               <h3>Ecommerce &amp; platforms</h3>
               <p>
-                Strategy, replatforming, architecture, growth. Shopify as a specialism — one arena
+                Strategy, replatforming, architecture, growth. Shopify as a specialism: one arena
                 where the mechanism runs deepest.
               </p>
-            </div>
-            <div class="svc-row" data-row="360">
+            </a>
+            <a class="svc-row" href="/arena/operations-growth" data-node="operations-growth" data-row="360">
               <span class="rule" aria-hidden="true"></span>
               <span class="rule rule--btm" aria-hidden="true"></span>
               <span class="svc-idx">04</span>
@@ -203,7 +253,7 @@
                 Paid acquisition, conversion, and the day-to-day mechanics of a business that
                 sells. Hands on, not hands off.
               </p>
-            </div>
+            </a>
           </div>
           <p class="svc-closer" data-reveal="440">
             One consultant, end to end. No hand-offs, no dilution.
@@ -213,54 +263,20 @@
         <!-- 03 · PORTFOLIO -->
         <section id="portfolio" class="scene">
           <p class="scene-kicker" data-reveal="0">
-            03 / PORTFOLIO — CLIENTS STAY ANONYMOUS. THE WORK DOESN'T.
+            03 / PORTFOLIO · CLIENTS STAY ANONYMOUS. THE WORK DOESN'T.
           </p>
           <h2 class="scene-title" data-reveal="80">Evidence, sector-framed</h2>
           <div class="pf-rows">
-            <div class="pf-row" data-row="120">
-              <span class="rule" aria-hidden="true"></span>
-              <p class="pf-sector">
-                <span class="pf-dot" aria-hidden="true"></span>US · Heritage fine linens
-              </p>
-              <p class="pf-desc">
-                Bottleneck: a platform ceiling. Full replatform, Squarespace → Shopify —
-                architecture, catalogue and content migration, brand preserved intact.
-              </p>
-              <p class="pf-status">REPLATFORMED</p>
-            </div>
-            <div class="pf-row" data-row="200">
-              <span class="rule" aria-hidden="true"></span>
-              <p class="pf-sector">
-                <span class="pf-dot" aria-hidden="true"></span>UK · Collectibles retail
-              </p>
-              <p class="pf-desc">
-                Ongoing fractional engagement: paid acquisition, store operations and platform
-                stewardship for a specialist retailer.
-              </p>
-              <p class="pf-status">ONGOING</p>
-            </div>
-            <div class="pf-row" data-row="280">
-              <span class="rule" aria-hidden="true"></span>
-              <p class="pf-sector">
-                <span class="pf-dot" aria-hidden="true"></span>IT · Premium courier &amp; logistics
-              </p>
-              <p class="pf-desc">
-                Ground-up site rebuild for a luxury-sector courier: design system, motion,
-                conversion funnel, privacy-first analytics shell.
-              </p>
-              <p class="pf-status">SHIPPED 2026</p>
-            </div>
-            <div class="pf-row" data-row="360">
-              <span class="rule" aria-hidden="true"></span>
-              <span class="rule rule--btm" aria-hidden="true"></span>
-              <p class="pf-sector">
-                <span class="pf-dot" aria-hidden="true"></span>UK · Outdoor &amp; lifestyle retail
-              </p>
-              <p class="pf-desc">
-                Ecommerce strategy and store optimisation for an established outdoor-living brand.
-              </p>
-              <p class="pf-status pf-status--past">PAST ENGAGEMENT</p>
-            </div>
+<!--v3:portfolio-->
+          </div>
+        </section>
+
+        <!-- BROWSE BY -->
+        <section id="browse" class="scene browse">
+          <p class="scene-kicker" data-reveal="0">Or come in sideways</p>
+          <h2 class="scene-title" data-reveal="80">Browse by what you recognise</h2>
+          <div class="browse-groups">
+<!--v3:browse-->
           </div>
         </section>
 
@@ -273,15 +289,15 @@
                 One person who owns the whole problem
               </h2>
               <p data-reveal="160">
-                <strong>Matteo</strong> — Italian, based in Valencia. Consulting independently
+                <strong>Matteo</strong>. Italian, based in Valencia. Consulting independently
                 since 2015; Comvertex is the brand it wears since 2023. A deliberately solo
-                practice: strategy-consultancy standards applied to real delivery. Not an agency —
-                one person who owns the whole problem, from the first prioritisation call to the
+                practice: strategy-consultancy standards applied to real delivery. Not an agency.
+                One person who owns the whole problem, from the first prioritisation call to the
                 shipped result.
               </p>
               <p data-reveal="240">
-                The name is the method: <em>Commerce + Vertex</em> — the apex. Most businesses
-                stall from unclear decisions, not weak tools — so the work starts with what to do
+                The name is the method: <em>Commerce + Vertex</em>, the apex. Most businesses
+                stall from unclear decisions, not weak tools, so the work starts with what to do
                 and why, and only then moves to platforms, code and campaigns. AI is the current
                 lever; clear thinking is the constant.
               </p>
@@ -300,15 +316,15 @@
               <div class="mech-steps">
                 <div class="mech-step">
                   <span>1.</span>
-                  <p>Find the bottleneck — the one constraint holding profit back.</p>
+                  <p>Find the bottleneck: the one constraint holding profit back.</p>
                 </div>
                 <div class="mech-step">
                   <span>2.</span>
-                  <p>Set the priorities — decisions first, tools second.</p>
+                  <p>Set the priorities: decisions first, tools second.</p>
                 </div>
                 <div class="mech-step">
                   <span>3.</span>
-                  <p>Navigate the removal — alongside you, until it ships.</p>
+                  <p>Navigate the removal: alongside you, until it ships.</p>
                 </div>
               </div>
             </div>
@@ -361,7 +377,7 @@
           </div>
           <div class="contact-footer">
             <p>
-              Comvertex — Matteo M.G. · Valencia, Spain ·
+              Comvertex · Matteo M.G. · Valencia, Spain ·
               <a href="mailto:matteo@comvertex.digital">matteo@comvertex.digital</a>
             </p>
             <img src="/logo-blue-text.png" data-logo alt="" width="932" height="718" loading="lazy" />

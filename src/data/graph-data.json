@@ -1,0 +1,2072 @@
+{
+  "imported": "2026-11-28",
+  "types": {
+    "arena": "Arena",
+    "method": "Method",
+    "skill": "Capability",
+    "stack": "Tech stack",
+    "challenge": "Challenge",
+    "industry": "Industry"
+  },
+  "facets": [
+    {
+      "id": "fractional-direction",
+      "type": "arena",
+      "label": "Fractional direction",
+      "description": "A director's seat without the payroll line. Bottlenecks identified, priorities issued, decisions owned.",
+      "aliases": [
+        "fractional",
+        "director",
+        "consulting",
+        "advisory",
+        "strategy",
+        "leadership",
+        "cmo",
+        "coo",
+        "interim"
+      ]
+    },
+    {
+      "id": "ai-automation",
+      "type": "arena",
+      "label": "AI & automation",
+      "description": "Current AI applied where it pays: agent workflows, automation, analysis. Built into the business, not bolted on.",
+      "aliases": [
+        "ai",
+        "artificial",
+        "intelligence",
+        "automation",
+        "agents",
+        "llm",
+        "machine",
+        "learning"
+      ]
+    },
+    {
+      "id": "ecommerce-platforms",
+      "type": "arena",
+      "label": "Ecommerce & platforms",
+      "description": "Strategy, replatforming, architecture, growth. One arena where the mechanism runs deepest.",
+      "aliases": [
+        "ecommerce",
+        "e-commerce",
+        "online",
+        "store",
+        "shop",
+        "platform"
+      ]
+    },
+    {
+      "id": "operations-growth",
+      "type": "arena",
+      "label": "Operations & growth",
+      "description": "Paid acquisition, conversion, and the day-to-day mechanics of a business that sells.",
+      "aliases": [
+        "operations",
+        "ops",
+        "growth",
+        "marketing",
+        "performance"
+      ]
+    },
+    {
+      "id": "agent-per-zone",
+      "type": "method",
+      "label": "One agent per zone",
+      "description": "One agent owns one client or venture and writes only inside its own zone, so many can run at once without colliding.",
+      "arena": "ai-automation",
+      "aliases": [
+        "multi-agent",
+        "architecture",
+        "agents",
+        "ownership"
+      ]
+    },
+    {
+      "id": "scheduled-cadence",
+      "type": "method",
+      "label": "Scheduled agent cadence",
+      "description": "Agents run on a schedule: a daily pass over each client's record, with briefings and an evening controller across the practice.",
+      "arena": "ai-automation",
+      "aliases": [
+        "scheduled",
+        "automation",
+        "cron",
+        "daily",
+        "tasks",
+        "recurring"
+      ]
+    },
+    {
+      "id": "propose-only",
+      "type": "method",
+      "label": "Propose-only agents",
+      "description": "Agents prepare, a human approves. Emails, themes, prices and anything customer-facing wait for a person.",
+      "arena": "ai-automation",
+      "aliases": [
+        "human",
+        "in",
+        "the",
+        "loop",
+        "approval",
+        "oversight",
+        "safety",
+        "draft"
+      ]
+    },
+    {
+      "id": "agent-bulk-ops",
+      "type": "method",
+      "label": "Agent-run bulk operations",
+      "description": "Catalogue-scale rewrites and audits run by agents, with every change verified by script or read-back before it counts.",
+      "arena": "ai-automation",
+      "aliases": [
+        "bulk",
+        "edit",
+        "catalogue",
+        "rewrite",
+        "batch",
+        "automation"
+      ]
+    },
+    {
+      "id": "design-code-loop",
+      "type": "method",
+      "label": "Design to code agent loop",
+      "description": "A design agent lays out the pages and a coding agent builds them, with deploy previews as the review gate.",
+      "arena": "ai-automation",
+      "aliases": [
+        "claude",
+        "code",
+        "claude",
+        "design",
+        "ai",
+        "coding",
+        "website",
+        "build"
+      ]
+    },
+    {
+      "id": "multi-agent-build",
+      "type": "method",
+      "label": "Multi-agent build teams",
+      "description": "Parallel agents build from a written brief, each with its own target, and a person decides at the gates.",
+      "arena": "ai-automation",
+      "aliases": [
+        "ai",
+        "coding",
+        "agents",
+        "software",
+        "build",
+        "team"
+      ]
+    },
+    {
+      "id": "agent-review-gates",
+      "type": "method",
+      "label": "Agent review gates",
+      "description": "Independent reviewer agents gate each completed phase before the next one begins.",
+      "arena": "ai-automation",
+      "aliases": [
+        "code",
+        "review",
+        "qa",
+        "adversarial",
+        "reviewers"
+      ]
+    },
+    {
+      "id": "comms-briefing",
+      "type": "method",
+      "label": "Comms into the record",
+      "description": "Mail, chat and messages are read daily and filed into each client's record, with one brief across the practice.",
+      "arena": "ai-automation",
+      "aliases": [
+        "email",
+        "whatsapp",
+        "inbox",
+        "triage",
+        "briefing",
+        "summary"
+      ]
+    },
+    {
+      "id": "os-delivery",
+      "type": "method",
+      "label": "Operating system delivery",
+      "description": "The same operating system, rebuilt in a client's language inside the client's own accounts, then handed over to run there.",
+      "arena": "ai-automation",
+      "aliases": [
+        "ai",
+        "os",
+        "operating",
+        "system",
+        "second",
+        "brain",
+        "implementation",
+        "delivery"
+      ]
+    },
+    {
+      "id": "ai-back-office",
+      "type": "method",
+      "label": "AI back office",
+      "description": "Invoicing drafts and admin prepared by agents inside the firm's own accounts.",
+      "arena": "ai-automation",
+      "aliases": [
+        "invoicing",
+        "admin",
+        "accounting",
+        "bookkeeping",
+        "automation"
+      ]
+    },
+    {
+      "id": "disposable-chats",
+      "type": "method",
+      "label": "Disposable chats",
+      "description": "Every chat writes its decisions into its zone's memory file, so no single conversation is load-bearing.",
+      "arena": "ai-automation",
+      "aliases": [
+        "memory",
+        "context",
+        "persistence",
+        "knowledge",
+        "base"
+      ]
+    },
+    {
+      "id": "source-read-answers",
+      "type": "method",
+      "label": "Source-read answers",
+      "description": "A question goes to the agent that owns that zone, which reads the source and cites it, instead of answering from memory.",
+      "arena": "ai-automation",
+      "aliases": [
+        "retrieval",
+        "rag",
+        "knowledge",
+        "accuracy",
+        "citations"
+      ]
+    },
+    {
+      "id": "rehearsed-cutover",
+      "type": "method",
+      "label": "Rehearsed cutover",
+      "description": "The switch is rehearsed against a runbook before the real one.",
+      "arena": "ecommerce-platforms",
+      "aliases": [
+        "launch",
+        "go-live",
+        "cutover",
+        "migration",
+        "runbook"
+      ]
+    },
+    {
+      "id": "redirect-coverage",
+      "type": "method",
+      "label": "Full redirect coverage",
+      "description": "Every known legacy URL is mapped before launch, to protect rankings through the move.",
+      "arena": "ecommerce-platforms",
+      "aliases": [
+        "redirects",
+        "301",
+        "seo",
+        "migration",
+        "url",
+        "mapping"
+      ]
+    },
+    {
+      "id": "headless-publishing",
+      "type": "method",
+      "label": "Headless publishing",
+      "description": "Staff keep the editor they know while a static front end serves the pages.",
+      "arena": "ecommerce-platforms",
+      "aliases": [
+        "headless",
+        "cms",
+        "jamstack",
+        "static",
+        "site"
+      ]
+    },
+    {
+      "id": "demand-relative",
+      "type": "method",
+      "label": "Demand-relative measurement",
+      "description": "Performance is read against market demand, not against last year.",
+      "arena": "operations-growth",
+      "aliases": [
+        "google",
+        "trends",
+        "benchmark",
+        "market",
+        "share",
+        "measurement",
+        "kpi"
+      ]
+    },
+    {
+      "id": "margin-led-discounting",
+      "type": "method",
+      "label": "Margin-led discounting",
+      "description": "Discounts are computed from cost and stock, and capped by margin.",
+      "arena": "operations-growth",
+      "aliases": [
+        "discount",
+        "pricing",
+        "margin",
+        "promotions",
+        "sale"
+      ]
+    },
+    {
+      "id": "profit-led-buying",
+      "type": "method",
+      "label": "Profit-led buying",
+      "description": "Stock decisions are modelled on profitability and cashflow, not on habit.",
+      "arena": "operations-growth",
+      "aliases": [
+        "buying",
+        "purchasing",
+        "stock",
+        "profitability"
+      ]
+    },
+    {
+      "id": "instant-quote",
+      "type": "method",
+      "label": "Instant quote funnel",
+      "description": "A calculator gives a price on the page and logs the request.",
+      "arena": "operations-growth",
+      "aliases": [
+        "quote",
+        "calculator",
+        "lead",
+        "generation",
+        "form",
+        "conversion"
+      ]
+    },
+    {
+      "id": "vendor-neutral",
+      "type": "method",
+      "label": "Vendor-neutral evaluation",
+      "description": "Systems and vendors are compared on evidence, with nothing to gain from either answer.",
+      "arena": "fractional-direction",
+      "aliases": [
+        "vendor",
+        "selection",
+        "software",
+        "evaluation",
+        "procurement",
+        "comparison",
+        "rfp"
+      ]
+    },
+    {
+      "id": "business-analysis",
+      "type": "skill",
+      "label": "Business analysis",
+      "aliases": [
+        "analysis",
+        "analytics",
+        "profitability",
+        "audit",
+        "reporting",
+        "data",
+        "insight",
+        "kpi"
+      ],
+      "description": "I start from the numbers a business already has: accounts, order exports, ad spend, market demand. The aim is one answer, where profit is made or lost, before anyone decides what to build or buy."
+    },
+    {
+      "id": "replatforming",
+      "type": "skill",
+      "label": "Replatforming",
+      "aliases": [
+        "migration",
+        "replatform",
+        "platform",
+        "move",
+        "rebuild"
+      ],
+      "description": "Moving a store or site to a new platform without losing what the old one earned: catalogue, customers, order history, search rankings, email. I plan it as a structural migration with a rehearsed switch, not a theme swap."
+    },
+    {
+      "id": "data-migration",
+      "type": "skill",
+      "label": "Data migration",
+      "aliases": [
+        "import",
+        "export",
+        "migration",
+        "customers",
+        "orders",
+        "catalogue",
+        "etl"
+      ],
+      "description": "Products, customers and orders moved between systems so that numbers, identifiers and history still match afterwards. I migrate in batches, match on stable keys and verify by reading the result back."
+    },
+    {
+      "id": "organic-search",
+      "type": "skill",
+      "label": "Organic search",
+      "aliases": [
+        "seo",
+        "search",
+        "engine",
+        "optimisation",
+        "optimization",
+        "google",
+        "ranking",
+        "keywords",
+        "content"
+      ],
+      "description": "Search work that starts from data: which queries and pages already earn traffic, which can be won, and what structure the site needs. Then audits, redirects, page rewrites and schema, in that order."
+    },
+    {
+      "id": "paid-acquisition",
+      "type": "skill",
+      "label": "Paid acquisition",
+      "aliases": [
+        "ppc",
+        "ads",
+        "advertising",
+        "paid",
+        "media",
+        "sem",
+        "performance",
+        "marketing"
+      ],
+      "description": "Paid search and paid social run against a business measure, not the ad platform's own score. I build the campaigns, track cost of sale by market, and check spend against real demand."
+    },
+    {
+      "id": "lifecycle-email",
+      "type": "skill",
+      "label": "Lifecycle email",
+      "aliases": [
+        "email",
+        "marketing",
+        "crm",
+        "flows",
+        "newsletter",
+        "automation",
+        "retention"
+      ],
+      "description": "Email built around where a customer is: welcome, care, recovery, repeat purchase, trade. I design the segments and tags first, then the flows and the emails that run on them."
+    },
+    {
+      "id": "pricing-engines",
+      "type": "skill",
+      "label": "Pricing engines",
+      "aliases": [
+        "pricing",
+        "discount",
+        "quote",
+        "calculator"
+      ],
+      "description": "Rules that turn costs, stock, demand or distance into a price, so pricing stops depending on someone's memory. I have built them for retail sale pricing and for instant freight quotes."
+    },
+    {
+      "id": "analytics-tracking",
+      "type": "skill",
+      "label": "Analytics & tracking",
+      "aliases": [
+        "analytics",
+        "tracking",
+        "attribution",
+        "conversion",
+        "tag",
+        "manager",
+        "measurement"
+      ],
+      "description": "Measurement I can trust before I act on it: tags, consent, conversions that carry a value, and a regular check that analytics still agrees with the platform's own transactions."
+    },
+    {
+      "id": "email-deliverability",
+      "type": "skill",
+      "label": "Email deliverability",
+      "aliases": [
+        "dmarc",
+        "spf",
+        "dkim",
+        "deliverability",
+        "dns",
+        "spam",
+        "inbox"
+      ],
+      "description": "The DNS and list work that decides whether email arrives: SPF, DKIM, DMARC, sending domains and warm-up. I set it up on every project that sends mail, including my own."
+    },
+    {
+      "id": "ai-agent-systems",
+      "type": "skill",
+      "label": "AI agent systems",
+      "aliases": [
+        "ai",
+        "agents",
+        "agentic",
+        "llm",
+        "automation",
+        "claude",
+        "gpt"
+      ],
+      "description": "Agent systems that do real operating work under written rules: one agent per area, a shared record, scheduled runs, and a person approving anything that goes out. I design them, run my own practice on one, and deliver them to clients."
+    },
+    {
+      "id": "positioning-brand",
+      "type": "skill",
+      "label": "Positioning & brand",
+      "aliases": [
+        "branding",
+        "brand",
+        "strategy",
+        "positioning",
+        "naming",
+        "identity"
+      ],
+      "description": "Deciding what a business claims and for whom, before design or copy. I write the positioning and, where needed, the name, the offer and the first identity that follow from it."
+    },
+    {
+      "id": "design-front-end",
+      "type": "skill",
+      "label": "Design & front end",
+      "aliases": [
+        "web",
+        "design",
+        "website",
+        "frontend",
+        "front-end",
+        "ui",
+        "ux",
+        "development",
+        "build"
+      ],
+      "description": "From brief to working pages. I set the design direction, specify layouts and components, and build or direct the build, across Shopify themes, static sites and email."
+    },
+    {
+      "id": "back-office",
+      "type": "skill",
+      "label": "Back office systems",
+      "aliases": [
+        "erp",
+        "oms",
+        "invoicing",
+        "accounting",
+        "inventory",
+        "systems"
+      ],
+      "description": "The systems behind the storefront: orders, stock, invoicing, accounting. I map how they should connect, compare the options on cost and fit, and test the risky part in a demo before anyone commits."
+    },
+    {
+      "id": "company-building",
+      "type": "skill",
+      "label": "Company building",
+      "aliases": [
+        "incorporation",
+        "company",
+        "setup",
+        "startup",
+        "governance",
+        "founder"
+      ],
+      "description": "The founding structure of a new company: objects, shares, directors' records, accounts and tools. I have done it as a co-founder and for a client."
+    },
+    {
+      "id": "compliance",
+      "type": "skill",
+      "label": "Compliance",
+      "aliases": [
+        "gdpr",
+        "consent",
+        "legal",
+        "privacy",
+        "regulation",
+        "policy"
+      ],
+      "description": "The rules a business has to meet to trade and market: consumer law pages, consent, prize draws, product identifiers, company filings, sector restrictions. I find the requirement, build what satisfies it and keep the record."
+    },
+    {
+      "id": "product-direction",
+      "type": "skill",
+      "label": "Product direction",
+      "aliases": [
+        "product",
+        "management",
+        "roadmap",
+        "product",
+        "owner"
+      ],
+      "description": "Deciding what a product is and is not: its model, scope and standards. I set the direction and the acceptance bar, and others, often agents, build to it."
+    },
+    {
+      "id": "campaign-launches",
+      "type": "skill",
+      "label": "Campaign launches",
+      "aliases": [
+        "black",
+        "friday",
+        "bfcm",
+        "launch",
+        "promotion",
+        "sale",
+        "campaign"
+      ],
+      "description": "Peak trading and launches planned as one schedule: prices, site, emails, popups and creative, each with a way to revert."
+    },
+    {
+      "id": "copy-content",
+      "type": "skill",
+      "label": "Copy & content",
+      "aliases": [
+        "copywriting",
+        "content",
+        "writing",
+        "product",
+        "descriptions"
+      ],
+      "description": "Product pages, collection guides, service pages and emails, written in the brand's own terms and grounded in what the product actually is."
+    },
+    {
+      "id": "quality-gates",
+      "type": "skill",
+      "label": "Quality gates & QC",
+      "aliases": [
+        "qa",
+        "testing",
+        "qc",
+        "quality",
+        "checks",
+        "launch",
+        "checklist"
+      ],
+      "description": "Checks that fail loudly before a customer sees the problem: launch test plans, build guards, trial runs on one item, scheduled controls. Every defect I find becomes a permanent check."
+    },
+    {
+      "id": "inventory-planning",
+      "type": "skill",
+      "label": "Inventory planning",
+      "aliases": [
+        "stock",
+        "inventory",
+        "restocking",
+        "supply",
+        "chain",
+        "forecasting"
+      ],
+      "description": "Reorder and range decisions made from sales, stock history and demand: what to buy, how much, and what to stop carrying."
+    },
+    {
+      "id": "conversion-cro",
+      "type": "skill",
+      "label": "Conversion (CRO)",
+      "aliases": [
+        "cro",
+        "conversion",
+        "rate",
+        "optimisation",
+        "optimization",
+        "ux"
+      ],
+      "description": "Changes to pages and journeys that help a visitor decide: layout, guidance, finance and selection tools, specified for desktop and mobile."
+    },
+    {
+      "id": "multi-market",
+      "type": "skill",
+      "label": "Multi-market growth",
+      "aliases": [
+        "international",
+        "internationalisation",
+        "multi-currency",
+        "markets",
+        "expansion"
+      ],
+      "description": "Running one brand across several countries: comparing storefronts and reporting revenue and ad cost per territory, so each market is judged on its own figures."
+    },
+    {
+      "id": "investigative-research",
+      "type": "skill",
+      "label": "Investigative research",
+      "aliases": [
+        "research",
+        "investigation",
+        "sourcing",
+        "journalism"
+      ],
+      "description": "Long-form research that follows a chain of evidence to its end and shows every source."
+    },
+    {
+      "id": "shopify",
+      "type": "stack",
+      "label": "Shopify",
+      "aliases": [
+        "shopify",
+        "plus",
+        "liquid",
+        "theme"
+      ],
+      "description": "My main commerce platform. I run stores on it day to day, migrate onto it, and build on it: themes, flows, automations, Admin API work and custom apps."
+    },
+    {
+      "id": "squarespace",
+      "type": "stack",
+      "label": "Squarespace",
+      "aliases": [
+        "squarespace"
+      ],
+      "description": "The platform I migrate a business away from when it has outgrown it. Its exports and sitemap become the source for catalogue mapping and redirect coverage."
+    },
+    {
+      "id": "wordpress",
+      "type": "stack",
+      "label": "WordPress",
+      "aliases": [
+        "wordpress",
+        "wp",
+        "cms"
+      ],
+      "description": "Kept where staff already know it. I have used it as the editor behind a static front end, with a plugin so that publishing rebuilds the live site."
+    },
+    {
+      "id": "astro",
+      "type": "stack",
+      "label": "Astro",
+      "aliases": [
+        "astro",
+        "static",
+        "site",
+        "jamstack"
+      ],
+      "description": "My choice for fast static sites with many similar pages. I build from shared templates and data files, behind parity checks when migrating."
+    },
+    {
+      "id": "netlify",
+      "type": "stack",
+      "label": "Netlify",
+      "aliases": [
+        "netlify",
+        "hosting",
+        "deploy"
+      ],
+      "description": "Where I host static sites: Git deploys, a preview for every change, redirects, serverless functions and access gates."
+    },
+    {
+      "id": "search-console",
+      "type": "stack",
+      "label": "Search Console",
+      "aliases": [
+        "gsc",
+        "google",
+        "search",
+        "console"
+      ],
+      "description": "My source of truth for organic search. I pull page and query data on a schedule and use it to decide what to rewrite and what to redirect."
+    },
+    {
+      "id": "ga4",
+      "type": "stack",
+      "label": "GA4",
+      "aliases": [
+        "google",
+        "analytics",
+        "ga"
+      ],
+      "description": "Configured for the events that matter to the business, such as shop clicks, calls and quotes, fired only after consent and audited against real counts."
+    },
+    {
+      "id": "google-ads",
+      "type": "stack",
+      "label": "Google Ads",
+      "aliases": [
+        "adwords",
+        "pmax",
+        "performance",
+        "max",
+        "ppc"
+      ],
+      "description": "Search and Performance Max campaigns, with conversions that carry a value and spend reviewed by month and market."
+    },
+    {
+      "id": "meta-ads",
+      "type": "stack",
+      "label": "Meta Ads",
+      "aliases": [
+        "facebook",
+        "instagram",
+        "ads"
+      ],
+      "description": "Paid social on Facebook: introduced, run, and paused when the catalogue behind it is not ready."
+    },
+    {
+      "id": "klaviyo",
+      "type": "stack",
+      "label": "Klaviyo",
+      "aliases": [
+        "klaviyo",
+        "popups"
+      ],
+      "description": "Used for on-site popups and email. I also plan the move off it when a store's own tools will do the job."
+    },
+    {
+      "id": "mailchimp",
+      "type": "stack",
+      "label": "Mailchimp",
+      "aliases": [
+        "mailchimp",
+        "newsletter"
+      ],
+      "description": "Audience audits, engagement tiers and segmented lists built from order history, and the newsletters that go to them."
+    },
+    {
+      "id": "claude-agents",
+      "type": "stack",
+      "label": "Claude agent teams",
+      "aliases": [
+        "claude",
+        "code",
+        "anthropic",
+        "ai",
+        "agents"
+      ],
+      "description": "Teams of Claude agents with separate roles: design, build, review, monitoring, daily upkeep. I brief them, set the gates and approve what they produce."
+    },
+    {
+      "id": "gsap-webgl",
+      "type": "stack",
+      "label": "GSAP & WebGL",
+      "aliases": [
+        "animation",
+        "motion",
+        "webgl",
+        "gsap"
+      ],
+      "description": "Motion and WebGL for this site: the drifting weave behind every page and the reveals on top of it."
+    },
+    {
+      "id": "vite-typescript",
+      "type": "stack",
+      "label": "Vite & TypeScript",
+      "aliases": [
+        "vite",
+        "typescript",
+        "javascript"
+      ],
+      "description": "Plain TypeScript on Vite with no CMS: the stack of this site."
+    },
+    {
+      "id": "tauri-rust",
+      "type": "stack",
+      "label": "Tauri, Rust, Kotlin",
+      "aliases": [
+        "desktop",
+        "app",
+        "android",
+        "mobile",
+        "app",
+        "rust"
+      ],
+      "description": "The stack of a desktop and phone app I direct. I run and test the builds; agents write the code."
+    },
+    {
+      "id": "framer",
+      "type": "stack",
+      "label": "Framer",
+      "aliases": [
+        "framer",
+        "no-code"
+      ],
+      "description": "Used to build and run a publication site on its CMS, with source blocks and a share image for each piece."
+    },
+    {
+      "id": "python",
+      "type": "stack",
+      "label": "Python",
+      "aliases": [
+        "python",
+        "scripts",
+        "scripting"
+      ],
+      "description": "Scripts for the jobs a spreadsheet cannot do: fetching search and demand data, building workbooks, reading feeds, checking integrity."
+    },
+    {
+      "id": "obsidian",
+      "type": "stack",
+      "label": "Obsidian",
+      "aliases": [
+        "obsidian",
+        "notes",
+        "second",
+        "brain",
+        "knowledge",
+        "base"
+      ],
+      "description": "One vault of linked notes holds every client, venture and decision. People and agents read the same record."
+    },
+    {
+      "id": "spreadsheets",
+      "type": "stack",
+      "label": "Spreadsheets & scripts",
+      "aliases": [
+        "excel",
+        "google",
+        "sheets",
+        "apps",
+        "script",
+        "models"
+      ],
+      "description": "The oldest tool I use and still one of the most useful. Workbooks that turn raw order, cost and customer exports into decisions: revenue by site, customer value by market, margins, trade segments, migration plans. Scripts where the sheet has to keep itself current."
+    },
+    {
+      "id": "matrixify",
+      "type": "stack",
+      "label": "Matrixify",
+      "aliases": [
+        "matrixify",
+        "bulk",
+        "import"
+      ],
+      "description": "Bulk imports and exports for Shopify: prices, customers, tags and content moved in batches, always with a file that reverts the change."
+    },
+    {
+      "id": "migrationpro",
+      "type": "stack",
+      "label": "MigrationPro",
+      "aliases": [
+        "migration",
+        "tool"
+      ],
+      "description": "Used for the bulk part of a store migration: products, orders and customers, re-run only through incremental updates."
+    },
+    {
+      "id": "shopify-flow",
+      "type": "stack",
+      "label": "Shopify Flow",
+      "aliases": [
+        "shopify",
+        "flow",
+        "automation"
+      ],
+      "description": "Automation inside Shopify: profiling orders, tagging customers by stage, holding orders for review."
+    },
+    {
+      "id": "google-workspace",
+      "type": "stack",
+      "label": "Google Workspace",
+      "aliases": [
+        "gmail",
+        "google",
+        "workspace",
+        "mailboxes"
+      ],
+      "description": "Mail, users and shared drives set up for a business, including the DNS cutover. In one case its Drive is the database the agents work in."
+    },
+    {
+      "id": "google-maps",
+      "type": "stack",
+      "label": "Google Maps APIs",
+      "aliases": [
+        "maps",
+        "places",
+        "routes",
+        "api"
+      ],
+      "description": "Places autocomplete and Routes distances wired into quote calculators, with restricted keys."
+    },
+    {
+      "id": "visualsoft",
+      "type": "stack",
+      "label": "Visualsoft",
+      "aliases": [
+        "visualsoft"
+      ],
+      "description": "An agency-run commerce platform. I ran a store on it and later led the move off it."
+    },
+    {
+      "id": "zoovu",
+      "type": "stack",
+      "label": "Zoovu guided selling",
+      "aliases": [
+        "guided",
+        "selling",
+        "product",
+        "finder",
+        "quiz"
+      ],
+      "description": "A guided-selling tool. I implemented a product selector on it."
+    },
+    {
+      "id": "deep-research",
+      "type": "stack",
+      "label": "LLM deep research",
+      "aliases": [
+        "chatgpt",
+        "deep",
+        "research",
+        "llm"
+      ],
+      "description": "LLM research tools used to gather and cross-check sources, with the AI use disclosed to readers."
+    },
+    {
+      "id": "platform-ceiling",
+      "type": "challenge",
+      "label": "Platform ceiling",
+      "aliases": [
+        "outgrown",
+        "platform",
+        "limits",
+        "legacy"
+      ],
+      "description": "The platform that got the business here now limits it. I work out whether to extend it, wrap it or leave it, then run the move."
+    },
+    {
+      "id": "falling-demand",
+      "type": "challenge",
+      "label": "Falling market demand",
+      "aliases": [
+        "declining",
+        "market",
+        "downturn",
+        "shrinking",
+        "demand"
+      ],
+      "description": "When the whole market shrinks, results have to be read against demand, not against last year. I build that comparison and act on what it shows."
+    },
+    {
+      "id": "scaling-operations",
+      "type": "challenge",
+      "label": "Scaling operations",
+      "aliases": [
+        "scale",
+        "scaling",
+        "growth",
+        "pains",
+        "manual",
+        "processes"
+      ],
+      "description": "Growth that outruns the way the work gets done. I map how orders, stock, service and accounts should connect, and fix the joins."
+    },
+    {
+      "id": "thin-search",
+      "type": "challenge",
+      "label": "Thin search footprint",
+      "aliases": [
+        "no",
+        "traffic",
+        "low",
+        "visibility",
+        "seo"
+      ],
+      "description": "A site that search engines barely know. I map the terms that can be won and build the pages for them."
+    },
+    {
+      "id": "founder-bottleneck",
+      "type": "challenge",
+      "label": "Founder as bottleneck",
+      "aliases": [
+        "owner",
+        "dependency",
+        "founder",
+        "key",
+        "person"
+      ],
+      "description": "Too much routes through one person. I build the forms, tools and agents that let the owner confirm work rather than prepare it."
+    },
+    {
+      "id": "context-overload",
+      "type": "challenge",
+      "label": "Context overload",
+      "aliases": [
+        "too",
+        "much",
+        "information",
+        "overwhelm",
+        "knowledge",
+        "management"
+      ],
+      "description": "More material than one person or one AI context can hold. I split it across owners that each keep a short, current record."
+    },
+    {
+      "id": "zero-to-one",
+      "type": "challenge",
+      "label": "Zero to one",
+      "aliases": [
+        "startup",
+        "launch",
+        "new",
+        "business",
+        "from",
+        "scratch"
+      ],
+      "description": "Starting from nothing: name, structure, first site, first measurement, first customers."
+    },
+    {
+      "id": "data-hygiene",
+      "type": "challenge",
+      "label": "Data hygiene",
+      "aliases": [
+        "data",
+        "cleaning",
+        "dirty",
+        "data",
+        "duplicates",
+        "list",
+        "hygiene"
+      ],
+      "description": "Duplicates, stale contacts and wrong identifiers quietly break email, reporting and feeds. I merge, deduplicate and tier the data, and automate the upkeep."
+    },
+    {
+      "id": "supplier-qualification",
+      "type": "challenge",
+      "label": "Supplier qualification",
+      "aliases": [
+        "supplier",
+        "vendor",
+        "onboarding",
+        "procurement",
+        "tender"
+      ],
+      "description": "Winning a place on a large buyer's supplier list: the presentation, the compliance file and the tools the buyer asks for."
+    },
+    {
+      "id": "catalogue-complexity",
+      "type": "challenge",
+      "label": "Catalogue complexity",
+      "aliases": [
+        "variants",
+        "sku",
+        "bundles",
+        "catalogue",
+        "structure"
+      ],
+      "description": "Sets, bundles and variants that confuse both systems and shoppers. I restructure the catalogue into SKUs that stock and search can follow."
+    },
+    {
+      "id": "regulated-category",
+      "type": "challenge",
+      "label": "Regulated category",
+      "aliases": [
+        "regulated",
+        "restricted",
+        "compliance",
+        "advertising",
+        "bans"
+      ],
+      "description": "Selling where platforms, hosts and ad networks restrict the product. I get acceptance in writing and design the journey around the rules."
+    },
+    {
+      "id": "collectibles",
+      "type": "industry",
+      "label": "Collectibles",
+      "aliases": [
+        "collectables",
+        "hobby",
+        "fandom"
+      ],
+      "description": "Signed editions, prize draws and fan products, sold to collectors who know the detail."
+    },
+    {
+      "id": "home-textiles",
+      "type": "industry",
+      "label": "Home textiles",
+      "aliases": [
+        "linens",
+        "bedding",
+        "homeware",
+        "luxury"
+      ],
+      "description": "Fine linens, described by what they are: thread count, weave, set contents."
+    },
+    {
+      "id": "hospitality-trade",
+      "type": "industry",
+      "label": "Hospitality & trade",
+      "aliases": [
+        "hotels",
+        "b2b",
+        "wholesale",
+        "trade"
+      ],
+      "description": "Selling to hotels and trade buyers alongside retail: separate lists, catalogue requests and their own emails."
+    },
+    {
+      "id": "outdoor-lifestyle",
+      "type": "industry",
+      "label": "Outdoor & lifestyle",
+      "aliases": [
+        "camping",
+        "glamping",
+        "outdoor"
+      ],
+      "description": "Outdoor and camping products sold to consumers and hire businesses across several countries."
+    },
+    {
+      "id": "sporting-retail",
+      "type": "industry",
+      "label": "Sporting retail",
+      "aliases": [
+        "hunting",
+        "sporting",
+        "goods",
+        "outdoor"
+      ],
+      "description": "A licensed sporting retailer: seasonal guides, category hubs and a store that follows the rules of its category."
+    },
+    {
+      "id": "luxury-logistics",
+      "type": "industry",
+      "label": "Luxury logistics",
+      "aliases": [
+        "courier",
+        "logistics",
+        "freight",
+        "fashion",
+        "transport"
+      ],
+      "description": "Courier and freight work for fashion, art and high-value goods, where trust sells."
+    },
+    {
+      "id": "agency",
+      "type": "industry",
+      "label": "Agency & consulting",
+      "aliases": [
+        "agency",
+        "consultancy",
+        "studio",
+        "services"
+      ],
+      "description": "Agencies and consultancies, including my own practice and one I co-founded."
+    },
+    {
+      "id": "software",
+      "type": "industry",
+      "label": "Software",
+      "aliases": [
+        "app",
+        "software",
+        "product",
+        "saas"
+      ],
+      "description": "An open-source app, built in public."
+    },
+    {
+      "id": "publishing",
+      "type": "industry",
+      "label": "Publishing",
+      "aliases": [
+        "publication",
+        "journalism",
+        "media",
+        "content"
+      ],
+      "description": "Independent long-form publishing with inline sources."
+    }
+  ],
+  "projects": [
+    {
+      "slug": "padawan-outpost",
+      "publish": true,
+      "sectorTag": "UK · Collectibles retail",
+      "name": "Padawan Outpost",
+      "status": "Ongoing",
+      "role": "Fractional ecommerce director",
+      "rowSummary": "Ongoing fractional direction for a specialist retailer: pricing, organic search, lifecycle email, tracking, compliance and peak trading.",
+      "lede": "Fractional ecommerce direction for a UK retailer of replica lightsabers and signed collectibles. Pricing, organic search, lifecycle email, tracking, compliance and peak trading, owned end to end.",
+      "aiSentence": "Agents tend the store's operating record twice a day, ran catalogue and collection rewrites in verified batches, and prepare campaigns for a human to ship.",
+      "facts": [
+        {
+          "value": "617 / 156",
+          "label": "products and collections audited in the organic rebuild"
+        },
+        {
+          "value": "1,721",
+          "label": "variants repriced for peak 2026, zero failures"
+        },
+        {
+          "value": "99k",
+          "label": "customer records backfilled into the lifecycle architecture"
+        },
+        {
+          "value": "none → reject",
+          "label": "mail authentication policy, enforced"
+        }
+      ],
+      "bottleneck": "A market in decline, and a catalogue that ranked but did not earn the click: weak titles, no guides layer. Performance was read against last year, not against demand, so erosion of the market and erosion of share looked the same.",
+      "priorities": [
+        "Margin before revenue.",
+        "Measure against demand, not against last year.",
+        "Build the guides layer the catalogue never had.",
+        "Clean the list before mailing it harder."
+      ],
+      "removal": [
+        "Dynamic discount engine on a costs and margins model, now in its third version.",
+        "Organic rebuild: full audit, consolidation with redirects, a guides layer, long-tail batches.",
+        "Lifecycle architecture, abandoned-checkout rebuild, subscriber cleanup.",
+        "Paid search build and conversion-tracking repair.",
+        "EU withdrawal-right page live on the legal deadline.",
+        "Peak trading 2026: plan, pricing push, theme, popups, email, creative."
+      ],
+      "result": "Share held in a falling market. Margin and profit figures exist and stay private until the client clears them.",
+      "links": [
+        "operations-growth",
+        "ecommerce-platforms",
+        "fractional-direction",
+        "ai-automation",
+        "business-analysis",
+        "organic-search",
+        "paid-acquisition",
+        "lifecycle-email",
+        "pricing-engines",
+        "analytics-tracking",
+        "email-deliverability",
+        "compliance",
+        "ai-agent-systems",
+        "design-front-end",
+        "campaign-launches",
+        "inventory-planning",
+        "copy-content",
+        "shopify",
+        "google-ads",
+        "klaviyo",
+        "search-console",
+        "spreadsheets",
+        "python",
+        "matrixify",
+        "shopify-flow",
+        "claude-agents",
+        "falling-demand",
+        "data-hygiene",
+        "collectibles",
+        "agent-per-zone",
+        "scheduled-cadence",
+        "propose-only",
+        "agent-bulk-ops",
+        "demand-relative",
+        "margin-led-discounting",
+        "comms-briefing",
+        "profit-led-buying"
+      ],
+      "linkNotes": {
+        "business-analysis": "I read the multi-year accounts to show where profit was really coming from.",
+        "organic-search": "I audited the whole store, merged duplicate collections with redirects, and rewrote product and collection pages in batches.",
+        "paid-acquisition": "I built the Performance Max campaign and check its spend against market demand.",
+        "lifecycle-email": "I designed a customer lifecycle model on Shopify tags, segments and flows, and rebuilt the abandoned-checkout email.",
+        "pricing-engines": "I built the engine that sets each sale price from cost, stock and demand, within a margin floor.",
+        "analytics-tracking": "I own the Google tag and conversion tracking, and repaired it when conversions stopped recording.",
+        "email-deliverability": "I took the DMARC policy up to reject in stages and re-authenticated the store's sending domain.",
+        "compliance": "I shipped the EU withdrawal page by its deadline, structured prize draws as legal free draws, and reconciled product identifiers.",
+        "ai-agent-systems": "I wrote the operating manual and task files that let agents run store work under my rules.",
+        "design-front-end": "I wrote theme sections in Liquid, built the HTML email system, and designed the sale banners.",
+        "campaign-launches": "I planned and launched Black Friday 2026: prices, theme, popups, emails and creative on one schedule.",
+        "inventory-planning": "I built reorder models from sales, stock history and demand for the air and sea orders.",
+        "copy-content": "I wrote product descriptions, collection guides, prize-draw pages and campaign emails in the brand's terminology.",
+        "shopify": "I run the store day to day: catalogue, themes, discounts, prize draws, checkout rules and a custom export app.",
+        "google-ads": "I built the Performance Max assets and analyse campaign spend by month and market.",
+        "klaviyo": "I ran the on-site popups in Klaviyo and planned the move of email onto Shopify's own tools.",
+        "search-console": "I pull query data on a schedule and use it to rank which pages to rewrite.",
+        "spreadsheets": "I built the costs and margins workbook, and Apps Scripts that log every catalogue change for review.",
+        "python": "I run scripts that fetch search and keyword-demand data and build the price and stock workbooks.",
+        "matrixify": "I pushed sale prices to 1,721 variants with a matching revert file, and backfilled customer records.",
+        "shopify-flow": "I built flows that profile every paid order, tag customers by stage, and hold orders for review.",
+        "claude-agents": "I run a scheduled agent that keeps the store's record current, and brief agents for batch rewrites.",
+        "falling-demand": "I built a scan that reads sales, search and ad spend against market demand by region.",
+        "data-hygiene": "I cleaned the subscriber list, retire dormant contacts automatically, and fixed product origin and identifier data.",
+        "collectibles": "I launch signed editions and prize draws, and write for collectors without claiming an official licence."
+      }
+    },
+    {
+      "slug": "bellino-fine-linens",
+      "publish": true,
+      "sectorTag": "US · Heritage fine linens",
+      "name": "Bellino Fine Linens",
+      "status": "Launch Dec 2026",
+      "role": "Replatform lead and adviser",
+      "rowSummary": "Bottleneck: a platform ceiling. Full replatform, Squarespace → Shopify: catalogue, customers, orders, redirects and email, brand preserved intact.",
+      "lede": "Squarespace to Shopify replatform for a heritage Italian fine-linens house that sells mostly to hospitality and trade, plus independent advice on replacing a legacy back office.",
+      "aiSentence": "Agents rewrote 27 product descriptions and audited every redirect, checked by script and read-back, with a daily pass over the project record.",
+      "facts": [
+        {
+          "value": "7,705 / 7,705",
+          "label": "catalogue items migrated in the bulk pass, none dropped"
+        },
+        {
+          "value": "330 / 330",
+          "label": "legacy URLs covered by redirects"
+        },
+        {
+          "value": "16,109",
+          "label": "customer records deduplicated and imported"
+        },
+        {
+          "value": "28,321",
+          "label": "contacts audited into engagement tiers"
+        }
+      ],
+      "bottleneck": "A platform ceiling. A catalogue shaped like bundles, web orders keyed by hand into an on-premise system, and a mailing list nobody had segmented.",
+      "priorities": [
+        "Data integrity first.",
+        "Then redirects, so no ranking is lost at cutover.",
+        "Then consent, so the list is safe to mail.",
+        "Then launch discipline: one dashboard, one test plan."
+      ],
+      "removal": [
+        "Bulk migration of catalogue, customers and order history with original order numbers.",
+        "Redirect audit: 61 stale targets repaired, 336 redirects in place.",
+        "Product description rehaul with scripted verification.",
+        "Consent repair and tiering of the mailing list.",
+        "Lifecycle emails and automations, built and held until launch.",
+        "Launch dashboard: 44 items and a 26-test plan.",
+        "Back-office evaluation: three systems compared, kit decomposition proven on a demo."
+      ],
+      "result": "Cutover is scheduled. Speed, search retention and conversion numbers get added after launch, against a recorded baseline.",
+      "links": [
+        "ecommerce-platforms",
+        "operations-growth",
+        "replatforming",
+        "data-migration",
+        "organic-search",
+        "lifecycle-email",
+        "back-office",
+        "compliance",
+        "business-analysis",
+        "email-deliverability",
+        "copy-content",
+        "quality-gates",
+        "shopify",
+        "squarespace",
+        "mailchimp",
+        "search-console",
+        "spreadsheets",
+        "matrixify",
+        "migrationpro",
+        "claude-agents",
+        "platform-ceiling",
+        "data-hygiene",
+        "scaling-operations",
+        "catalogue-complexity",
+        "home-textiles",
+        "hospitality-trade",
+        "ai-automation",
+        "ai-agent-systems",
+        "agent-per-zone",
+        "scheduled-cadence",
+        "propose-only",
+        "agent-bulk-ops",
+        "redirect-coverage",
+        "vendor-neutral",
+        "comms-briefing"
+      ],
+      "linkNotes": {
+        "replatforming": "I am running the Squarespace to Shopify move end to end: data, redirects, email, launch plan and cutover.",
+        "data-migration": "I migrated products, customers and order history, keeping original order numbers and matching orders at SKU level.",
+        "organic-search": "I rewrote titles and meta descriptions for 27 products and mapped 330 legacy URLs to redirects.",
+        "lifecycle-email": "I built welcome, linen-care and hospitality emails in the site's design, plus four automations, ready for launch.",
+        "back-office": "I built a ten-product demo of a candidate system and compared two back-office routes for the owner.",
+        "compliance": "I merged marketing consent across sources on a most-restrictive-wins rule and adapted the store's legal pages.",
+        "business-analysis": "I scored order-management options against requirements I set, with yearly costs, for the owner's decision.",
+        "email-deliverability": "I planned the sending warm-up by engagement tier and checked DMARC, SPF and DKIM before launch.",
+        "copy-content": "I produced body copy, titles and metas for 27 products, plus a six-email flow copy pack.",
+        "quality-gates": "I set a 26-test launch plan, trial bulk writes on one product first, and verify changes by read-back.",
+        "shopify": "I rebuilt products, collections and redirects through the Admin API, then built the email automations and trade form.",
+        "squarespace": "I mapped the Squarespace catalogue export to Shopify's import format and used its sitemap for redirect coverage.",
+        "mailchimp": "I audited the audiences, tiered contacts by engagement and merged the two hospitality lists.",
+        "search-console": "I compared Search Console page and query exports against Shopify redirects to build the 301 map.",
+        "spreadsheets": "I built a 67-task migration workbook and an Apps Script that rebuilds the shared launch dashboard.",
+        "matrixify": "I ran customer, tag and blog imports through Matrixify in batches, matched on email to avoid duplicates.",
+        "migrationpro": "I ran the bulk product, order and customer migration in MigrationPro, re-running only through Smart Update.",
+        "claude-agents": "I had agents rewrite 27 product descriptions in three script-checked batches and audit the redirects by re-query.",
+        "platform-ceiling": "I ran this as a structural migration, rebuilding catalogue, order history and redirects, not a theme swap.",
+        "data-hygiene": "I merged two customer sources into one deduplicated base and tagged contacts by engagement tier.",
+        "scaling-operations": "I specified how web orders, kit stock and accounting should connect, and tested kit decomposition in a demo.",
+        "catalogue-complexity": "I restructured set-based products into separate SKUs and mapped 90 variants by SKU to re-link bundles.",
+        "home-textiles": "I grounded product copy in thread count, weave and set contents, and standardised titles by collection and fabric.",
+        "hospitality-trade": "I merged the trade lists into one import and built a hospitality catalogue request form and email.",
+        "ai-agent-systems": "I run a project agent that reads mail and chat feeds daily and keeps the project record current."
+      }
+    },
+    {
+      "slug": "taxi-merci-express",
+      "publish": true,
+      "sectorTag": "IT · Premium courier & logistics",
+      "name": "Taxi Merci Express",
+      "status": "Site live · OS delivered",
+      "role": "Brand, site, acquisition, AI back office",
+      "rowSummary": "Brand and site from zero for a luxury-sector courier, a quote funnel that can be measured, then an AI back office built to take the owner off the hot seat.",
+      "lede": "A Florence dedicated courier for fashion, fairs and high-value freight. Brand and site from zero, a measurable quote funnel, the collateral to qualify with luxury houses, and an AI operating system delivered into the firm's own accounts.",
+      "aiSentence": "An AI operating system in Italian, delivered and running on its own in the firm's accounts and database: departments with their own agents, invoicing drafts first.",
+      "facts": [
+        {
+          "value": "1 → 10",
+          "label": "pages indexed, from a single-page site"
+        },
+        {
+          "value": "4.3 s → 2.2 s",
+          "label": "largest contentful paint"
+        },
+        {
+          "value": "100 / 96",
+          "label": "Lighthouse search and accessibility scores"
+        },
+        {
+          "value": "6",
+          "label": "service pages, plus an instant quote calculator"
+        }
+      ],
+      "bottleneck": "One owner carrying quoting, dispatch, admin and invoicing in his own head, behind a thin site whose only funnel was an email link.",
+      "priorities": [
+        "Credibility with luxury buyers.",
+        "Structured quotes instead of phone calls.",
+        "Acquisition that can be measured.",
+        "A back office that does not depend on one person."
+      ],
+      "removal": [
+        "Brand, domain, first site and business profile.",
+        "Positioning for the luxury and fashion supply chain, with pitch collateral in two languages.",
+        "A multi-page site with service pages and an instant quote calculator.",
+        "Tracking under consent, paid search and session analytics.",
+        "A passcode-gated quoting portal for a key account.",
+        "An AI operating system in Italian, delivered into the firm's own accounts and database, where it now runs on its own."
+      ],
+      "result": "Trial work for a luxury house since July, new clients arriving through the web funnel, and an operating system delivered and running in the firm's own accounts. Outcome figures are still being collected.",
+      "links": [
+        "ai-automation",
+        "operations-growth",
+        "positioning-brand",
+        "design-front-end",
+        "organic-search",
+        "paid-acquisition",
+        "analytics-tracking",
+        "ai-agent-systems",
+        "back-office",
+        "company-building",
+        "email-deliverability",
+        "compliance",
+        "pricing-engines",
+        "astro",
+        "netlify",
+        "google-ads",
+        "ga4",
+        "claude-agents",
+        "google-workspace",
+        "google-maps",
+        "founder-bottleneck",
+        "thin-search",
+        "supplier-qualification",
+        "zero-to-one",
+        "luxury-logistics",
+        "agent-per-zone",
+        "scheduled-cadence",
+        "propose-only",
+        "design-code-loop",
+        "comms-briefing",
+        "os-delivery",
+        "ai-back-office",
+        "instant-quote",
+        "multi-agent-build",
+        "quality-gates"
+      ],
+      "linkNotes": {
+        "positioning-brand": "I chose the domain, created the van logo and framed the firm as owner-led luxury logistics.",
+        "design-front-end": "I rebuilt the site twice: a single-page redesign, then a ten-page build from shared templates.",
+        "organic-search": "I split one page into six service pages, each with its own keywords, structured data and sitemap entry.",
+        "paid-acquisition": "I wrote the first search ads and later audited the account, blocking a keyword that drew the wrong callers.",
+        "analytics-tracking": "I made a submitted quote a tracked conversion with its value, and kept tags off preview builds.",
+        "ai-agent-systems": "I designed the firm's AI operating system: eight departments, each with its own agent and write-zone.",
+        "back-office": "I set up agents that read the invoicing tool and prepare draft invoices the owner reviews and sends.",
+        "company-building": "I helped draft the company's objects clause and a name declaration ahead of incorporation.",
+        "email-deliverability": "I verified the sending domain for quote emails and repaired the SPF record.",
+        "compliance": "I assembled the supplier compliance file and wired consent mode and a privacy page into the site.",
+        "pricing-engines": "I built a quote calculator that prices from route distance and the owner's rate card, server-side only.",
+        "astro": "I migrated the static site to Astro behind a one-to-one parity check before adding pages.",
+        "netlify": "I run deploys, previews, a quote function with stored records and a passcode gate on Netlify.",
+        "google-ads": "I created a quote conversion that carries its value, and turned on call reporting.",
+        "ga4": "I carried the GA4 tag through both rebuilds, firing only after visitor consent.",
+        "claude-agents": "I ran one extraction agent per department in parallel, then scheduled daily agents on the firm's account.",
+        "google-workspace": "I set up the firm's Google Workspace and made its Drive the database the agents work in.",
+        "google-maps": "I wired Places autocomplete and Routes distances into both quote calculators, with restricted keys.",
+        "founder-bottleneck": "I built a quote form and invoice-draft agents so the owner confirms rather than prepares.",
+        "thin-search": "I took the site from one page to ten, each aimed at a service the firm sells.",
+        "supplier-qualification": "I wrote the bilingual company presentation, prepared the buyer meeting and built the buyer's quoting portal.",
+        "zero-to-one": "I registered the domain and built the first site before the firm's first job.",
+        "luxury-logistics": "I positioned the firm for fashion, art and high-value freight, with pitch decks and a sector page.",
+        "quality-gates": "I added build guardrails that fail if rates leak, and a nightly agent running 37 quality controls."
+      }
+    },
+    {
+      "slug": "boutique-camping",
+      "publish": true,
+      "sectorTag": "UK · Outdoor & lifestyle retail",
+      "name": "Boutique Camping",
+      "status": "Past role · agency client",
+      "role": "Ecommerce operations manager",
+      "rowSummary": "Ran the ecommerce operation of a manufacturer and retailer alongside its founders. Now serving the brand again through an agency.",
+      "lede": "I ran this brand's ecommerce operation as its operations manager, working alongside the two founders, and now serve it again through the agency I co-founded.",
+      "aiSentence": null,
+      "facts": [
+        {
+          "value": "+60%",
+          "label": "revenue year on year, two years running"
+        },
+        {
+          "value": "14% → 5.5%",
+          "label": "marketing cost of sales"
+        },
+        {
+          "value": "0.55 → 0.95%",
+          "label": "conversion rate"
+        },
+        {
+          "value": "£335 → £420",
+          "label": "average order value"
+        }
+      ],
+      "bottleneck": "A fast-growing manufacturer and retailer whose catalogue, restocking and marketing spend had not kept up with its own demand.",
+      "priorities": [
+        "Fix the catalogue first.",
+        "Cut marketing cost without cutting visibility.",
+        "Buy on profitability and cashflow, not on habit.",
+        "Get off the agency-locked platform."
+      ],
+      "removal": [
+        "Catalogue restructure in the first two weeks, the groundwork for two years of search, conversion and order-value gains.",
+        "Performance marketing across the UK, the US and Australia.",
+        "Restocking flow rebuilt and SKU count reduced.",
+        "Guided-selling assistant to cut service load.",
+        "Platform migration to Shopify initiated and led.",
+        "Team growth from 3 to 15."
+      ],
+      "result": "Revenue up 60% a year for two years while marketing cost of sales fell by more than half.",
+      "links": [
+        "operations-growth",
+        "ecommerce-platforms",
+        "paid-acquisition",
+        "organic-search",
+        "replatforming",
+        "business-analysis",
+        "analytics-tracking",
+        "inventory-planning",
+        "conversion-cro",
+        "multi-market",
+        "shopify",
+        "visualsoft",
+        "zoovu",
+        "google-ads",
+        "meta-ads",
+        "mailchimp",
+        "spreadsheets",
+        "platform-ceiling",
+        "scaling-operations",
+        "catalogue-complexity",
+        "outdoor-lifestyle",
+        "profit-led-buying"
+      ],
+      "linkNotes": {
+        "paid-acquisition": "I ran performance marketing across the UK, US and Australia and tracked cost of sale by market.",
+        "organic-search": "I restructured the catalogue and main collection pages for search, and audited sitemap, blog categories and internal linking.",
+        "replatforming": "I initiated and led the store's migration from Visualsoft to Shopify.",
+        "business-analysis": "I built a year-on-year Q4 revenue workbook by site and delivery zone, plus a demand-benchmarked yearly report.",
+        "analytics-tracking": "I managed the analytics setups and reconciled Google Analytics revenue against platform transactions every month.",
+        "inventory-planning": "I reworked the restocking flow, cut the SKU count, and built a forecast for a fully stocked season.",
+        "conversion-cro": "I specified a new product page layout for desktop and mobile, with size guide, finance and tent-selector prompts.",
+        "multi-market": "I audited the US storefront against the UK one and reported revenue and ad cost per territory.",
+        "shopify": "I initiated and led the store's move onto Shopify.",
+        "visualsoft": "I ran the store on Visualsoft, worked from its order and transaction exports, and liaised with the platform agency.",
+        "zoovu": "I implemented the Zoovu tent selector and made its on-site launch banners.",
+        "google-ads": "I managed Google Ads budgets and bids by country and tracked revenue, cost and return monthly.",
+        "meta-ads": "I introduced paid social and ran Facebook campaigns, pausing catalogue campaigns when the catalogue needed refreshing.",
+        "mailchimp": "I built segmented trade-customer lists from order history for Mailchimp and designed a review-request newsletter.",
+        "spreadsheets": "I built formula-linked workbooks: year-on-year revenue by site, customer value by market, and trade-buyer segments from raw orders.",
+        "platform-ceiling": "I was the contact for the agency-run platform, then initiated the move off it to Shopify.",
+        "scaling-operations": "I oversaw supply chain and customer service and helped recruit as the team grew from three to fifteen.",
+        "catalogue-complexity": "I restructured the catalogue within two weeks and reduced SKU volume.",
+        "outdoor-lifestyle": "I ran ecommerce for a glamping-tent maker selling bell tents to campers and hire businesses in three markets."
+      }
+    },
+    {
+      "slug": "spur-defense",
+      "publish": true,
+      "sectorTag": "US · Sporting & outdoor retail",
+      "name": "Spur Defense",
+      "status": "Shipped 2026",
+      "role": "Strategy, architecture, build, launch",
+      "rowSummary": "A search-first front end over a headless CMS for a licensed retailer, launched with store and email untouched. Store rebuild approved as phase two.",
+      "lede": "A search-first front end for a Texas licensed retailer: static pages over a headless WordPress, launched with store and email untouched, with the store rebuild approved as phase two.",
+      "aiSentence": "Laid out by a design agent, built by a coding agent behind deploy previews, then monitored daily by a propose-only agent.",
+      "facts": [
+        {
+          "value": "36",
+          "label": "pages live, from an empty sitemap"
+        },
+        {
+          "value": "0",
+          "label": "downtime at cutover"
+        },
+        {
+          "value": "2.8 MB → 108 KB",
+          "label": "image weight"
+        },
+        {
+          "value": "~1 min",
+          "label": "from publish to live"
+        }
+      ],
+      "bottleneck": "A templated site with an empty sitemap and automatic metadata, funnelling visitors into a store it could not control.",
+      "priorities": [
+        "Search first.",
+        "Staff keep the editor they already know.",
+        "Nothing breaks at launch.",
+        "Measure before optimising."
+      ],
+      "removal": [
+        "Keyword and content map, design and content brief.",
+        "Static front end over headless WordPress, with a custom plugin so publishing rebuilds the site.",
+        "Redirect map, geo-gate, and a runbook with a rehearsed cutover.",
+        "Analytics with custom events, tracked short links, a search and season plan.",
+        "Mail migration with SPF, DKIM and DMARC aligned.",
+        "Phase two, approved: an owned checkout."
+      ],
+      "result": "A first measurable search footprint where there was no history, with average position moving from 33 to 23 in four months. Revenue impact is too early to state.",
+      "links": [
+        "ecommerce-platforms",
+        "operations-growth",
+        "organic-search",
+        "design-front-end",
+        "analytics-tracking",
+        "email-deliverability",
+        "replatforming",
+        "compliance",
+        "business-analysis",
+        "ai-agent-systems",
+        "positioning-brand",
+        "copy-content",
+        "quality-gates",
+        "astro",
+        "wordpress",
+        "netlify",
+        "search-console",
+        "ga4",
+        "claude-agents",
+        "google-workspace",
+        "thin-search",
+        "platform-ceiling",
+        "zero-to-one",
+        "regulated-category",
+        "sporting-retail",
+        "ai-automation",
+        "agent-per-zone",
+        "scheduled-cadence",
+        "design-code-loop",
+        "rehearsed-cutover",
+        "redirect-coverage",
+        "headless-publishing",
+        "vendor-neutral",
+        "propose-only",
+        "comms-briefing"
+      ],
+      "linkNotes": {
+        "organic-search": "I built the keyword and content map, then expanded the hunting-seasons guide with FAQ schema before the season.",
+        "design-front-end": "I briefed the design, ran layouts on a designer's stylescape, and built 36 pages as reusable components.",
+        "analytics-tracking": "I installed GA4 with shop-click and phone-click events, tracked social short links, and a daily data pull.",
+        "email-deliverability": "I moved the domain's mail to Google Workspace and set SPF, DKIM and DMARC with weekly reports.",
+        "replatforming": "I moved the public site from a WordPress theme to a static front end, with store and email untouched.",
+        "compliance": "I checked season dates against the official state source, built a US-only gate, and got host policy in writing.",
+        "business-analysis": "I wrote the website review, the phase-two proposal and a running-cost comparison of two store platforms.",
+        "ai-agent-systems": "I ran a design agent for layouts, a coding agent for the build, and a daily monitoring agent.",
+        "positioning-brand": "I wrote the positioning brief (clean, plain-spoken, trust first) and proposed three catalogue lanes for the shop.",
+        "copy-content": "I wrote the content pack, kept the existing copy, and seeded six editable WordPress pages.",
+        "quality-gates": "I added a content check that fails if any WordPress-fed page loses its copy, plus a launch runbook.",
+        "astro": "I built the 36-page static site in Astro, with collection pages driven from one data file.",
+        "wordpress": "I kept WordPress as the editor and wrote a plugin so publishing rebuilds the live site.",
+        "netlify": "I deployed from Git to Netlify, with redirects, short links and deploy previews on pull requests.",
+        "search-console": "I verified the domain property, resubmitted the sitemap, and scripted daily pulls with a brand split.",
+        "ga4": "I configured the property, sent shop-click and phone-click events from code, and audited the event counts.",
+        "claude-agents": "I split the work: a design agent for layouts, a coding agent in the repo, a daily monitoring agent.",
+        "google-workspace": "I set up the users and aliases, cut the mail records over, and enabled DKIM.",
+        "thin-search": "I mapped winnable local and seasonal terms where paid search is closed, and built pages for them.",
+        "platform-ceiling": "I replaced a templated theme with a custom front end and deep-linked into the storefront's categories.",
+        "zero-to-one": "I took the site from no search or analytics measurement to its first measured clicks and sessions.",
+        "regulated-category": "I got written hosting acceptance for a licensed dealer and specified a checkout that enforces transfer rules.",
+        "sporting-retail": "I built hunting-season, waterfowl and carry hubs alongside thirteen category collection pages."
+      }
+    },
+    {
+      "slug": "farside-digital",
+      "publish": true,
+      "sectorTag": "UK · Design & growth agency",
+      "name": "Farside Digital",
+      "status": "Co-founded 2026",
+      "role": "Co-founder and director",
+      "rowSummary": "A two-founder agency for owner-led businesses. Company structure, positioning, service architecture and operating model built from zero.",
+      "lede": "A two-founder agency for owner-led businesses: a design practice and a growth practice merged into one studio. The view from the other side.",
+      "aiSentence": null,
+      "facts": [
+        {
+          "value": "50 / 50",
+          "label": "two founders, equal shares"
+        },
+        {
+          "value": "12",
+          "label": "service pages written"
+        },
+        {
+          "value": "< 6 months",
+          "label": "from incorporation to first client revenue"
+        }
+      ],
+      "bottleneck": "A collaboration that had run informally for years had no shared structure: no company, no offer, no way to take on work as one team.",
+      "priorities": [
+        "Structure before marketing.",
+        "One positioning, not a list of services.",
+        "Each company bills what it delivers."
+      ],
+      "removal": [
+        "Incorporation, share structure, banking and a governance pack.",
+        "Positioning and service architecture.",
+        "Homepage and twelve service pages of copy.",
+        "Retainer structure and commercial negotiation.",
+        "An internal operating system for the studio."
+      ],
+      "result": "A trading company with retained clients inside six months of incorporation. The full site is still on its way.",
+      "links": [
+        "operations-growth",
+        "company-building",
+        "positioning-brand",
+        "copy-content",
+        "compliance",
+        "google-workspace",
+        "zero-to-one",
+        "agency"
+      ],
+      "linkNotes": {
+        "company-building": "I co-founded the UK company and set up its domain, bank account, share structure and directors' records.",
+        "positioning-brand": "I steered the positioning away from the obvious ecommerce niche to a vantage-point claim.",
+        "copy-content": "I wrote the final homepage hero and the copy for twelve individual service pages.",
+        "compliance": "I filed the share-class reorganisation at Companies House and compiled the directors' decision records.",
+        "google-workspace": "I funded the company's Google Workspace on its own domain.",
+        "zero-to-one": "I took the venture from a naming brainstorm in March 2026 to an incorporated company with first clients.",
+        "agency": "I defined the launch service offer and its exclusions, and shaped the retainer structure for the first clients."
+      }
+    },
+    {
+      "slug": "comvertex",
+      "publish": true,
+      "sectorTag": "ES · This practice",
+      "name": "Comvertex",
+      "status": "The practice",
+      "role": "Founder",
+      "rowSummary": "The practice as its own case: one consultant running on an operating system of AI agents, and a site built to be its own proof.",
+      "lede": "The practice as its own case: a consultancy run by one person on an operating system of AI agents, and a site built to be its own proof.",
+      "aiSentence": "One agent per client or venture, a daily cadence of briefings and scouts, and an automated quality-check harness.",
+      "facts": [
+        {
+          "value": "31",
+          "label": "registered zones in the operating system"
+        },
+        {
+          "value": "15",
+          "label": "scheduled tasks on the daily cadence"
+        },
+        {
+          "value": "0",
+          "label": "third-party requests on this site"
+        },
+        {
+          "value": "1",
+          "label": "instance delivered outside the practice"
+        }
+      ],
+      "bottleneck": "One person, several clients, and a volume of context that no single head and no single chat can hold.",
+      "priorities": [
+        "The record is the brain; chats are disposable.",
+        "One owner per domain.",
+        "Detection without escalation is silence.",
+        "Nothing leaves without a human sending it."
+      ],
+      "removal": [
+        "A second brain with one agent per client or venture, each writing only in its own zone.",
+        "A daily cadence: briefing, scouts, an evening controller, quality checks.",
+        "A cockpit and a live agenda that every agent feeds.",
+        "A delivery kit that ships the same system into a client's own accounts.",
+        "This site: design tokens, a generative weave, zero trackers."
+      ],
+      "result": "A solo practice that carries the load of a small team, and a method already delivered outside it.",
+      "links": [
+        "ai-automation",
+        "fractional-direction",
+        "ai-agent-systems",
+        "design-front-end",
+        "positioning-brand",
+        "email-deliverability",
+        "quality-gates",
+        "claude-agents",
+        "obsidian",
+        "gsap-webgl",
+        "netlify",
+        "python",
+        "vite-typescript",
+        "context-overload",
+        "agency",
+        "agent-per-zone",
+        "scheduled-cadence",
+        "propose-only",
+        "design-code-loop",
+        "comms-briefing",
+        "os-delivery",
+        "disposable-chats",
+        "source-read-answers"
+      ],
+      "linkNotes": {
+        "ai-agent-systems": "I designed an operating system where one agent owns each client or venture and writes only there.",
+        "design-front-end": "I briefed a design agent, approved its token stylesheet and five scenes, then had the site built to them.",
+        "positioning-brand": "I repositioned the practice from ecommerce consultancy to fractional direction: bottlenecks, priorities, profit.",
+        "email-deliverability": "I repaired my own domain's SPF, set DMARC to quarantine and removed dead records until tests passed.",
+        "quality-gates": "I run a scripted check harness on the system twice daily; every defect found becomes a permanent check.",
+        "claude-agents": "I run fifteen scheduled Claude tasks: a morning briefing, intraday scouts, zone tenders and an evening controller.",
+        "obsidian": "I keep every client, venture and decision as linked notes in one vault that all agents read.",
+        "gsap-webgl": "I specified a drifting node weave as the site's background; it runs live in WebGL with GSAP reveals.",
+        "netlify": "I ship the site from a Git branch to Netlify, reviewing each change on a deploy preview first.",
+        "python": "I run Python scripts that fetch mail and calendar feeds, push phone nudges and check the vault's integrity.",
+        "vite-typescript": "I chose Vite with plain TypeScript and no CMS for the site, and kept it for v3.",
+        "context-overload": "I split material too large for one context across per-zone agents that return only short reports.",
+        "agency": "I run the practice alone for several clients, and packaged its operating system into a client delivery kit."
+      }
+    },
+    {
+      "slug": "soundhood",
+      "publish": true,
+      "sectorTag": "Open source · Local-first software",
+      "name": "Soundhood",
+      "status": "v0.3 in build",
+      "role": "Product owner and director",
+      "rowSummary": "A local-first music player for desktop and phone, directed by a non-coding owner and built by supervised teams of AI agents.",
+      "lede": "A local-first music player for Windows and Android, defined and directed by a non-coding owner and built by supervised teams of AI agents.",
+      "aiSentence": "A product being rebuilt by supervised agent teams from a written brief, with adversarial reviewer agents gating each completed phase.",
+      "facts": [
+        {
+          "value": "2",
+          "label": "platforms, installed and running"
+        },
+        {
+          "value": "2,009",
+          "label": "automated tests passing"
+        },
+        {
+          "value": "17",
+          "label": "agents behind the build brief"
+        },
+        {
+          "value": "MIT",
+          "label": "open-source licence"
+        }
+      ],
+      "bottleneck": "Leaving streaming without losing a good library experience, with no ability to write the code myself.",
+      "priorities": [
+        "Files are the library; any database is a rebuildable cache.",
+        "No accounts, no cloud, no telemetry.",
+        "Every write is journaled and can be undone.",
+        "No phase closes without adversarial review."
+      ],
+      "removal": [
+        "A build brief produced by a research, draft, judge and critic workflow.",
+        "A Rust core with lossless tag writes, a journal, undo and crash recovery.",
+        "A design system and one component tree for desktop and phone.",
+        "Phase gates with four reviewers, clean-clone builds and CI.",
+        "An incident turned into architecture: a bad batch became the single write path."
+      ],
+      "result": "From idea to installed, tested builds on two platforms, with one person deciding at the gates and nobody hand-writing code.",
+      "links": [
+        "ai-automation",
+        "product-direction",
+        "ai-agent-systems",
+        "design-front-end",
+        "quality-gates",
+        "tauri-rust",
+        "claude-agents",
+        "obsidian",
+        "zero-to-one",
+        "software",
+        "multi-agent-build",
+        "agent-review-gates",
+        "propose-only",
+        "agent-per-zone"
+      ],
+      "linkNotes": {
+        "product-direction": "I set the library model: tags for identity, playlist files for membership, folders as storage only.",
+        "ai-agent-systems": "I had a 17-agent workflow research and draft the build brief, then handed the rebuild to agents.",
+        "design-front-end": "I set the palette and the dislike list, then approved the design preview before agents built it.",
+        "quality-gates": "I test each build by hand on PC and phone and give the OK for each push.",
+        "tauri-rust": "I run the Tauri builds and install the apps; agents write the Rust and Kotlin.",
+        "claude-agents": "I directed a Claude Code agent team through two rebuild phases, approving the look, licence and each push.",
+        "obsidian": "I run the project from vault notes: a brief and a memory file agents read each session.",
+        "zero-to-one": "I started it in January 2026 after rejecting existing desktop players; it now runs on PC and phone.",
+        "software": "I created its public GitHub organisation and repository and chose the MIT licence."
+      }
+    },
+    {
+      "slug": "truthscout",
+      "publish": true,
+      "sectorTag": "Independent · Long-form publication",
+      "name": "TruthScout",
+      "status": "Live",
+      "role": "Founder, author, operator",
+      "rowSummary": "An independent long-form publication run solo: an AI-assisted research workflow with inline sourcing, on a lean publishing stack.",
+      "lede": "An independent long-form publication, designed, built and run solo: an AI-assisted research workflow with inline sourcing, on a lean publishing stack.",
+      "aiSentence": "An AI-assisted research workflow where model output is checked against primary and non-Western sources before publishing.",
+      "facts": [
+        {
+          "value": "6",
+          "label": "long-form investigations live"
+        },
+        {
+          "value": "5",
+          "label": "views in the evidence-mapping prototype"
+        },
+        {
+          "value": "1",
+          "label": "person, end to end"
+        }
+      ],
+      "bottleneck": "Long investigations need sourcing discipline and a way to hold hundreds of connected facts, without a newsroom.",
+      "priorities": [
+        "Every claim carries its source.",
+        "Model output is checked against primary sources.",
+        "Structure the evidence, then write."
+      ],
+      "removal": [
+        "A research workflow built on LLM deep research, checked against primary sources.",
+        "Publishing stack, search setup and social assets.",
+        "An evidence-mapping prototype for flows of funding and influence.",
+        "Mail and domain moved to a private stack."
+      ],
+      "result": "Six published investigations and a repeatable method. No audience figures are recorded.",
+      "links": [
+        "ai-automation",
+        "product-direction",
+        "positioning-brand",
+        "design-front-end",
+        "email-deliverability",
+        "investigative-research",
+        "framer",
+        "python",
+        "deep-research",
+        "context-overload",
+        "zero-to-one",
+        "publishing"
+      ],
+      "linkNotes": {
+        "product-direction": "I set the scope and editorial line, and steered the move from articles to a queryable evidence map.",
+        "positioning-brand": "I shaped the manifesto, tagline and mission bio, and launched the publication's Instagram identity.",
+        "design-front-end": "I built the Framer pages, with expandable source blocks and a share image for every investigation.",
+        "email-deliverability": "I moved the domain's mail from Microsoft 365 to Proton, setting MX, SPF, DKIM and DMARC records.",
+        "investigative-research": "I traced ownership from Congo cobalt mines to end shareholders and published the investigation.",
+        "framer": "I run the site on Framer CMS: home, about, methodology and six investigation pages.",
+        "python": "I deployed a dashboard on Streamlit that read actors, operations and finances from YAML files.",
+        "deep-research": "I ran GPT-4.5 with Deep Research to gather sources and disclosed the AI use on the Methodology page.",
+        "context-overload": "I hit the chat length limit, then moved the work into a project workspace with backups in several places.",
+        "zero-to-one": "I took it from a single chat thread to a live site with six investigations, alone.",
+        "publishing": "I published six long-form investigations, each with inline sources."
+      }
+    }
+  ]
+}

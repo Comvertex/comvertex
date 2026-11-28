@@ -1,13 +1,14 @@
 {
   "name": "comvertex-site",
-  "description": "Comvertex — fractional direction & digital consultancy. Static site, v2 'Digital Ascent'.",
-  "version": "2.0.0",
+  "description": "Comvertex — fractional direction & digital consultancy. Static site, v3 graph navigation.",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "import-data": "node scripts/import-data.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.0",
