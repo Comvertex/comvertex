@@ -1,4 +1,4 @@
-/* Search — "have I done it?"
+/* Search — "has it been done?"
 
    Header magnifier (also `/`, and inside the burger menu on phones)
    opens an overlay: one input, live suggestions on every keystroke.
@@ -18,6 +18,7 @@
      in the background field, exactly like hovering it. */
 
 import { lenis } from './scroll';
+import { UI } from '../site/voice';
 import type { WeaveHandle } from './weave';
 
 interface Topic {
@@ -197,13 +198,13 @@ export function initSearch(opts: {
       html += `</div>`;
     }
     if (q.trim() && !topics.length && !mentions.length) {
-      html = `<p class="sr-none">Nothing on that yet. <a href="/#contact" data-search-ask>Ask me directly →</a></p>`;
+      html = `<p class="sr-none">${UI.searchEmpty} <a href="/#contact" data-search-ask>${UI.searchAsk}</a></p>`;
     }
     list.innerHTML = html;
     status.textContent = q.trim()
       ? items.length
         ? `${topics.length} topic${topics.length === 1 ? '' : 's'}, ${mentions.length} project mention${mentions.length === 1 ? '' : 's'}`
-        : 'Nothing on that yet.'
+        : UI.searchEmpty
       : '';
     mark();
   };
