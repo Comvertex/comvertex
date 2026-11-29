@@ -12,7 +12,12 @@
      always dropped unless SITE_INCLUDE_UNPUBLISHED=1 (local only);
      deploy previews and branch deploys are noindex site-wide.
    · Reads only the committed src/data/graph-data.json — never the
-     gitignored hand-off bundle. */
+     gitignored hand-off bundle.
+   · Voice check (rev 4): the build fails if a personal pronoun (I, my,
+     me, mine, we, our) appears in any facet description, linkNote or
+     project field, in the rendered main of any v3 route, in the search
+     dialog of the shell or in the UI strings client code renders. The
+     v2 home sections are not checked. */
 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +32,7 @@ import {
   lensPage,
   projectPage,
 } from '../src/site/templates';
+import { UI, findPronoun, textOfHTML } from '../src/site/voice';
 
 const ORIGIN = 'https://www.comvertex.digital';
 const DATA = fileURLToPath(new URL('../src/data/graph-data.json', import.meta.url));
@@ -44,11 +50,64 @@ function loadModel(): { model: Model; noindex: boolean; context: string } {
     throw new Error('src/data/graph-data.json contains a private note — re-run npm run import-data');
   }
   const raw = JSON.parse(text) as RawData;
+  assertVoiceData(raw);
   const context = process.env.CONTEXT ?? 'local';
   const includeUnpublished = context === 'local' && process.env.SITE_INCLUDE_UNPUBLISHED === '1';
   const noindex =
     context === 'deploy-preview' || context === 'branch-deploy' || process.env.SITE_NOINDEX === '1';
   return { model: buildModel(raw, { includeUnpublished }), noindex, context };
+}
+
+/* ── Voice check ───────────────────────────────────────────── */
+
+const voiceError = (where: string, hit: { word: string; context: string }) =>
+  new Error(`voice: personal pronoun "${hit.word}" in ${where}: ${hit.context}`);
+
+/** every facet description, every linkNote, every string project field
+    (published or not: unpublished copy is one flag away from shipping) */
+function assertVoiceData(raw: RawData): void {
+  const check = (where: string, text: string) => {
+    const hit = findPronoun(text);
+    if (hit) throw voiceError(where, hit);
+  };
+  for (const f of raw.facets) {
+    if (f.description) check(`facet ${f.id} description`, f.description);
+  }
+  for (const p of raw.projects) {
+    for (const [k, v] of Object.entries(p)) {
+      if (k === 'linkNotes') {
+        for (const [id, note] of Object.entries(v as Record<string, string>)) check(`${p.slug} linkNotes.${id}`, note);
+      } else if (typeof v === 'string') {
+        check(`${p.slug} ${k}`, v);
+      } else if (Array.isArray(v)) {
+        v.forEach((item, i) => {
+          if (typeof item === 'string') check(`${p.slug} ${k}[${i}]`, item);
+          else if (item && typeof item === 'object') {
+            for (const [ik, iv] of Object.entries(item as Record<string, unknown>)) {
+              if (typeof iv === 'string') check(`${p.slug} ${k}[${i}].${ik}`, iv);
+            }
+          }
+        });
+      }
+    }
+  }
+}
+
+/** the visible text (and aria-label / placeholder / title / alt) of a
+    rendered v3 fragment: template strings and data together */
+function assertVoiceHTML(where: string, html: string): void {
+  const hit = findPronoun(textOfHTML(html));
+  if (hit) throw voiceError(where, hit);
+}
+
+/** the strings the shell and client code add: the search dialog in
+    index.html and the UI constants search.ts renders */
+function assertVoiceShell(shell: string): void {
+  const start = shell.indexOf('id="search"');
+  const end = shell.indexOf('<main id="main">');
+  if (start < 0 || end < 0) throw new Error('index.html: search dialog or <main> not found');
+  assertVoiceHTML('index.html search dialog', shell.slice(shell.lastIndexOf('<', start), end));
+  for (const [k, v] of Object.entries(UI)) assertVoiceHTML(`voice.ts UI.${k}`, v);
 }
 
 function routesOf(m: Model): Route[] {
@@ -160,10 +219,12 @@ export function sitePlugin(): Plugin {
       const routes = routesOf(model);
 
       assertCleanHead(shell, 'index.html');
+      assertVoiceShell(shell);
       const nf = bundle['404.html'];
       if (nf && nf.type === 'asset') assertCleanHead(String(nf.source), '404.html');
       for (const r of routes) {
         const { main, head } = r.render();
+        assertVoiceHTML(r.file, main + ` <title>${esc(head.title)}</title> <meta name="description" content="${esc(head.description)}">`);
         const html = renderRoute(shell, main, head, noindex);
         assertCleanHead(html, r.file);
         this.emitFile({ type: 'asset', fileName: r.file, source: html });
@@ -201,6 +262,7 @@ export function sitePlugin(): Plugin {
           if (!route) return next();
           const shell = await server.transformIndexHtml(req.url ?? path, readFileSync(INDEX, 'utf8'));
           const { main, head } = route.render();
+          assertVoiceHTML(route.file, main);
           res.setHeader('Content-Type', 'text/html');
           res.end(renderRoute(shell, main, head, noindex));
         } catch (e) {

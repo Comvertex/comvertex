@@ -30,8 +30,9 @@ export interface Project {
   removal: string[];
   result: string;
   links: string[];
-  /** facet id → one first-person sentence: what was done with that topic
-      here. Public copy, shown outside the project page, so never a name */
+  /** facet id → one sentence: what was done with that topic here. Public
+      copy with no personal pronouns (see voice.ts), shown outside the
+      project page, so never a name */
   linkNotes?: Record<string, string>;
 }
 
@@ -70,8 +71,11 @@ export const TYPE_PATH: Record<FacetType, string> = {
   industry: 'industry',
 };
 
-/** node pages that search engines index (others: noindex, follow) */
+/** node pages search engines always index. Any other topic page is
+    indexed once MIN_INDEXED_PROJECTS projects evidence it (rev 4) and
+    stays `noindex, follow` below that, as does /graph */
 export const INDEXED_TYPES = new Set<FacetType>(['arena', 'method']);
+export const MIN_INDEXED_PROJECTS = 2;
 
 const AI_IDS = new Set(['ai-automation', 'ai-agent-systems', 'claude-agents']);
 

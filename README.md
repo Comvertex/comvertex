@@ -43,6 +43,10 @@ npm run import-data      # strips every internalNote, validates links, writes sr
 - A project's `name` renders only on its own page. Elsewhere it is its `sectorTag`.
   Search never indexes names or slugs.
 - Search synonyms live in each facet's `aliases` — extend them in the data, not in code.
+- Voice: topic and project copy carries no personal pronouns (no I, my, me, mine, we, our).
+  The build fails if one appears in a facet `description`, a `linkNotes` sentence, a project
+  field or a string the v3 templates add (`src/site/voice.ts`). The v2 home sections keep
+  their first person.
 
 ## Build contexts
 
@@ -50,7 +54,7 @@ The plugin reads Netlify's `CONTEXT`:
 
 | Context | Unpublished projects | Indexing |
 |---|---|---|
-| `production` | dropped | home, projects, arenas, methods indexed; other topic pages + `/graph` `noindex, follow` |
+| `production` | dropped | home, projects, arenas, methods and any topic evidenced in 2+ projects indexed (and in the sitemap); single-project topics + `/graph` `noindex, follow` |
 | `deploy-preview`, `branch-deploy` | dropped | `noindex, nofollow` site-wide (meta + `X-Robots-Tag`) |
 | local | dropped (set `SITE_INCLUDE_UNPUBLISHED=1` to show them) | as production |
 

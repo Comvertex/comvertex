@@ -12,6 +12,8 @@ import {
   type Facet,
   type FacetType,
   type Project,
+  INDEXED_TYPES,
+  MIN_INDEXED_PROJECTS,
   TYPE_LABEL,
   TYPE_ORDER,
   TYPE_PLURAL,
@@ -122,7 +124,7 @@ export const SERVICE_ARENAS = [
 /** the four kinds of topic that carry a linkNotes sentence per project */
 const NOTED_TYPES: FacetType[] = ['skill', 'stack', 'challenge', 'industry'];
 
-/** project page: "What I did here" — each typed topic as a link plus
+/** project page: "What was done" — each typed topic as a link plus
     what was done with it. Every typed link is listed (note or not), so
     on phones it can replace those four chip groups as the navigation */
 function didHere(m: Model, p: Project): string {
@@ -143,7 +145,7 @@ function didHere(m: Model, p: Project): string {
   }).join('');
   if (!groups) return '';
   return `<section class="pv-did" data-pv aria-labelledby="pv-did-h">
-    <h2 id="pv-did-h">What I did here</h2>
+    <h2 id="pv-did-h">What was done</h2>
     ${groups}
   </section>`;
 }
@@ -312,7 +314,8 @@ export function lensPage(m: Model, f: Facet): { main: string; head: Head } {
       title: `${f.label} · ${TYPE_LABEL[f.type]} · Comvertex`,
       description: f.description ? firstSentence(f.description) : evidenced,
       path: m.hrefOf(f.id),
-      index: f.type === 'arena' || f.type === 'method',
+      // arenas and methods always; a typed topic once 2+ projects evidence it
+      index: INDEXED_TYPES.has(f.type) || ps.length >= MIN_INDEXED_PROJECTS,
     },
   };
 }
