@@ -370,6 +370,9 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
   let landEl: Element | null = null;
   let hotIdx = -1;
   let hotE = 0;
+  /** the current (or fading) highlight came from a portfolio row, which
+      draws no lines into the field: only its particle lands on the dot */
+  let hotLands = false;
   const ring = new Map<number, { side: number; row: number; cnt: number }>();
   const anchor = { x: 0, y: 0, w: 0, h: 0, rx: 110, r: 200, set: false };
   let anchorSource: (() => AnchorBox | null) | null = null;
@@ -713,7 +716,11 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
     let box: ReturnType<typeof frameBox> | null = null;
     let ay = 0;
     if (G) {
-      if (hot >= 0) hotIdx = hot;
+      if (hot >= 0) {
+        hotIdx = hot;
+        // kept through the fade-out, so leaving a row never flashes lines
+        hotLands = !!landEl;
+      }
       hotE += ((hot >= 0 ? 1 : 0) - hotE) * (reduced ? 1 : Math.min(1, (hot >= 0 ? 0.3 : 0.1) * step));
       if (mode === 'ambient' && hot >= 0 && landEl && !reduced) {
         const b = landEl.getBoundingClientRect();
@@ -1069,8 +1076,9 @@ export function createWeave(opts: WeaveOptions): WeaveHandle {
         } else if (isCur) kk = 0.5;
         if (wgt < 0.02) {
           // ambient: quiet blue lines from the hovered node to wherever
-          // its neighbours happen to be flowing
-          if (mode === 'ambient' && hotE > 0.02 && (ia === hotIdx || ib === hotIdx)) {
+          // its neighbours happen to be flowing (chips, Services rows,
+          // search). Never from a portfolio row (Matteo, 9 Dec)
+          if (mode === 'ambient' && hotE > 0.02 && !hotLands && (ia === hotIdx || ib === hotIdx)) {
             wgt = hotE * Math.min(a.a, b.a);
             kk = 0.17;
             o = 0;
